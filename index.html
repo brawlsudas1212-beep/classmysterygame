@@ -1094,6 +1094,8 @@ button.nx.rand{background:linear-gradient(90deg,#e0445c,#e08a12,#c2a800,#2f9e44,
 .rvctl{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 8px}
 .rvctl button{width:auto;min-height:46px;opacity:.92}.rvctl button.gold{background:linear-gradient(180deg,#ffe27a,#d89b12);color:#3a2600}
 body:has(#rv) #tools{display:none}
+/* 발표 연출 중에는 뒤에 가려진 화면을 그리지 않는다 (3D 가 덜 버벅이게) */
+body:has(#rv.rvshow) #app{visibility:hidden}body:has(#rv.rvshow)::before{display:none}
 body:has(#rv) #narr{bottom:76px}
 /* 2D 화면 (3D 끔) */
 .rv2{position:absolute;left:0;right:0;top:clamp(96px,17vh,150px);bottom:70px;padding:0 2vw}
@@ -4306,7 +4308,10 @@ async function run(o, kind) {
   const pos = new Float32Array(N), prevPos = new Float32Array(N), leads = new Set();
   const finish = () => { if (cur !== c) return; close(); o.done(); };
   const sound = k => { try { FX.sound(k); } catch {} };
+  let rowsAt = 0, rowsU = -1;
   const rows = () => {
+    if (t < rowsAt && Math.floor(u) === Math.floor(rowsU) && (u >= K) === (rowsU >= K) && count <= 0) return;
+    rowsAt = t + .15; rowsU = u;
     const k = Math.min(K, Math.floor(u + 1e-6)), last = u > K - 1 && u < K;
     const score = i => k === 0 ? 0 : steps[k - 1].s[i];
     const order = players.map((_, i) => i).sort((a, b) => (last ? posAt(u, b) - posAt(u, a) : score(b) - score(a)) || players[a].name.localeCompare(players[b].name, 'ko', { numeric: true }));
@@ -4331,13 +4336,15 @@ async function run(o, kind) {
     if (count > 0) { const was = Math.ceil(count); count -= dt; const n = Math.ceil(count); if (n !== was) { $('.rvcount').textContent = n > 0 ? Math.min(3, n) : ''; sound(n > 0 ? 'tick' : 'go'); if (n <= 0) { $('.rvcount').textContent = 'GO!'; setTimeout(() => { if (cur === c) $('.rvcount').textContent = ''; }, 700); } } }
     else if (target != null) { const s = dt / .9, d = target - u; if (Math.abs(d) <= s) { u = target; target = null; } else u += Math.sign(d) * s; ui(); }
     else if (auto && u < K) { const k = Math.min(K - 1, Math.floor(u)), before = Math.floor(u); u = Math.min(K, u + dt / dur(k)); if (Math.floor(u) !== before && u < K) sound('tick'); if (u >= K) ui(); }
-    if (u >= K && !ended) { ended = true; sound('clear'); try { FX.confetti(180); } catch {} c.endT = setTimeout(finish, 4500); ui(); }
+    if (u >= K && !ended) { ended = true; sound('clear'); try { FX.confetti(c.three ? 60 : 180); } catch {} c.endT = setTimeout(finish, 4500); ui(); }
     let speed = 0;
     for (let i = 0; i < N; i++) { pos[i] = posAt(u, i); speed += Math.abs(pos[i] - prevPos[i]); prevPos[i] = pos[i]; }
     rows();
     c.view.draw({ t, dt, pos, leads, progress: u / K, moving: count <= 0 && (u < K) && (auto || target != null), speed: speed / Math.max(1, N) / Math.max(dt, .001) });
+    if (c.view.slow) { c.view.dispose(); stage.innerHTML = ''; c.three = false; c.view = flat(stage, kind, players); const tz = document.getElementById('toast'); if (tz) { tz.textContent = '3D가 버벅여서 가벼운 화면으로 바꿨어요'; tz.hidden = false; setTimeout(() => tz.hidden = true, 3500); } }
   }
-  const loop = now => { if (cur !== c) return; const dt = Math.min(.1, Math.max(0, (now - lastT) / 1000)); lastT = now; frame(dt); c.raf = requestAnimationFrame(loop); };
+  // 3D 는 1초에 30장만 그린다 (기기가 버튼·서버 응답을 처리할 틈을 남김)
+  const loop = now => { if (cur !== c) return; if (c.three && now - lastT < 30) { c.raf = requestAnimationFrame(loop); return; } const dt = Math.min(.1, Math.max(0, (now - lastT) / 1000)); lastT = now; frame(dt); c.raf = requestAnimationFrame(loop); };
   c.debug = { frame, set: v => { u = v; count = 0; auto = false; }, stop: () => cancelAnimationFrame(c.raf) };   // 점검용
   ui(); sound('tick'); $('.rvcount').textContent = '3';
   c.raf = requestAnimationFrame(loop);
