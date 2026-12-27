@@ -1302,6 +1302,15 @@ button.gcard.pink .gart img { max-height: 100%; height: 100%; width: 100%; objec
 .rysync button { min-width: 120px; } .rysync b { min-width: 76px; text-align: center; } .rysync small { width: 100%; text-align: center; opacity: .85; }
 #ryPhone .rynum:not(.go) { font-size: 3.2rem; vertical-align: top; }
 .ryfloat { bottom: 16%; }
+
+/* 방 나가기 */
+body.pl #app { padding-top: 40px; }
+#leaveBtn { position: absolute; top: 8px; right: 8px; z-index: 6; width: auto; min-height: 0; margin: 0; padding: 7px 12px; font-size: .85rem; border-radius: 999px; border: 1px solid #fff6; background: #000a; color: #fff; box-shadow: none; }
+body.pl #ryPhone .ryme { right: 108px; }
+body:has(#modal:not([hidden])) #leaveBtn { display: none; }
+#leaveBox .lvbox { width: min(360px, 100%); display: flex; flex-direction: column; gap: 10px; }
+#leaveBox form { display: flex; flex-direction: column; gap: 10px; } #leaveBox [hidden] { display: none; }
+#leaveBox .lverr { color: #ff9a9a; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -7941,15 +7950,15 @@ function subscribe(code){
   channel = code ? sb.channel('cm:'+code).on('broadcast', {event:'ping'}, () => setTimeout(refresh, S?.mode === 'bomb' ? Math.random()*100 : S?.mode === 'nunchi' ? Math.random()*250 : Math.random()*600)).on('broadcast', {event:'bping'}, ({payload}) => { if (session?.type !== 'host' && payload?.u?.includes(S?.me?.id)) setTimeout(refresh, Math.random()*80); }).on('broadcast', {event:'hping'}, () => { if (session?.type === 'host') setTimeout(refresh, Math.random()*150); }).on('broadcast', {event:'ncnt'}, ({payload}) => Nunchi.live(payload)).on('broadcast', {event:'chat'}, ({payload}) => addChat(payload)).subscribe(st => { rtOk = st === 'SUBSCRIBED'; if (['CHANNEL_ERROR', 'TIMED_OUT', 'CLOSED'].includes(st) && channelCode === code) setTimeout(() => { if (channelCode === code && !rtOk) { channelCode = ''; subscribe(code); } }, 2500 + Math.random() * 1500); }) : null;
 }
 async function refresh(){
-  if (!session?.code) return;
+  if (!session?.code || leaving) return;
   if (busy) { again = true; return; }
   busy = true;
   const s = session;
   try {
     const data = await rpc('cm_state', {p_code:s.code, [s.type === 'host' ? 'p_host' : 'p_token']: s.token});
-    if (s !== session) return;
+    if (s !== session || leaving) return;
     const prev = S; S = data; got = performance.now(); Chars.reg(S.players);
-    effects(prev, S); if (s.type === 'host') reactFx();
+    leaveBtn(); effects(prev, S); if (s.type === 'host') reactFx();
     // 남은 시간류는 1초마다 따로 갱신하므로 다시 그리기 판단에서는 제외
     const next = JSON.stringify(S, (k,v) => k === 'left' || k === 'chat' || k === 'age' ? 0 : (k === 'cooldown' || k === 'task_wait' || k === 'sabotage' || k === 'win_in' || k === 'report_wait' || k === 'next_meeting') ? v > 0 : v);
     if (next !== sig) { sig = next; render(); }
@@ -7957,13 +7966,65 @@ async function refresh(){
     $('#offline')?.remove();
   } catch (e) {
     console.error('refresh', e);
-    if (s !== session) return;
+    if (s !== session || leaving) return;
     if (e.message === 'NO_ROOM' || e.message === 'NO_PLAYER') {
       toast(e.message === 'NO_ROOM' ? '방이 종료되었습니다' : '참가 연결이 해제되었습니다. 다시 입장해 주세요');
       if (s.type === 'host') { store.set('cm_host', {token:s.token}); session = {type:'host', token:s.token}; S = null; hostSetup(); }
       else { store.set('cm_player', null); joinScreen(s.code); }
     } else if (!$('#offline')) document.body.insertAdjacentHTML('afterbegin', '<div id="offline" class="alert">연결 끊김 — 다시 연결 중…</div>');
   } finally { busy = false; if (again) { again = false; setTimeout(refresh, 150); } }
+}
+/* ---------- 방 나가기 · 방 폭파(폰) ---------- */
+let leaving = false;
+function leaveBtn(){
+  const on = session?.type === 'player' && !!S;
+  document.body.classList.toggle('pl', on);
+  const b = document.getElementById('leaveBtn');
+  if (!on) { b?.remove(); document.getElementById('leaveBox')?.remove(); return; }
+  if (!b) { document.body.insertAdjacentHTML('beforeend', '<button type="button" id="leaveBtn">🚪 나가기</button>'); document.getElementById('leaveBtn').onclick = leaveBox; }
+}
+const inGame = () => !!S && S.status !== 'lobby' && S.status !== 'ended' && S.phase !== 'final';   // 진행 중에는 개발자 비번이 있어야 나감
+function leaveBox(){
+  if (document.getElementById('leaveBox') || session?.type !== 'player') return;
+  const s = session, lock = inGame();
+  const pw = '<input type="password" name="pw" autocomplete="off" placeholder="개발자 비밀번호" required>';
+  const boom = '<button type="submit" class="red" value="boom">💥 방 폭파하고 나가기</button>';
+  document.body.insertAdjacentHTML('beforeend', `<div id="leaveBox" class="ovl"><div class="card lvbox center">${lock
+    ? `<h2>🔒 게임 중이에요</h2><p>중간에 나갈 수 없어요.<br><b>버그가 났을 때만</b> 개발자 비번으로 나가요.</p>
+       <form>${pw}<button type="submit" value="leave">🚪 나만 나가기</button>${boom}<p class="muted">폭파하면 모두가 나가지고 되돌릴 수 없어요.</p></form>`
+    : `<h2>🚪 방에서 나갈까요?</h2><p>처음 화면으로 돌아가요.</p>
+       <button type="button" data-l="go">나가기</button>
+       <button type="button" class="sub" data-l="boom">💥 방 폭파하고 나가기 (개발자)</button>
+       <form hidden><p><b>모두가 방에서 나가지고 되돌릴 수 없어요.</b></p>${pw}${boom}</form>`}
+    <p class="lverr" hidden></p>
+    <button type="button" class="sub" data-l="x">취소</button></div></div>`);
+  const box = document.getElementById('leaveBox'), form = box.querySelector('form'), err = box.querySelector('.lverr');
+  const fail = m => { err.textContent = m; err.hidden = false; };
+  const out = msg => { box.remove(); store.set('cm_player', null); history.replaceState(null, '', location.pathname); home(); toast(msg); };
+  const run = async (btn, fn) => {
+    btn.disabled = true; err.hidden = true; leaving = true;
+    try { const msg = await fn(); leaving = false; if (session === s && msg) return out(msg); }
+    catch (e) { leaving = false; fail(e.message); }
+    btn.disabled = false; refresh();
+  };
+  const wrong = () => { form.pw.value = ''; fail('비밀번호가 달라요'); return ''; };
+  box.onclick = ev => {
+    const b = ev.target.closest('[data-l]'); if (!b) return;
+    if (b.dataset.l === 'x') box.remove();
+    else if (b.dataset.l === 'boom') { b.hidden = true; box.querySelector('[data-l=go]').hidden = true; form.hidden = false; form.pw.focus(); }
+    else run(b, async () => {
+      if (await rpc('cm_leave', {p_token:s.token})) return '방에서 나왔어요';
+      box.remove(); leaving = false; await refresh(); leaveBox(); return '';   // 그사이 게임이 시작됨 → 비번 화면으로
+    });
+  };
+  form.onsubmit = ev => {
+    ev.preventDefault();
+    const btn = ev.submitter || form.querySelector('button[type=submit]'), boomed = btn.value === 'boom';
+    run(btn, async () => {
+      const ok = await rpc(boomed ? 'cm_destroy' : 'cm_leave', {p_token:s.token, p_password:form.pw.value});
+      return ok ? (boomed ? '💥 방을 폭파했어요' : '방에서 나왔어요') : wrong();
+    });
+  };
 }
 function reqUI(){
   const rq = (session?.type === 'host' && S?.join_reqs) || [];
@@ -7986,7 +8047,7 @@ function reqPick(id){
   const kk = (S.kicked || []).map(p => `<option value="${p.id}">${esc(p.name)} 님 자리</option>`).join('');
   document.body.insertAdjacentHTML('beforeend', `<div id="reqPick" class="qrov"><div class="qrbox reqpick"><h1>🙋 ${esc(r.name)} 님을 어떻게 넣을까요?</h1>
     <div class="card"><h2>① 기존 참가자 대신 하기</h2><p class="muted">고른 사람은 퇴장하고, ${esc(r.name)} 님이 그 역할·코드·상태를 그대로 이어받아요.</p><select id="rpT">${pl}</select><button class="green" data-m="replace">대신 합류</button></div>
-    ${kk ? `<div class="card"><h2>② 강퇴된 자리로 들어가기</h2><p class="muted">강퇴된 사람의 역할을 이어받아요 (코드는 새로 발급).</p><select id="rpK">${kk}</select><button class="green" data-m="kicked">그 자리로 합류</button></div>` : ''}
+    ${kk ? `<div class="card"><h2>② 나갔거나 강퇴된 자리로 들어가기</h2><p class="muted">그 사람의 역할을 이어받아요 (코드는 새로 발급).</p><select id="rpK">${kk}</select><button class="green" data-m="kicked">그 자리로 합류</button></div>` : ''}
     <div class="card"><h2>${kk ? '③' : '②'} 새 ${S.mode === 'normal' ? '시민' : '생존자'}으로 합류</h2><p class="muted">남는 자리 없이 새로 한 명이 늘어나요.</p><button class="green" data-m="new">새로 합류</button></div>
     <button class="sub" data-m="cancel">닫기</button></div></div>`);
   const ov = document.getElementById('reqPick');
@@ -8235,7 +8296,7 @@ const draw = () => session.type === 'host' ? renderBoard() : renderPlayer();
 /* ---------- 첫 화면 ---------- */
 function home(){
   inMenu = false; resetScreens(); Settings.close(); Object.values(tracks).forEach(t => t.pause()); document.getElementById('tools')?.remove(); document.body.classList.remove('htools');
-  session = null; S = null; subscribe(''); document.body.classList.remove('zombie');
+  session = null; S = null; leaveBtn(); subscribe(''); document.body.classList.remove('zombie');
   app.innerHTML = `<div class="wrap" style="padding-top:12vh">
     <h1>🔍 CLASS<br>MYSTERY</h1><p class="center muted">우리 반 실시간 추리·생존 게임</p>
     <button data-a="join">📱 참가자로 입장</button>
@@ -8251,7 +8312,7 @@ function device(){
 }
 let myAv = (() => { const v = store.get && store.get('cm_av'); return Number.isInteger(v) ? v : Math.floor(Math.random() * 12); })();
 function joinScreen(code){
-  session = null; S = null; closeModal(); subscribe('');
+  session = null; S = null; leaveBtn(); closeModal(); subscribe('');
   app.innerHTML = `<div class="wrap"><h1>입장하기</h1>
     <form class="card"><label>방 코드<input name="code" inputmode="numeric" maxlength="4" required value="${esc(code)}" placeholder="4자리 숫자"></label>
     <label>이름<input name="name" maxlength="6" required placeholder="이름 (최대 6글자)"></label>
