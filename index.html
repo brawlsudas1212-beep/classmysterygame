@@ -1262,6 +1262,8 @@ button.gcard.pink .gart img { max-height: 100%; height: 100%; width: 100%; objec
 @keyframes ryking { 30% { transform: scale(1.12) rotate(-2deg); box-shadow: 0 0 30px #ffe14d; } 60% { transform: scale(.98) rotate(1deg); } }
 @media (max-width: 800px) { #ryKing { min-height: 0; margin: 0; } #ryKing svg { display: none; } }
 #ryCombo.on::before, #ryKing.on::before { content: none; }
+
+.ryfloat.clapf, #ryPhone[data-k]:not([data-k="1"]) .ryfloat.clapf { font-size: 1.5rem; bottom: 6px; }
 </style>
 </head>
 <body>
@@ -6718,6 +6720,14 @@ function plan(r) {
 }
 const segIndex = (P, x) => P.length ? clamp(Math.floor((x - P[0].s) / P[0].L), 0, P.length - 1) : 0;
 const noteCol = (seg, q) => keysOf(seg.game) ? keysOf(seg.game)[q.k].col : seg.game === 'ball' && q.d === 2 ? '#c65bff' : GAMES[seg.game].col;
+// 내 차례가 아닌 박자 b의 구간 번호 (박수를 칠 수 있는 박자가 아니면 -1)
+const CLAP_MAX = 20, CLAP_COL = '#fff1a8';
+function clapSeg(P, slots, b) {
+  if (!P.length || b < P[0].s || b >= P[P.length - 1].s + P[0].L) return -1;
+  const n = segIndex(P, b);
+  if (slots.includes(n) || (slots.includes(n + 1) && b === P[n].s + P[n].L - 1)) return -1;   // 내 첫 음 바로 앞 박은 제외
+  return n;
+}
 const laneNote = (seg, q) => ({ b: q.b, k: q.k, K: keysOf(seg.game)?.length || 1, sym: keysOf(seg.game)?.[q.k].s, col: noteCol(seg, q) });
 
 /* ---------- 서버 시계 맞추기 ---------- */
@@ -6922,15 +6932,21 @@ function onTap(m) {
   SFX[m.j === 'P' ? 'perfect' : m.j === 'G' ? 'good' : 'miss'](play.fx, ac.currentTime);
 }
 function onCombo(m) { if (play && m && nameOf(m.p)) noteCombo(m.p, Math.min(999, +m.b || 0)); }
-let clapSlot = 0, clapN = 0;
 function onClap(m) {
   if (!play || !play.ready || !m) return;
   const p = nameOf(m.p); if (!p) return;
-  // 박수는 다음 반 박자에 맞춰 내서 음악과 어울리게
-  const x = Math.ceil(beatAt(play.song, songT()) * 2 + .3) / 2;
-  if (x !== clapSlot) { clapSlot = x; clapN = 0; }
-  if (clapN++ < 3) SFX.clap(play.fx, Math.max(ac.currentTime, play.when + play.shift + timeAt(play.song, x)));
-  if (play.claps.length < 30) play.claps.push({ name: p.name, at: songT(), x: Math.random() });
+  play.clapAt = songT();   // 박수 소리는 frame()에서 박자마다
+  const n = Math.min(99, +m.n || 1);
+  if (play.claps.length < 30) play.claps.push({ name: n > 1 ? `${p.name} ×${n}` : p.name, at: songT(), x: Math.random() });
+}
+// 응원 박수가 들어오는 동안에는 박자에 맞춰 박수 소리를 낸다
+function clapSound(T, i) {
+  if (play.clapAt == null || T - play.clapAt > 3.2) return;
+  const b = Math.ceil(beatAt(i, T) + .25);
+  if (b === play.clapB) return;
+  play.clapB = b;
+  const at = Math.max(ac.currentTime, play.when + play.shift + timeAt(i, b));
+  SFX.clap(play.fx, at); SFX.clap(play.fx, at + .012);
 }
 /* AI 참가자는 전광판이 대신 눌러 준다 (AI가 많으면 다 함께 구간 점수는 끝날 때 서버가 채움) */
 function driveBots(T, P, n) {
@@ -7048,6 +7064,21 @@ function crowd(g, group, T, x, W, H, u, max = 86) {
     if (s > 44 && (rows === 1 || row === rows - 1)) A().label(g, p.name.slice(0, 5), px, py + s * .46, Math.max(10, s * .19));
   });
 }
+// 지금 하는 사람: 큰 이름표와 방금 판정
+function nowBand(g, group, T, x, W, H, u, bandH) {
+  const art = A(), n = group.length, cw = Math.min(230 * u, (W - 20) / n), ch = bandH - 24 * u, y0 = H - ch - 6, pulse = Math.max(0, 1 - (x - Math.floor(x)) * 2.4);
+  group.forEach((id, k) => {
+    const p = nameOf(id); if (!p) return;
+    const cx = W / 2 + (k - (n - 1) / 2) * cw, a = actor(id), since = T - a.at, lit = since >= 0 && since < .45, col = lit ? JUDGE[a.j]?.[1] || '#fff' : '#ffe14d';
+    if (lit) art.glow(g, cx, y0 + ch * .4, cw * .7, col, 1 - since / .45);
+    art.rr(g, cx - cw / 2 + 5, y0, cw - 10, ch, 16 * u); art.paint(g, 'rgba(22,8,46,.92)', 4 + pulse * 2, col);
+    const fs = Math.min(ch * .6, cw * .7), hop = since >= 0 && since < .25 ? Math.sin(since / .25 * Math.PI) * fs * .12 : 0;
+    art.face(g, face(p), cx, y0 + ch * .39 - hop, fs);
+    const name = p.name.slice(0, 6);
+    art.label(g, name, cx, y0 + ch - ch * .15, Math.max(12, Math.min(ch * .25, (cw - 16) / Math.max(2, name.length) * 1.15)), '#fff');
+    if (since >= 0 && since < .6 && JUDGE[a.j]) art.pill(g, JUDGE[a.j][0], cx, y0 - 8 * u, Math.max(11, Math.min(20 * u, cw * .13)), JUDGE[a.j][1], '#22093f');
+  });
+}
 // 다음 차례 카드와 3·2·1
 function nextCard(g, P, n, x, W, H, u, cur) {
   const art = A(), nx = P[n]; if (!nx) return;
@@ -7087,12 +7118,13 @@ function draw() {
     rider = face(p);
   }
   const rows = seg.group.length > 18 ? 2 : 1;
-  const many = seg.all || seg.group.length > 1, face0 = seg.all ? 86 : 104;
-  const stageH = many ? SH - (rows * Math.min(face0 * u, W * .94 / Math.ceil(seg.group.length / rows)) * .86) : SH;
-  g.save(); if (many) { const k = stageH / SH; g.translate(W * (1 - k) / 2, 0); g.scale(k, k); }
+  const bandH = clamp(190 * u, 122, SH * .4);
+  const stageH = seg.all ? SH - (rows * Math.min(86 * u, W * .94 / Math.ceil(seg.group.length / rows)) * .86) : SH - bandH;
+  g.save(); if (stageH < SH) { const k = stageH / SH; g.translate(W * (1 - k) / 2, 0); g.scale(k, k); }
   const spot = perform(g, P, n, T, x, W, SH, u, since, j, rider, !seg.all, key);
   g.restore();
-  if (many) crowd(g, seg.group, T, x, W, SH, u, face0);
+  if (seg.all) crowd(g, seg.group, T, x, W, SH, u);
+  else nowBand(g, seg.group, T, x, W, SH, u, bandH);
   // 게임 이름과 방법
   art.pill(g, `${G.ic} ${G.name}`, 16, 52 * u, 30 * u, '#2a1152', '#fff', 'left');
   art.label(g, G.how, 22, 98 * u, 21 * u, '#fff', 'left');
@@ -7101,10 +7133,10 @@ function draw() {
     if (seg.all) art.pill(g, '🎉 다 함께!', W * .5, 52 * u, 38 * u, '#ff3d81');
     else if (p) {
       const who = seg.group.length > 2 ? `${seg.group.length}명` : seg.group.map(id => nameOf(id)?.name).filter(Boolean).join(' · ');
-      art.pill(g, `${seg.group.length === 1 ? (p.team === 0 ? '🔵 ' : p.team === 1 ? '⚪ ' : '') : '🌟 '}${who} 차례!`, W * .5, 52 * u, 38 * u, '#7c3bff');
+      art.pill(g, `🎤 지금 ${seg.group.length === 1 ? (p.team === 0 ? '🔵 ' : p.team === 1 ? '⚪ ' : '') : ''}${who}!`, W * .5, 52 * u, 38 * u, '#7c3bff');
     }
     const pop = [...play.pops].reverse().find(q => seg.group.includes(q.id));
-    if (!seg.all && pop && T - pop.at < .5) {
+    if (seg.group.length === 1 && !seg.all && pop && T - pop.at < .5) {
       const k = (T - pop.at) / .5, combo = play.combo[pop.id] || 0, who = seg.group.length > 1 ? `${nameOf(pop.id)?.name?.slice(0, 5) || ''} ` : '';
       art.burst(g, spot.x, spot.y + 120 * u, 70 * u, k, JUDGE[pop.j][1]);
       art.label(g, `${who}${JUDGE[pop.j][0]}${combo >= 2 ? ' ×' + combo : ''}`, clamp(spot.x, 190 * u, W * .48), clamp(spot.y - k * 30 * u, 150 * u, SH * .42), (54 + Math.max(0, 1 - k * 4) * 22) * u, JUDGE[pop.j][1]);
@@ -7141,7 +7173,7 @@ function draw() {
 
 /* ---------- 순위표 ---------- */
 function teamScore(t) {
-  const list = []; Object.values(R().done || {}).forEach(m => Object.entries(m).forEach(([id, v]) => { if (nameOf(id)?.team === t) list.push(v[0]); }));
+  const list = S().players.filter(p => p.team === t).map(p => p.score);
   return list.length ? Math.round(list.reduce((a, b) => a + b, 0) / list.length * 10) / 10 : 0;
 }
 const ranked = () => { let rank = 0, prev = null; return [...S().players].sort((a, b) => b.score - a.score).map((p, k) => { if (p.score !== prev) { rank = k + 1; prev = p.score; } return { p, rank }; }); };
@@ -7183,6 +7215,7 @@ function frame() {
     const T = songT(), i = play.song, P = plan(R());
     if (P.length) {
       driveBots(T, P, segIndex(P, beatAt(i, T)));
+      clapSound(T, i);
       const last = P[P.length - 1], end = Math.min(play.src.buffer.duration, timeAt(i, last.s + last.L) + 2);
       if (T > end && !play.ending) {
         const p = play; p.ending = true;
@@ -7230,7 +7263,7 @@ function board() {
     app.innerHTML = `<div class="board fit lobby"><h1>🎵 다함께 리듬파티!</h1><div class="cols">
       <div class="card center"><div>방 코드</div><div class="code">${s.code}</div><div class="qr">${qr.createImgTag(8, 0)}</div><p class="muted">${X.esc(url)}</p></div>
       <div class="card"><h2>참가자 ${s.players.length} / 40명</h2><div class="list">${s.players.map(p => `<button class="chip" data-a="kick" data-id="${p.id}" data-n="${X.esc(p.name)}">${X.Chars.of(p, 22)} ${X.esc(p.name)}</button>`).join('') || '<p class="muted">QR을 찍거나 방 코드를 입력해 주세요</p>'}</div>
-        <div class="rules">🎉 <b>다 함께</b> 한 판 → 🙋 <b>몇 명씩</b> 끊김 없이 이어서!<br>앞 차례가 끝날 때 <b>3·2·1·Your Turn!</b>, 바로 내 차례. 점수 기회는 모두 똑같아요. 노트가 <b>판정선</b>에 닿을 때 탭!<br>🔊 전광판(이 컴퓨터) 소리를 켜 주세요.</div>
+        <div class="rules">🎉 <b>다 함께</b> 한 판 → 🙋 <b>몇 명씩</b> 끊김 없이 이어서!<br>앞 차례가 끝날 때 <b>3·2·1·Your Turn!</b>, 바로 내 차례. 점수 기회는 모두 똑같아요. 노트가 <b>판정선</b>에 닿을 때 탭!<br>내 차례가 아닐 땐 <b>1박마다 👏</b> — 박자를 맞추면 점수!<br>🔊 전광판(이 컴퓨터) 소리를 켜 주세요.</div>
         <div class="row"><button class="sub" data-a="bot1">🤖 AI +1</button><button class="sub" data-a="bot5">🤖 AI +5</button><button class="sub" data-a="botx">AI 모두 제거</button></div>
         <button class="green" data-a="start" ${s.players.length < 1 ? 'disabled' : ''}>🎶 노래 고르러 가기</button>
         <button class="sub" data-a="close">방 닫기</button></div></div></div>`;
@@ -7322,7 +7355,46 @@ function ceremony() {
 
 /* =================================================================== 폰 */
 let ph = null, pac = null, praf = 0, lastClap = 0, lastSend = 0;
-let myCombo = { key: '', now: 0, best: 0, sent: 0 };   // 퍼펙트 연속 횟수
+let myCombo = { key: '', now: 0, best: 0, sent: 0, clap: 0 };   // 퍼펙트 연속 횟수, 박수로 얻은 점수
+function clapLoop(P, i, x, T, n, slots, pre, now) {
+  const c = ph.clap;
+  if (!pre && !slots.includes(n)) c.segs[n] ||= { hit: {}, extra: 0 };
+  for (const [key, st] of Object.entries(c.segs)) {
+    const k = +key, seg = P[k]; if (!seg || st.done) continue;
+    const count = seg.L - (slots.includes(k + 1) ? 1 : 0);
+    if (T <= timeAt(i, seg.s + count - 1) + GOOD + .05) continue;
+    st.done = true;
+    const v = Object.values(st.hit), Pn = v.filter(j => j === 'P').length;
+    const pts = count > 0 ? Math.max(0, Math.round(CLAP_MAX * (Pn + .6 * (v.length - Pn)) / count) - st.extra * 3) : 0;
+    c.pending.push([k, Math.min(CLAP_MAX, pts)]); myCombo.clap += pts;
+    if (pts) floatText(`👏 +${pts}점`, CLAP_COL, 'clapf');
+  }
+  // 모아서 보낸다: 내 차례·다 함께가 시작될 때(또는 8개가 쌓이면) 조금씩 시간을 달리해서
+  if (c.pending.length && (slots.includes(n) || c.pending.length >= 8 || x >= P[P.length - 1].s + P[0].L - 1)) {
+    if (!c.flushAt) c.flushAt = now + Math.random() * 1500;
+    else if (now >= c.flushAt) flushClaps();
+  }
+}
+function flushClaps() {
+  const c = ph?.clap; if (!c?.pending.length) return;
+  const items = c.pending.splice(0); c.flushAt = 0;
+  X.rpc('cm_ry_clap', { p_token: X.session().token, p_play: c.play, p_items: items }).catch(() => {});
+}
+function clapPress(P, i, T, slots, now) {
+  const s = S(), c = ph.clap;
+  let b = Math.floor(beatAt(i, T));
+  if (Math.abs(T - timeAt(i, b + 1)) < Math.abs(T - timeAt(i, b))) b++;
+  const n = clapSeg(P, slots, b); if (n < 0) return;
+  const st = c.segs[n] ||= { hit: {}, extra: 0 }; if (st.done) return;
+  const d = Math.abs(T - timeAt(i, b));
+  if (d > GOOD || st.hit[b]) { st.extra++; ph.flash = { at: performance.now(), col: JUDGE.X[1] }; floatText('박자에 맞춰!', JUDGE.X[1], 'clapf'); return; }
+  const j = st.hit[b] = d <= PERF ? 'P' : 'G';
+  ph.flash = { at: performance.now(), col: JUDGE[j][1] };
+  floatText(j === 'P' ? '👏 PERFECT' : '👏 GOOD', JUDGE[j][1], 'clapf');
+  navigator.vibrate?.(10);
+  c.n++;
+  if (now - lastClap > 2500) { lastClap = now + Math.random() * 600; send('clap', { p: s.me.id, n: c.n }); c.n = 0; }
+}
 function comboAdd(j) {
   myCombo.now = j === 'P' ? myCombo.now + 1 : 0;
   myCombo.best = Math.max(myCombo.best, myCombo.now);
@@ -7381,6 +7453,9 @@ function loop() {
   const i = r.song, now = performance.now(), T = srvAt(now) - r.t0, x = beatAt(i, T);
   const pre = x < P[0].s, n = segIndex(P, x), slots = mySlots(), mine = !pre && slots.includes(n);
   const notes = [], cues = [];
+  clapLoop(P, i, x, T, n, slots, pre, now);
+  // 내 차례가 아니면 1박마다 박수 노트
+  for (let b = Math.floor(x) - 1; b <= Math.floor(x) + 5; b++) { const k = clapSeg(P, slots, b); if (k >= 0) notes.push({ b, col: CLAP_COL, done: ph.clap.segs[k]?.hit[b] }); }
   for (const k of slots) {
     const st = ph.turns[k] || (ph.turns[k] = newTurn(P[k])), c = st.c;
     const last = c.notes[c.notes.length - 1].t;
@@ -7405,15 +7480,16 @@ function loop() {
   const nx = pre ? 0 : n + 1, left = P[nx] ? P[nx].s - x : 99, counting = slots.includes(nx) && left > 0 && left <= 4;
   // 버튼 모양: 지금 칠 노트가 남아 있으면 지금 게임, 아니면 다음 게임
   const nowLeft = mine && P[n].notes[P[n].notes.length - 1].t + GOOD > T;
-  const view = nowLeft ? P[n] : counting ? P[nx] : mine ? P[n] : null;
+  const view = nowLeft ? P[n] : counting && left <= 1 ? P[nx] : mine ? P[n] : null;
   const keys = view ? keysOf(view.game) : null;
-  const shown = keys ? notes.filter(q => P[q.seg].game === view.game) : notes;
+  const shown = keys ? notes.filter(q => q.seg != null && P[q.seg].game === view.game) : notes;
   phoneLane({ beat: x, bar: DATA(i).down, notes: shown, cues, flashes: ph.flash ? [{ t: (now - ph.flash.at) / 300, col: ph.flash.col, k: ph.flash.k }] : [] }, keys);
   if (counting) {
     const k = Math.ceil(left) - 1, seg = P[nx], G = GAMES[seg.game];   // 3, 2, 1, 0
     if (ph.tick !== nx * 4 + k) { ph.tick = nx * 4 + k; navigator.vibrate?.(k ? 40 : [70, 40, 70]); beep([2093, 1175, 988, 880][k], k ? .08 : .16); }
     const big = k ? `<span class="rynum n${k}" data-v="${k}">${k}</span>` : `<span class="rynum go">${seg.all ? '다 함께!' : 'Your Turn!'}</span>`;
-    return show(mine ? (seg.all ? 'all' : 'turn') : 'count', big, `${G.ic} ${G.name} ${seg.all ? '' : '· 내 차례 '}준비!`, G.btn);
+    const clapping = !pre && !mine && k > 0;
+    return show(mine ? (seg.all ? 'all' : 'turn') : 'count', big, `${G.ic} ${G.name} ${seg.all ? '' : '· 내 차례 '}준비!${clapping ? ' 👏 계속!' : ''}`, clapping ? '👏' : G.btn);
   }
   if (mine) {
     const seg = P[n], G = GAMES[seg.game], title = seg.all ? '🎉 다 함께!' : '🔥 Your Turn!';
@@ -7421,15 +7497,15 @@ function loop() {
     return show(seg.all ? 'all' : 'turn', title, `${G.ic} ${G.how}`, G.btn);
   }
   if (pre) return show('ready', slots.includes(0) ? '곧 다 함께!' : '👏 응원 준비', '판정선을 잘 보세요', '🎵');
-  if (slots.includes(nx)) return show('ready', '⚡ 다음이 내 차례!', `${GAMES[P[nx].game].ic} 3·2·1을 기다려요`, '👏');
+  if (slots.includes(nx)) return show('ready', '⚡ 다음이 내 차례!', `${GAMES[P[nx].game].ic} 3·2·1까지 👏 계속!`, '👏');
   const next = slots.find(k => k > n);
   const ahead = next == null ? 0 : P.slice(n + 1, next).length;
-  show('clap', next == null ? '👏 응원 타임' : `내 차례까지 ${ahead}번`, `지금: ${P[n].all ? '다 함께' : P[n].group.map(id => X.esc(nameOf(id)?.name || '')).join(' · ')}`, '👏');
+  show('clap', '👏 1박마다 짝!', `지금 ▶ ${P[n].all ? '다 함께' : P[n].group.map(id => X.esc(nameOf(id)?.name || '')).join(' · ')}${next == null ? '' : ` · 내 차례까지 ${ahead}번`}<br>박수 점수 +${myCombo.clap}`, '👏');
 }
-function floatText(text, color) {
+function floatText(text, color, cls = 'main') {
   const box = $('ryPhone'); if (!box) return;
-  box.querySelectorAll('.ryfloat').forEach((e, k, a) => { if (k < a.length - 1) e.remove(); });
-  const e = document.createElement('div'); e.className = 'ryfloat'; e.textContent = text; e.style.color = color; box.appendChild(e); setTimeout(() => e.remove(), 800);
+  box.querySelectorAll('.ryfloat.' + cls).forEach((e, k, a) => { if (cls === 'clapf' || k < a.length - 1) e.remove(); });
+  const e = document.createElement('div'); e.className = 'ryfloat ' + cls; e.textContent = text; e.style.color = color; box.appendChild(e); setTimeout(() => e.remove(), 800);
 }
 function press(e) {
   e.preventDefault();
@@ -7454,10 +7530,7 @@ function press(e) {
     if (T > st.c.notes[0].t - .3 && T < st.c.notes[st.c.notes.length - 1].t + .3) inside = { k, st };
   }
   const where = hit || inside;
-  if (!where) {   // 내 차례가 아니면 박수
-    if (performance.now() - lastClap > 700) { lastClap = performance.now(); send('clap', { p: s.me.id }); floatText('짝! 👏', '#fff1a8'); navigator.vibrate?.(10); }
-    return;
-  }
+  if (!where) return clapPress(plan(r), r.song, T, mySlots(), performance.now());   // 내 차례가 아니면 박자 박수
   let jd = 'X';
   if (hit) { jd = bd <= PERF ? 'P' : 'G'; hit.st.res[hit.j] = jd; hit.st.acc[hit.j] = Math.max(0, 1 - bd / GOOD); }
   else where.st.extra++;
@@ -7476,11 +7549,11 @@ function player() {
   const s = S(), r = R(), app = X.app, me = s.me;
   app.onclick = null;
   if (s.phase === 'final') {
-    stopPhone();
+    flushClaps(); stopPhone();
     const mine = s.players.find(p => p.id === me.id), rank = 1 + s.players.filter(p => p.score > (mine?.score || 0)).length;
     let P = 0, G = 0, M = 0; Object.values(r.done || {}).forEach(m => { const v = m[me.id]; if (v) { P += v[1]; G += v[2]; M += v[3]; } });
     const played = (r.turns || []).some(g => g.includes(me.id));
-    app.innerHTML = `<div class="wrap"><h1>🎵 결과</h1><div class="card center">${played ? `<div class="big">${mine?.score || 0}점</div><p>${r.how === 'team' ? `${me.team === 0 ? '청팀' : '백팀'} · ` : ''}${rank}위 (${s.players.length}명)</p><p class="muted">PERFECT ${P} · GOOD ${G} · MISS ${M}</p>${myCombo.best >= 2 ? `<p>🔥 최고 퍼펙트 콤보 ×${myCombo.best}</p>` : ''}` : '<div class="big">👏</div><p>이번 곡은 응원했어요</p>'}<p class="rybig">🏆 ${X.esc(s.winner || '')}</p></div><p class="center muted">전광판에서 발표를 확인하세요</p></div>`;
+    app.innerHTML = `<div class="wrap"><h1>🎵 결과</h1><div class="card center">${played ? `<div class="big">${mine?.score || 0}점</div><p>${r.how === 'team' ? `${me.team === 0 ? '청팀' : '백팀'} · ` : ''}${rank}위 (${s.players.length}명)</p><p class="muted">PERFECT ${P} · GOOD ${G} · MISS ${M}</p>${myCombo.best >= 2 ? `<p>🔥 최고 퍼펙트 콤보 ×${myCombo.best}</p>` : ''}${myCombo.clap ? `<p>👏 박수 점수 +${myCombo.clap}</p>` : ''}` : '<div class="big">👏</div><p>이번 곡은 응원했어요</p>'}<p class="rybig">🏆 ${X.esc(s.winner || '')}</p></div><p class="center muted">전광판에서 발표를 확인하세요</p></div>`;
     return;
   }
   if (s.phase === 'select') {
@@ -7496,10 +7569,11 @@ function player() {
     ph = { turns: {}, key, shown: '' };
   }
   if (!ph) ph = { turns: {}, key, shown: '' };
+  if (ph.clap?.key !== key) ph.clap = { key, play: r.play, segs: {}, pending: [], flushAt: 0, n: 0 };
   app.querySelector('.ryme').innerHTML = meHtml();
   if (ph.key !== key) Object.assign(ph, { turns: {}, key, last: null, tick: -1, shown: '' });
   const round = `${s.code}-${r.play}`;
-  if (myCombo.key !== round) myCombo = { key: round, now: 0, best: 0, sent: 0 };
+  if (myCombo.key !== round) myCombo = { key: round, now: 0, best: 0, sent: 0, clap: 0 };
   comboDraw();
   if (ph.synced !== `${s.phase}${r.play}`) { ph.synced = `${s.phase}${r.play}`; sync(); }
   if (!praf) praf = requestAnimationFrame(loop);
@@ -7581,7 +7655,7 @@ const goal = (mode, faction) => mode === 'normal'
 })();
 
 /* ---------- 서버 호출 ---------- */
-const RETRY_OK = new Set(['cm_state', 'cm_now', 'cm_ry_submit', 'cm_ry_cal', 'cm_qz_answer', 'cm_qz_guess', 'cm_qz_submit', 'cm_heartbeat']);   // 다시 보내도 안전한 호출
+const RETRY_OK = new Set(['cm_state', 'cm_now', 'cm_ry_submit', 'cm_ry_cal', 'cm_ry_clap', 'cm_qz_answer', 'cm_qz_guess', 'cm_qz_submit', 'cm_heartbeat']);   // 다시 보내도 안전한 호출
 let lastOk = performance.now();
 async function rpc(fn, args) {
   const tries = RETRY_OK.has(fn) ? 3 : 1;
