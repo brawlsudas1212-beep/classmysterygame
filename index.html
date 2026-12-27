@@ -1323,6 +1323,30 @@ body:has(#modal:not([hidden])) #leaveBtn { display: none; }
 .recbar { height: 8px; background: #ffffff1c; border-radius: 4px; overflow: hidden; } .recbar i { display: block; height: 100%; width: 0; background: #ffd23f; }
 .recbtns { display: flex; gap: 10px; align-items: center; } .recbtns button { width: auto; margin: 0; } .recdl { color: #7dff9e; font-weight: 800; } .recdl[hidden] { display: none; }
 
+/* 💬 전 게임 채팅 */
+#chatFab { position: absolute; top: 8px; left: 8px; z-index: 6; width: auto; min-height: 0; margin: 0; padding: 7px 12px; font-size: .85rem; border-radius: 999px; border: 1px solid #fff6; background: #000a; color: #fff; box-shadow: none; }
+#chatFab i { font-style: normal; display: inline-block; margin-left: 5px; min-width: 1.4em; padding: 0 4px; border-radius: 999px; background: #ff4d6d; color: #fff; font-weight: 800; }
+#chatPeek { position: absolute; top: 10px; left: 96px; right: 110px; z-index: 6; pointer-events: none; font-size: .8rem; line-height: 1.6; color: #fff; }
+#chatPeek div { background: #000c; border-radius: 8px; padding: 2px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#chatPeek b, #chatTick b, #chatSheet .clog b { color: #ffd86b; margin-right: .3em; }
+body:has(#modal:not([hidden])) :is(#chatFab, #chatPeek, #chatSheet) { display: none; }
+#chatSheet { position: fixed; left: 8px; right: 8px; top: 48px; margin: 0 auto; max-width: 520px; height: min(340px, 48dvh); z-index: 9; display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 16px; border: 1px solid #ffffff55; background: #15162cfa; color: #fff; box-shadow: 0 10px 40px #000b; }
+#chatSheet .chd { display: flex; justify-content: space-between; align-items: center; }
+#chatSheet button { width: auto; min-height: 40px; margin: 0; padding: 6px 14px; white-space: nowrap; }
+#chatSheet .clog { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; text-align: left; word-break: break-word; }
+#chatSheet .cnone { color: #b9b5e0; }
+#chatSheet .cwhy { margin: 0; text-align: center; color: #ffd86b; font-size: .9rem; }
+#chatSheet form { display: flex; gap: 6px; margin: 0; }
+#chatSheet form[hidden] { display: none; }
+#chatSheet input { flex: 1; min-width: 0; margin: 0; }
+#chatTick { position: fixed; left: 12px; bottom: 13vh; z-index: 7; width: min(300px, 22vw); display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+#chatTick div { background: #000d; color: #fff; border: 1px solid #ffffff33; border-radius: 12px; padding: 6px 12px; font-size: clamp(14px, 1.2vw, 20px); word-break: break-word; }
+#tools #chatBtn { min-width: 44px; padding-left: 12px; padding-right: 12px; }
+@media (min-width: 761px) and (min-height: 501px) {
+  body.htools .board.fit .top, body.htools .qtop, body.htools .ncbrd .nctop, body.htools .bmtop { padding-right: var(--toolsw, 500px); }
+  body.htools .board.fit.lobby:not(:has(.cols > .card .code)) > h1 { margin-top: 46px; }
+}
+
 /* 📄 상세 기록 */
 .reclog[hidden] { display: none; }
 .rectabs { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -4759,12 +4783,129 @@ function open() {
       if (list === null) { e.target.pw.value = ''; return msg('비밀번호가 달라요'); }
       e.target.hidden = true;
       msg(list.length ? '' : '아직 기록이 없어요. 게임을 하면 자동으로 쌓여요.');
-      $('.reclist').innerHTML = list.map(c => `<div class="recrow"><div><b>${esc(MODE[c.mode] || c.mode)}${c.code === 'TEST' ? ' · AI TEST' : ''}</b><small>${esc(when(c.at).text)} · ${c.players}명${c.rounds ? ` · ${c.rounds}라운드` : ''} · ${c.sec < 60 ? c.sec + '초' : Math.round(c.sec / 60) + '분'} 진행${c.done ? '' : ' · 진행 중'}</small></div><button data-r="go" data-id="${c.id}">🎬 영상 받기</button><button class="red" data-r="del" data-id="${c.id}" data-n="${esc(`${MODE[c.mode] || c.mode} · ${when(c.at).text}`)}">🗑 삭제</button></div>`).join('');
+      $('.reclist').innerHTML = list.map(c => `<div class="recrow"><div><b>${esc(MODE[c.mode] || c.mode)}${c.code === 'TEST' ? ' · AI TEST' : ''}</b><small>${esc(when(c.at).text)} · ${c.players}명${c.rounds ? ` · ${c.rounds}라운드` : ''} · ${c.sec < 60 ? c.sec + '초' : Math.round(c.sec / 60) + '분'} 진행${c.done ? '' : ' · 진행 중'}</small></div><button data-r="go" data-id="${c.id}">🎬 영상 받기</button><button class="sub" data-r="log" data-id="${c.id}">📄 상세 기록</button><button class="red" data-r="del" data-id="${c.id}" data-n="${esc(`${MODE[c.mode] || c.mode} · ${when(c.at).text}`)}">🗑 삭제</button></div>`).join('');
     } catch (err) { msg(err.message); }
   };
   $('input').focus();
 }
 return { init, open, close, renderer, record, avatars, say, logText };
+})();
+</script>
+<script>/* 💬 전 게임 채팅: 메시지는 실시간 방송으로 바로 붙인다(게임 상태를 다시 읽지 않아 렉 없음) */
+const Chat = (() => {
+'use strict';
+let X = null, room = '', log = [], unread = 0, loaded = false, wasBusy = false, peekT = 0;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = id => document.getElementById(id);
+const init = ctx => { X = ctx; };
+const isMafia = m => m === 'normal' || m === 'zombie';
+const quietSong = S => S.mode === 'rhythm' && S.status !== 'lobby' && (S.phase === 'warm' || S.phase === 'song');
+const inlineChat = S => isMafia(S.mode) && S.status === 'meeting' && S.phase === 'discuss';   // 회의 화면에는 원래 채팅창이 있음
+
+// 서버(cm_chat_send)와 같은 규칙. 빈 문자열이면 보낼 수 있음
+function lock(S) {
+  if (S.chat_off) return '🔇 선생님이 채팅을 꺼 두었어요';
+  if (S.paused) return '⏸ 일시정지 중이에요';
+  if (S.status === 'lobby') return '';
+  if (isMafia(S.mode) && S.status !== 'ended') {
+    if (S.me && S.me.status !== 'alive') return '👻 관전 중에는 읽기만 할 수 있어요';
+    if (S.status === 'meeting' && (S.phase === 'night' || S.phase === 'vote')) return '🌙 밤과 투표 중에는 잠겨요';
+  }
+  if (S.mode === 'quiz' && S.phase === 'solve') return '🔒 문제 푸는 동안에는 잠겨요';
+  if (quietSong(S)) return '🎵 연주 중에는 잠겨요';
+  return '';
+}
+const line = c => `<div><b>${esc(c.name)}</b> ${esc(c.text)}</div>`;
+function add(c) {
+  if (log.some(x => x.id === c.id)) return false;
+  log.push(c); log.sort((a, b) => a.id - b.id); if (log.length > 60) log.shift();
+  return true;
+}
+function paint(force) {
+  const el = document.querySelector('#chatSheet .clog'); if (!el) return;
+  const atEnd = force || el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+  el.innerHTML = log.length ? log.map(line).join('') : '<div class="cnone">아직 대화가 없어요</div>';
+  if (atEnd) el.scrollTop = el.scrollHeight;
+}
+function badge() { const b = $('chatFab'); if (b) b.innerHTML = '💬' + (unread ? `<i>${unread > 9 ? '9+' : unread}</i>` : ' 채팅'); }
+function push(m) {
+  const S = X.S(), s = X.session(); if (!S || !s || !add(m)) return;
+  if (s.type === 'host') return tick(m);
+  if ($('chatSheet')) return paint();
+  if (quietSong(S) || inlineChat(S)) return;
+  unread++; badge();
+  const p = $('chatPeek'); if (p) { p.innerHTML = line(m); clearTimeout(peekT); peekT = setTimeout(() => { p.textContent = ''; }, 4000); }
+}
+function tick(m) {
+  const S = X.S(); if (inlineChat(S)) return;
+  let t = $('chatTick'); if (!t) { t = document.createElement('div'); t.id = 'chatTick'; document.body.appendChild(t); }
+  const d = document.createElement('div'); d.innerHTML = `<b>${esc(m.name)}</b> ${esc(m.text)}`; t.appendChild(d);
+  while (t.children.length > 4) t.firstChild.remove();
+  setTimeout(() => d.remove(), 10000);
+}
+async function load() {
+  const s = X.session(); if (!s?.token) return;
+  try { const list = await X.rpc('cm_chat_list', { p_token: s.token }); if (Array.isArray(list)) { list.forEach(add); loaded = true; paint(true); } } catch {}
+}
+const closeSheet = () => $('chatSheet')?.remove();
+function openSheet() {
+  if ($('chatSheet')) return closeSheet();
+  unread = 0; badge(); if ($('chatPeek')) $('chatPeek').textContent = '';
+  const el = document.createElement('div'); el.id = 'chatSheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '채팅');
+  el.innerHTML = `<div class="chd"><b>💬 채팅</b><button type="button" class="sub">닫기 ✖</button></div><div class="clog"></div><p class="cwhy" hidden></p><form><input maxlength="100" autocomplete="off" enterkeyhint="send" placeholder="메시지 (수업 기록에 저장돼요)"><button>전송</button></form>`;
+  document.body.appendChild(el);
+  el.querySelector('.chd button').onclick = closeSheet;
+  el.querySelector('form').onsubmit = async e => {
+    e.preventDefault();
+    const i = el.querySelector('input'), t = i.value.trim(), s = X.session(); if (!t || !s) return;
+    i.value = '';
+    const last = log.length ? log[log.length - 1].id : 0;
+    try {
+      await X.rpc('cm_chat_send', { p_token: s.token, p_text: t });
+      setTimeout(() => { if (!log.some(c => c.id > last)) load(); }, 1500);   // 실시간 연결이 끊겨 있으면 직접 읽어 온다
+    } catch (err) { X.toast(err.message); if (!i.value) i.value = t; }
+  };
+  state(); paint(true); if (!loaded) load();
+}
+function state() {
+  const el = $('chatSheet'), S = X.S(); if (!el || !S) return;
+  const why = lock(S), p = el.querySelector('.cwhy');
+  p.hidden = !why; p.textContent = why; el.querySelector('form').hidden = !!why;
+}
+// 화면을 다시 그릴 때마다 호출: 버튼을 보이고 감추고, 급한 순간에는 창을 닫는다
+function sync() {
+  if (!X) return;
+  const S = X.S(), s = X.session();
+  const code = S?.code || '';
+  if (code !== room) { room = code; log = []; unread = 0; loaded = false; wasBusy = false; closeSheet(); $('chatTick')?.remove(); }
+  const phone = !!S && s?.type === 'player', host = !!S && s?.type === 'host';
+
+  let fab = $('chatFab'), peek = $('chatPeek');
+  if (!phone || quietSong(S) || inlineChat(S)) { fab?.remove(); peek?.remove(); closeSheet(); }
+  else {
+    if (!fab) {
+      document.body.insertAdjacentHTML('beforeend', '<button type="button" id="chatFab"></button><div id="chatPeek" aria-live="polite"></div>');
+      $('chatFab').onclick = openSheet; badge();
+    }
+    // 퀴즈 풀이 시작·폭탄이 내게 옴·밤/투표 시작 → 게임 화면이 가려지지 않게 창을 닫는다
+    const busy = !!lock({ ...S, chat_off: false, paused: false }) || (S.mode === 'bomb' && !!S.me?.bomb);
+    if (busy && !wasBusy) closeSheet();
+    wasBusy = busy;
+    state();
+  }
+
+  const tools = $('tools');
+  let hb = $('chatBtn');
+  if (host && tools && S.status) {
+    if (!hb) { tools.insertAdjacentHTML('afterbegin', '<button type="button" id="chatBtn" class="sub"></button>'); hb = $('chatBtn'); hb.onclick = () => X.host('chat', { on: !!X.S().chat_off }, hb); }
+    hb.textContent = S.chat_off ? '🔇' : '💬';
+    hb.setAttribute('aria-label', S.chat_off ? '채팅 켜기' : '채팅 끄기');
+    requestAnimationFrame(() => document.body.style.setProperty('--toolsw', tools.offsetWidth + 8 + 'px'));
+    hb.title = S.chat_off ? '채팅이 꺼져 있어요. 누르면 켭니다' : '누르면 학생 채팅을 끕니다';
+    if (S.chat_off || inlineChat(S)) $('chatTick')?.remove();
+  } else { hb?.remove(); if (!host) $('chatTick')?.remove(); }
+}
+return { init, sync, push, lock };
 })();
 </script>
 <script>/* 🌙 진행 해설: 마피아 · 폭탄 돌리기 · 눈치게임 · 퀴즈 릴레이 (전광판에서만) — 단계가 바뀔 때 AI 목소리 + 자막 */
@@ -8427,6 +8568,7 @@ let leaving = false;
 function leaveBtn(){
   const on = session?.type === 'player' && !!S;
   document.body.classList.toggle('pl', on);
+  Chat.sync();
   const b = document.getElementById('leaveBtn');
   if (!on) { b?.remove(); document.getElementById('leaveBox')?.remove(); return; }
   if (!b) { document.body.insertAdjacentHTML('beforeend', '<button type="button" id="leaveBtn">🚪 나가기</button>'); document.getElementById('leaveBtn').onclick = leaveBox; }
@@ -8733,7 +8875,7 @@ const render = () => {
   document.body.classList.toggle('zombie', S?.mode === 'zombie'); if (!['quiz', 'bomb', 'nunchi', 'rhythm'].includes(S?.mode)) app.onclick = null;
   const k = [session?.type, S?.mode, S?.status, S?.phase, S?.round ?? S?.nc?.rnd].join('|'), sw = k !== scrKey;
   if (sw && scrKey) ghostOut();
-  const r = draw(); paintChat(); countUps();
+  const r = draw(); paintChat(); countUps(); Chat.sync();
   if (sw) { scrKey = k; enterAnim(); }
   return r;
 };
@@ -8962,6 +9104,7 @@ function codeEntry(){
 /* ---------- 회의 채팅 ---------- */
 function addChat(m){
   if (!S || !m) return;
+  Chat.push(m);
   if (S.status !== 'meeting') return;
   S.chat ||= [];
   if (!S.chat.some(c => c.id === m.id)) { S.chat.push(m); if (S.chat.length > 60) S.chat.shift(); }
@@ -9254,6 +9397,7 @@ Quiz.init({ music, openGuide, Chars, app, esc, rpc, toast, FX, qrcode, S: () => 
   closeRoom });
 
 Rec.init({ rpc });
+Chat.init({ rpc, toast, host, S: () => S, session: () => session });
 Rhythm.init({ rpc, toast, esc, Chars, app, qrcode, sb, C, S: () => S, session: () => session, host, refresh, bind, closeRoom, Next, Ceremony });
 
 /* ---------- 시작 ---------- */
