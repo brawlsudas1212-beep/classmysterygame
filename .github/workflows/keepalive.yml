@@ -1,0 +1,23 @@
+# 무료 Supabase 서버가 1주일 미사용으로 잠들지 않게, 3일마다 읽기 요청을 한 번 보냅니다.
+# 주소와 키는 게임 페이지에도 들어 있는 공개용 값입니다.
+name: keepalive
+on:
+  schedule:
+    - cron: '37 2 */3 * *'   # 3일마다 한국시간 오전 11:37 무렵
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/keepalive.yml']
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 서버 깨어 있게 하기
+        run: |
+          out=$(curl -sS --fail-with-body --retry 3 --max-time 30 \
+            -X POST 'https://bwsbavprmiznrjgrfwvf.supabase.co/rest/v1/rpc/cm_join_status' \
+            -H 'apikey: sb_publishable_aGHcKdnANyCPaRr9tiS8yQ_MEonWv6q' \
+            -H 'Content-Type: application/json' \
+            -d '{"p_code":"ZZZZ","p_device":"keepalive"}')
+          echo "$out"
+          echo "$out" | grep -q '"status"'
