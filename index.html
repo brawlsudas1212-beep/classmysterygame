@@ -1120,6 +1120,87 @@ body:has(#rv) #narr{bottom:76px}
 .sky .rv2goal{position:absolute;left:0;right:0;top:4px;text-align:center;font-weight:900;color:#ffe27a;margin-left:min(270px,30vw)}
 @media (max-width:700px){.rvrank{top:auto;bottom:66px;width:44vw}.turf,.sky{margin-left:0}.sky .rv2goal{margin-left:0}}
 @media (prefers-reduced-motion:reduce){button.gcard.grand,.grq,.nclock>b{animation:none}}
+
+/* ---------- 🎵 리듬파티 ---------- */
+.gcard.pink { border-color: #ff7ec9; }
+.board.ry { max-width: 1600px; margin: 0 auto; }
+.rysel h1 { text-align: center; }
+.rysongs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 12px 0; }
+.rysong { border: 3px solid rgba(255,255,255,.18); border-radius: 22px; padding: 18px; text-align: center; background: rgba(30,18,60,.85); cursor: pointer; transition: transform .15s, border-color .15s; }
+.rysong .ryic { font-size: clamp(3rem, 9vh, 6rem); line-height: 1.15; }
+.rysong h2 { margin: 6px 0; }
+.rysong p { margin: 4px 0 8px; }
+.rysong small { display: block; opacity: .75; margin-bottom: 8px; }
+.rysong.sel { border-color: var(--c); box-shadow: 0 0 28px var(--c); transform: translateY(-4px); }
+.rysong.playing .ryic { animation: rybounce .42s infinite alternate ease-in-out; }
+@keyframes rybounce { to { transform: translateY(-12px) scale(1.08); } }
+.ryopt { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 6px 0; }
+.ryopt > span { font-weight: 800; min-width: 70px; }
+.ryopt button, .ryact button { width: auto; margin: 0; }
+.ryseg { background: rgba(255,255,255,.1); color: #fff; }
+.ryseg.on { background: #ffd54a; color: #241043; }
+.ryact { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
+.ryact .green { font-size: 1.4rem; min-height: 60px; padding-inline: 36px; }
+.rybig { font-size: clamp(1.4rem, 3vw, 2.4rem); text-align: center; }
+.rybeats { display: flex; justify-content: center; gap: 14px; margin: 26px 0; flex-wrap: wrap; }
+.rybeats i { width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.25); }
+.rybeats i.listen { background: rgba(90,169,255,.45); }
+.rybeats i.on { background: #ffe14d; transform: scale(1.35); box-shadow: 0 0 24px #ffe14d; }
+.board.ryplay { height: calc(100dvh - 24px); display: flex; flex-direction: column; gap: 8px; max-width: none; }
+.rytop { display: flex; align-items: center; gap: 12px; }
+.rytop h2 { margin: 0; white-space: nowrap; }
+.ryturns button { width: auto; margin: 0; white-space: nowrap; }
+@media (min-width: 801px) { .rytop { padding-right: 440px; min-height: 46px; } }
+.ryprog { flex: 1; height: 12px; border-radius: 8px; background: rgba(255,255,255,.15); overflow: hidden; }
+.ryprog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ff7ec9, #ffe14d); }
+.rymain { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr minmax(190px, 17vw); gap: 10px; }
+.rystage { position: relative; min-height: 0; border-radius: 18px; overflow: hidden; border: 4px solid #2a1050; }
+.rystage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rymain aside { overflow: hidden; margin: 0; padding: 10px; }
+.rymain aside h3 { margin: 0 0 6px; }
+.ryrow { display: flex; align-items: center; gap: 6px; padding: 3px 0; font-size: 1.05rem; }
+.ryrow em { font-style: normal; width: 1.6em; opacity: .7; }
+.ryrow span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ryteams { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.ryteams > div { border-radius: 12px; text-align: center; padding: 6px; font-weight: 800; }
+.ryteams b { display: block; font-size: 1.8rem; }
+.ryteams .blue, .ryt.blue { background: #2f7cf6; color: #fff; }
+.ryteams .white, .ryt.white { background: #f4f4f8; color: #222; }
+.ryt { font-style: normal; font-size: .8em; border-radius: 6px; padding: 0 5px; margin-right: 4px; }
+.ryturns { display: grid; grid-template-columns: 3fr 2fr auto auto; gap: 10px; }
+@media (max-width: 800px) { .ryturns { grid-template-columns: 1fr 1fr; } }
+.ryturns > div { display: flex; align-items: center; gap: 8px; overflow: hidden; white-space: nowrap; border-radius: 14px; padding: 8px 12px; background: rgba(255,255,255,.1); min-height: 46px; }
+#ryNow { font-size: 1.4rem; background: rgba(255,126,201,.35); }
+.rychip { display: inline-flex; align-items: center; gap: 4px; }
+.ryfinal { max-width: 560px; margin: 0 auto; max-height: 46vh; overflow: auto; }
+@media (max-width: 800px) { .rysongs { grid-template-columns: 1fr; } .rymain { grid-template-columns: 1fr; } .rymain aside { display: none; } }
+
+/* 폰 */
+#ryPhone { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; background: #241043; z-index: 5; }
+#ryPhone[data-m=ready] { background: #7a3d00; }
+#ryPhone[data-m=count] { background: #b0185a; }
+#ryPhone[data-m=turn] { background: #0c6b45; }
+#ryPhone[data-m=listen] { background: #1f3f8f; }
+#ryPhone h1 { margin: 0; font-size: 2.3rem; }
+#ryPhone p { margin: 0; min-height: 1.5em; }
+.ryme { position: absolute; top: 14px; left: 0; right: 0; font-weight: 800; opacity: .85; }
+#ryPad { position: relative; width: min(78vw, 56vh, 420px); height: min(78vw, 56vh, 420px); border-radius: 50%; border: 10px solid rgba(255,255,255,.85); background: radial-gradient(circle at 35% 30%, #ff9ad5, #d6337e 70%); color: #fff; font-size: 3rem; font-weight: 900; touch-action: none; -webkit-tap-highlight-color: transparent; margin: 12px 0 0; padding: 0; }
+#ryPhone[data-m=turn] #ryPad { background: radial-gradient(circle at 35% 30%, #fff27a, #ff9f1c 70%); color: #3a1b00; }
+#ryPhone[data-m=clap] #ryPad, #ryPhone[data-m=result] #ryPad { background: radial-gradient(circle at 35% 30%, #8f7bd8, #4b3391 70%); font-size: 4rem; }
+#ryPad.hit { animation: ryhit .18s ease-out; }
+@keyframes ryhit { 40% { transform: scale(.93); } }
+#ryPad[data-j]::after { content: attr(data-j); position: absolute; left: 0; right: 0; bottom: 14%; font-size: 1.6rem; color: var(--jc); text-shadow: 0 2px 6px #000; }
+#ryPhone:not([data-m=turn]) #ryPad::after { content: ''; }
+/* 리듬파티 카드: 아래 줄 전체를 쓰는 가로 카드 */
+.gsel .gcards button.gcard.pink { grid-column: 1 / -1; box-shadow: 0 0 0 2px #ff7ec966, 0 12px 30px #000a; background: #2a1230; }
+button.gcard.pink .gplay { background: linear-gradient(180deg, #ff9ad5, #d6337e); color: #fff; }
+@media (min-width: 800px) {
+  .gsel .gcards button.gcard.pink { flex-direction: row; align-items: center; }
+  button.gcard.pink .gart { width: 230px; flex: none; }
+  button.gcard.pink .gbody { flex: 1; }
+  button.gcard.pink .gplay { flex: none; margin-right: 18px; min-width: 180px; }
+}
+button.gcard.pink .gart img { max-height: 100%; height: 100%; width: 100%; object-fit: contain; }
 </style>
 </head>
 <body>
@@ -4377,7 +4458,7 @@ return { flow, close, preload, get active() { return cur ? (cur.el.classList.con
 <script>/* 🔁 한 게임이 끝난 뒤: 랜덤으로 / 이 게임으로 / 다른 게임으로 · 🎲 랜덤 모드 룰렛 */
 const Next = (() => {
 'use strict';
-const G = { mafia: ['🔍', '마피아 게임'], quiz: ['🎯', '무한 퀴즈 릴레이'], bomb: ['💣', '폭탄 돌리기'], nunchi: ['👀', '눈치게임'] };
+const G = { mafia: ['🔍', '마피아 게임'], quiz: ['🎯', '무한 퀴즈 릴레이'], bomb: ['💣', '폭탄 돌리기'], nunchi: ['👀', '눈치게임'], rhythm: ['🎵', '리듬파티'] };
 const gameOf = m => m === 'normal' || m === 'zombie' ? 'mafia' : m;
 const modeOf = g => g === 'mafia' ? (Math.random() < .5 ? 'normal' : 'zombie') : g;
 const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
@@ -4409,7 +4490,7 @@ const html = () => `<div class="nxrow"><button class="nx rand" data-next="random
 let busy = false;
 function go(mode, b) { if (busy) return; busy = true; Promise.resolve(X.host('switch', { mode }, b)).finally(() => { busy = false; }); }
 function chooser(S) {
-  const list = [['normal', '🔍', '마피아 · 일반'], ['zombie', '🧟', '마피아 · 좀비'], ['quiz', '🎯', '무한 퀴즈 릴레이'], ['bomb', '💣', '폭탄 돌리기'], ['nunchi', '👀', '눈치게임']];
+  const list = [['normal', '🔍', '마피아 · 일반'], ['zombie', '🧟', '마피아 · 좀비'], ['quiz', '🎯', '무한 퀴즈 릴레이'], ['bomb', '💣', '폭탄 돌리기'], ['nunchi', '👀', '눈치게임'], ['rhythm', '🎵', '다함께 리듬파티']];
   const me = open('choose', `<div class="nxbox"><h2>🎮 어떤 게임으로 할까요?</h2><p>참가자 ${S.players.length}명은 그대로 남아요</p><div class="nxlist">${list.map(([m, ic, n]) => { const low = (m === 'normal' || m === 'zombie') && S.players.length < 4;
     return `<button data-m="${m}" class="${m === S.mode ? 'cur' : ''}"><b>${ic}</b><span>${n}${m === S.mode ? '<em>지금 게임</em>' : low ? '<em>4명부터</em>' : ''}</span></button>`; }).join('')}</div><button class="sub" data-m="">← 돌아가기</button></div>`);
   me.onclick = e => { const b = e.target.closest('[data-m]'); if (!b) { if (e.target === me) close(); return; } const m = b.dataset.m; close(); if (m) go(m); };
@@ -6002,6 +6083,608 @@ const ART3D = {
   nunchi: 'data:image/webp;base64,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',
 };
 </script>
+<script>const RY_SONG=[{"ref":0.50812,"down":1,"dur":153.17,"beats":[0.09,0.518,0.945,1.373,1.8,2.228,2.655,3.083,3.51,3.938,4.365,4.793,5.22,5.647,6.075,6.502,6.93,7.357,7.784,8.212,8.639,9.066,9.494,9.921,10.348,10.775,11.203,11.63,12.057,12.484,12.911,13.339,13.766,14.193,14.62,15.047,15.474,15.901,16.328,16.756,17.183,17.61,18.037,18.463,18.89,19.317,19.744,20.171,20.598,21.025,21.452,21.879,22.306,22.733,23.16,23.586,24.013,24.44,24.867,25.293,25.72,26.147,26.573,27.0,27.427,27.854,28.28,28.707,29.133,29.56,29.986,30.413,30.84,31.266,31.692,32.119,32.545,32.972,33.398,33.825,34.251,34.677,35.104,35.53,35.956,36.383,36.809,37.235,37.661,38.088,38.514,38.94,39.366,39.792,40.218,40.644,41.071,41.497,41.923,42.349,42.775,43.201,43.627,44.053,44.478,44.904,45.33,45.756,46.182,46.608,47.034,47.459,47.885,48.311,48.737,49.162,49.588,50.014,50.439,50.865,51.291,51.716,52.142,52.567,52.993,53.419,53.844,54.27,54.695,55.12,55.546,55.971,56.397,56.822,57.247,57.673,58.098,58.523,58.949,59.374,59.799,60.224,60.649,61.075,61.5,61.925,62.35,62.775,63.2,63.625,64.05,64.475,64.9,65.325,65.75,66.175,66.6,67.025,67.45,67.874,68.299,68.724,69.149,69.574,69.999,70.423,70.848,71.273,71.697,72.122,72.547,72.971,73.396,73.82,74.245,74.67,75.094,75.519,75.943,76.368,76.792,77.216,77.641,78.065,78.49,78.914,79.338,79.763,80.187,80.611,81.036,81.46,81.884,82.308,82.733,83.157,83.581,84.005,84.429,84.853,85.278,85.702,86.126,86.55,86.974,87.398,87.822,88.246,88.67,89.094,89.518,89.942,90.365,90.789,91.213,91.637,92.061,92.485,92.909,93.332,93.756,94.18,94.604,95.027,95.451,95.875,96.299,96.722,97.146,97.57,97.993,98.417,98.84,99.264,99.688,100.111,100.535,100.958,101.382,101.805,102.229,102.652,103.076,103.499,103.923,104.346,104.769,105.193,105.616,106.04,106.463,106.886,107.31,107.733,108.156,108.58,109.003,109.426,109.85,110.273,110.696,111.119,111.543,111.966,112.389,112.812,113.236,113.659,114.082,114.505,114.928,115.351,115.775,116.198,116.621,117.044,117.467,117.89,118.313,118.736,119.159,119.582,120.006,120.429,120.852,121.275,121.698,122.121,122.544,122.967,123.39,123.813,124.236,124.659,125.082,125.505,125.928,126.351,126.774,127.197,127.62,128.043,128.466,128.889,129.312,129.735,130.158,130.581,131.004,131.427,131.849,132.272,132.695,133.118,133.541,133.964,134.387,134.81,135.233,135.656,136.079,136.502,136.925,137.348,137.771,138.194,138.617,139.039,139.462,139.885,140.308,140.731,141.154,141.577,142.0,142.423,142.846,143.269,143.692,144.115,144.538,144.961,145.384,145.807,146.23,146.653,147.076,147.499,147.922,148.345,148.768,149.191,149.614,150.037,150.46,150.883,151.306,151.73,152.153,152.576]},{"ref":0.40875,"down":1,"dur":59.24,"beats":[0.121,0.52,0.92,1.32,1.72,2.119,2.519,2.919,3.318,3.718,4.118,4.518,4.917,5.317,5.717,6.117,6.516,6.916,7.316,7.716,8.115,8.515,8.915,9.315,9.714,10.114,10.514,10.914,11.313,11.713,12.113,12.512,12.912,13.312,13.712,14.111,14.511,14.911,15.31,15.71,16.11,16.51,16.91,17.309,17.709,18.109,18.508,18.908,19.308,19.708,20.107,20.507,20.907,21.307,21.706,22.106,22.506,22.905,23.305,23.705,24.105,24.504,24.904,25.304,25.704,26.103,26.503,26.903,27.303,27.702,28.102,28.502,28.901,29.301,29.701,30.101,30.5,30.9,31.3,31.7,32.099,32.499,32.899,33.299,33.698,34.098,34.498,34.898,35.297,35.697,36.097,36.496,36.896,37.296,37.696,38.095,38.495,38.895,39.295,39.694,40.094,40.494,40.894,41.293,41.693,42.093,42.492,42.892,43.292,43.692,44.092,44.491,44.891,45.291,45.69,46.09,46.49,46.89,47.289,47.689,48.089,48.489,48.888,49.288,49.688,50.087,50.487,50.887,51.287,51.686,52.086,52.486,52.886,53.285,53.685,54.085,54.485,54.884,55.284,55.684,56.084,56.483,56.883,57.283,57.682,58.082,58.482,58.882]},{"ref":0.14771,"down":2,"dur":174.95,"beats":[0.122,0.568,1.013,1.458,1.902,2.347,2.791,3.236,3.679,4.123,4.567,5.011,5.454,5.897,6.34,6.783,7.226,7.668,8.11,8.552,8.994,9.436,9.878,10.319,10.761,11.202,11.643,12.084,12.524,12.965,13.405,13.846,14.286,14.726,15.165,15.605,16.045,16.484,16.923,17.362,17.801,18.24,18.678,19.117,19.555,19.993,20.431,20.869,21.307,21.745,22.182,22.619,23.057,23.494,23.931,24.367,24.804,25.241,25.677,26.113,26.549,26.985,27.421,27.857,28.293,28.728,29.164,29.599,30.034,30.469,30.904,31.339,31.773,32.208,32.642,33.077,33.511,33.945,34.379,34.813,35.246,35.68,36.113,36.547,36.98,37.413,37.846,38.279,38.712,39.145,39.577,40.01,40.442,40.874,41.307,41.739,42.171,42.603,43.034,43.466,43.898,44.329,44.761,45.192,45.623,46.054,46.485,46.916,47.347,47.778,48.208,48.639,49.069,49.499,49.93,50.36,50.79,51.22,51.65,52.08,52.509,52.939,53.369,53.798,54.227,54.657,55.086,55.515,55.944,56.373,56.802,57.231,57.66,58.088,58.517,58.945,59.374,59.802,60.23,60.658,61.087,61.515,61.943,62.37,62.798,63.226,63.654,64.081,64.509,64.936,65.364,65.791,66.218,66.645,67.073,67.5,67.927,68.353,68.78,69.207,69.634,70.061,70.487,70.914,71.34,71.767,72.193,72.619,73.045,73.472,73.898,74.324,74.75,75.176,75.602,76.027,76.453,76.879,77.304,77.73,78.156,78.581,79.007,79.432,79.857,80.282,80.708,81.133,81.558,81.983,82.408,82.833,83.258,83.683,84.108,84.532,84.957,85.382,85.806,86.231,86.655,87.08,87.504,87.928,88.353,88.777,89.201,89.626,90.05,90.474,90.898,91.322,91.746,92.17,92.594,93.018,93.441,93.865,94.289,94.713,95.136,95.56,95.983,96.407,96.83,97.254,97.677,98.101,98.524,98.947,99.37,99.794,100.217,100.64,101.063,101.486,101.909,102.332,102.755,103.178,103.601,104.024,104.447,104.869,105.292,105.715,106.138,106.56,106.983,107.405,107.828,108.251,108.673,109.095,109.518,109.94,110.363,110.785,111.207,111.629,112.052,112.474,112.896,113.318,113.74,114.162,114.585,115.007,115.428,115.85,116.272,116.694,117.116,117.538,117.96,118.382,118.803,119.225,119.647,120.069,120.49,120.912,121.334,121.755,122.177,122.598,123.02,123.441,123.862,124.284,124.705,125.127,125.548,125.969,126.391,126.812,127.233,127.654,128.075,128.496,128.918,129.339,129.76,130.181,130.602,131.023,131.444,131.865,132.286,132.707,133.127,133.548,133.969,134.39,134.811,135.231,135.652,136.073,136.493,136.914,137.335,137.755,138.176,138.596,139.017,139.437,139.858,140.278,140.698,141.119,141.539,141.959,142.38,142.8,143.22,143.641,144.061,144.481,144.901,145.321,145.741,146.161,146.581,147.001,147.421,147.841,148.261,148.681,149.101,149.521,149.94,150.36,150.78,151.2,151.619,152.039,152.459,152.879,153.298,153.718,154.137,154.557,154.976,155.396,155.815,156.234,156.654,157.073,157.492,157.912,158.331,158.75,159.169,159.588,160.008,160.427,160.846,161.265,161.684,162.103,162.522,162.94,163.359,163.778,164.197,164.616,165.035,165.453,165.872,166.291,166.709,167.128,167.546,167.965,168.383,168.802,169.22,169.638,170.057,170.475,170.893,171.311,171.73,172.148,172.566,172.984,173.402,173.82,174.238]}];
+</script>
+<script>/* 🎵 다함께 리듬파티: 전광판이 노래를 틀고, 폰은 버튼. 판정은 폰이 '서버 시계 기준'으로 해서 네트워크 지연과 무관 */
+const Rhythm = (() => {
+'use strict';
+let X;
+const SONGS = [
+  { k: 'horse', ic: '🐎', name: '리듬 경마', len: '2분 33초', intro: 8, preview: 24, color: '#4fd36b', desc: '다가오는 장애물에 맞춰 점프!', how: '장애물이 말 앞에 오는 박자에 탭', btn: '점프!' },
+  { k: 'cake', ic: '🥞', name: '팬케이크 굽기', len: '59초', intro: 8, preview: 6, color: '#ffb23e', desc: '요리사의 박자를 듣고 그대로 뒤집기', how: '앞 4박은 듣고, 뒤 4박에 똑같이 탭', btn: '뒤집기!' },
+  { k: 'ball', ic: '⚾', name: '홈런 타자', len: '2분 54초', intro: 16, preview: 48, color: '#5aa9ff', desc: '빠른 공 · 느린 공을 소리로 구별! 점점 빨라져요', how: '"휙!"은 1박 뒤, "뿌웅~"은 2박 뒤에 탭', btn: '스윙!' }
+];
+const TL = 12, PERF = 0.065, GOOD = 0.135;
+const DATA = i => RY_SONG[i - 1];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const median = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n ? (s[(n - 1) >> 1] + s[n >> 1]) / 2 : 0; };
+
+/* ---------- 박자 ↔ 시간 ---------- */
+function beatAt(i, t) {
+  const B = DATA(i).beats, n = B.length;
+  if (t <= B[0]) return (t - B[0]) / (B[1] - B[0]);
+  if (t >= B[n - 1]) return n - 1 + (t - B[n - 1]) / (B[n - 1] - B[n - 2]);
+  let lo = 0, hi = n - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (B[m] <= t) lo = m; else hi = m; }
+  return lo + (t - B[lo]) / (B[lo + 1] - B[lo]);
+}
+function timeAt(i, x) {
+  const B = DATA(i).beats, n = B.length, k = clamp(Math.floor(x), 0, n - 2);
+  return B[k] + (x - k) * (B[k + 1] - B[k]);
+}
+const firstBeat = i => { let k = SONGS[i - 1].intro; while (k % 4 !== DATA(i).down) k++; return k; };
+const maxTurns = i => Math.floor((DATA(i).beats.length - firstBeat(i) - 1) / TL);
+
+/* ---------- 차례별 악보 (전광판·폰이 같은 씨앗으로 똑같이 만든다) ---------- */
+function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const HORSE = [[0, 2, 4, 6], [0, 2, 4, 5, 6], [1, 3, 5, 6, 7], [0, 1, 2, 4, 6], [0, 2, 3, 4, 6, 7], [0, 2, 4, 6, 7], [1, 2, 3, 5, 7], [0, 1.5, 2, 4, 6], [0, 2, 4, 4.5, 5, 7]];
+const CAKE = [[0, 1, 2], [0, 2, 3], [0, 1, 3], [0, 1, 1.5, 2], [0, 1.5, 2, 3], [0, .5, 1, 2], [0, 2, 2.5, 3], [0, 1, 2, 3]];
+// [던지는 박, 날아오는 박 수]
+const BALL = [[[0, 1], [2, 1], [4, 1], [6, 1]], [[0, 2], [3, 1], [5, 1], [6, 1]], [[0, 1], [2, 2], [5, 2]], [[0, 2], [2, 2], [4, 1], [6, 1]], [[0, 1], [1, 1], [3, 2], [6, 1]], [[0, 2], [4, 2], [6, 1]], [[0, 1], [2, 1], [3, 1], [4, 2]]];
+function chart(song, turn, seed) {
+  const s = firstBeat(song) + turn * TL, p0 = s + 4, r = rng((seed + turn * 7919) | 0), pick = a => a[Math.floor(r() * a.length)], k = SONGS[song - 1].k;
+  const at = b => ({ b, t: timeAt(song, b) });
+  if (k === 'horse') return { s, notes: pick(HORSE).map(o => at(p0 + o)), cues: [] };
+  if (k === 'cake') { const p = pick(CAKE); return { s, notes: p.map(o => at(p0 + 4 + o)), cues: p.map(o => at(p0 + o)) }; }
+  const p = pick(BALL);
+  return { s, notes: p.map(([a, d]) => ({ ...at(p0 + a + d), d })), cues: p.map(([a, d]) => ({ ...at(p0 + a), d })) };
+}
+
+/* ---------- 서버 시계 맞추기 ---------- */
+let clock = null, syncing = null, samples = [];
+function sync() {
+  if (syncing) return syncing;
+  syncing = (async () => {
+    const got = [];
+    for (let i = 0; i < 6; i++) {
+      try { const a = performance.now(), v = await X.rpc('cm_now', {}), b = performance.now(); got.push({ rtt: b - a, off: v - (a + b) / 2000, at: b }); } catch {}
+    }
+    if (got.length) { samples = samples.filter(x => performance.now() - x.at < 90000).concat(got); clock = samples.reduce((m, x) => x.rtt < m.rtt ? x : m).off; }
+    syncing = null;
+  })();
+  return syncing;
+}
+const srvAt = perf => perf / 1000 + clock;
+
+/* ---------- 상태 ---------- */
+const S = () => X.S();
+const R = () => S()?.ry || {};
+const isHost = () => X.session()?.type === 'host';
+const nameOf = id => S()?.players.find(p => p.id === id);
+const teamTag = p => p?.team === 0 ? '<i class="ryt blue">청</i>' : p?.team === 1 ? '<i class="ryt white">백</i>' : '';
+
+/* =================================================================== 전광판 */
+let ac = null, raf = 0, play = null, warm = null, chan = null, chanCode = '', previewEl = null, previewT = 0;
+let opt = { song: 1, how: 'relay', per: 0, solo: '' };
+const savedOff = () => { try { return +localStorage.getItem('ry_off') || 0; } catch { return 0; } };
+const saveOff = v => { try { localStorage.setItem('ry_off', String(Math.round(v))); } catch {} };
+const buffers = {};
+const audio = () => { ac ||= new AudioContext(); if (ac.state !== 'running') ac.resume().catch(() => {}); return ac; };
+function load(i) {
+  buffers[i] ||= (async () => {
+    const res = await fetch(`ry_s${i}.mp3`); if (!res.ok) throw new Error('노래 파일을 불러오지 못했어요');
+    const buf = await audio().decodeAudioData(await res.arrayBuffer());
+    // 브라우저마다 MP3 앞부분 길이가 조금 다를 수 있어, 첫 소리 위치로 보정
+    const a = buf.getChannelData(0), b = buf.numberOfChannels > 1 ? buf.getChannelData(1) : a;
+    let k = 0; while (k < a.length && Math.abs(a[k] + b[k]) / 2 <= 0.05) k++;
+    const d = k / buf.sampleRate - DATA(i).ref;
+    return { buf, shift: Math.abs(d) < 0.15 ? d : 0 };
+  })().catch(e => { delete buffers[i]; throw e; });
+  return buffers[i];
+}
+// ctx 시각의 소리가 실제로 스피커에 나오는 순간(performance.now 기준)
+function perfOf(ctxT) {
+  const ts = ac.getOutputTimestamp?.();
+  if (ts && ts.contextTime > 0 && ts.performanceTime > 0) return ts.performanceTime + (ctxT - ts.contextTime) * 1000;
+  return performance.now() + (ctxT - ac.currentTime + (ac.outputLatency || ac.baseLatency || 0)) * 1000;
+}
+function tone(out, t, f, dur, type = 'square', vol = .2, f2) {
+  const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(out); o.start(t); o.stop(t + dur + .02);
+}
+let noiseBuf = null;
+function noise(out, t, dur, freq, q, vol, freq2) {
+  if (!noiseBuf) { noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noiseBuf; f.type = 'bandpass'; f.Q.value = q;
+  f.frequency.setValueAtTime(freq, t); if (freq2) f.frequency.exponentialRampToValueAtTime(freq2, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  s.connect(f).connect(g).connect(out); s.start(t, Math.random() * .5); s.stop(t + dur + .02);
+}
+const SFX = {
+  tick: (o, t) => tone(o, t, 1500, .06, 'square', .16),
+  turn: (o, t) => { tone(o, t, 1050, .09, 'square', .18); tone(o, t + .08, 2100, .14, 'square', .16); },
+  chef: (o, t) => { tone(o, t, 820, .09, 'triangle', .6, 520); noise(o, t, .04, 2600, 2, .25); },
+  fast: (o, t) => noise(o, t, .2, 900, 3, .6, 5200),
+  slow: (o, t) => { tone(o, t, 420, .45, 'sawtooth', .16, 130); tone(o, t, 210, .45, 'sine', .35, 70); },
+  perfect: (o, t) => { tone(o, t, 1320, .12, 'triangle', .3); tone(o, t + .05, 1980, .16, 'triangle', .22); },
+  good: (o, t) => tone(o, t, 990, .12, 'triangle', .25),
+  miss: (o, t) => tone(o, t, 180, .16, 'sawtooth', .18, 90),
+  clap: (o, t) => { noise(o, t, .05, 1400, .8, .35); noise(o, t + .013, .08, 1900, .8, .25); }
+};
+
+function stopPlay() {
+  cancelAnimationFrame(raf); raf = 0;
+  if (play) { try { play.src?.stop(); } catch {} play.music?.disconnect(); play.fx?.disconnect(); clearTimeout(play.endT); play = null; }
+  if (warm) { warm.fx.disconnect(); clearTimeout(warm.endT); warm = null; }
+}
+function stopPreview() {
+  clearTimeout(previewT); if (previewEl) { previewEl.pause(); previewEl = null; }
+  document.querySelectorAll('.rysong.playing').forEach(e => { e.classList.remove('playing'); const b = e.querySelector('[data-a=pv]'); if (b) b.textContent = '▶ 미리듣기'; });
+}
+function preview(i, card) {
+  const was = card.classList.contains('playing'); stopPreview(); if (was) return;
+  previewEl = new Audio(`ry_s${i}.mp3`); previewEl.volume = .9;
+  previewEl.addEventListener('loadedmetadata', () => { if (previewEl) previewEl.currentTime = SONGS[i - 1].preview; }, { once: true });
+  previewEl.play().catch(() => X.toast('미리듣기를 재생하지 못했어요'));
+  card.classList.add('playing'); card.querySelector('[data-a=pv]').textContent = '⏹ 그만 듣기';
+  previewT = setTimeout(stopPreview, 20000);
+}
+
+function listen() {
+  const code = S()?.code, sb = X.sb;
+  if (!sb || chanCode === code) return;
+  if (chan) sb.removeChannel(chan);
+  chanCode = code;
+  chan = code ? sb.channel('ry:' + code).on('broadcast', { event: 'tap' }, ({ payload }) => onTap(payload)).on('broadcast', { event: 'clap' }, ({ payload }) => onClap(payload)).subscribe() : null;
+}
+const act = (action, arg) => X.rpc('cm_host_action', { p_host: X.session().token, p_code: S().code, p_action: action, p_arg: arg || {} });
+
+/* 몸풀기: 띡 소리에 맞춰 탭 → 이 교실의 소리 지연을 자동 계산 */
+const WB = 0.6;   // 100 BPM
+async function startWarm(withWarm) {
+  if (warm || play) return;
+  stopPreview(); audio();
+  try {
+    X.toast('노래 준비 중…');
+    await Promise.all([load(opt.song), sync()]);
+    if (clock == null) throw new Error('서버 시계를 맞추지 못했어요. 다시 눌러 주세요');
+    if (!withWarm) return startSong(Math.round(savedOff()));
+    const fx = ac.createGain(); fx.connect(ac.destination);
+    const when = ac.currentTime + 2.6;
+    for (let i = 0; i < 12; i++) tone(fx, when + i * WB, i % 4 ? 1200 : 1600, .07, 'square', .3);
+    warm = { fx, t0p: perfOf(when) };
+    await act('ry_warm', { song: opt.song, how: opt.how, t0: srvAt(warm.t0p) });
+    await X.refresh();
+    const w = warm;
+    w.endT = setTimeout(async () => {
+      await X.refresh(); if (warm !== w) return;
+      const cal = R().cal || [];
+      const off = Math.round(cal.length ? clamp(median(cal), -80, 450) : savedOff());
+      saveOff(off); warm = null; fx.disconnect(); startSong(off);
+    }, w.t0p - performance.now() + 12 * WB * 1000 + 1500);
+  } catch (e) { stopPlay(); X.toast(e.message); }
+}
+async function startSong(off) {
+  try {
+    const i = opt.song, { buf, shift } = await load(i);
+    const music = ac.createGain(), fx = ac.createGain(); music.gain.value = .8; music.connect(ac.destination); fx.connect(ac.destination);
+    const src = ac.createBufferSource(); src.buffer = buf; src.connect(music);
+    const when = ac.currentTime + 3.2; src.start(when);
+    const p = play = { song: i, src, music, fx, when, shift, p0: perfOf(when), ch: [], pops: [], claps: [], anim: {}, bots: {}, turn: -9, ready: false, off };
+    const humans = S().players.filter(q => !q.bot), pool = humans.length ? humans : S().players;
+    const solo = opt.how === 'solo' ? (opt.solo || pool[Math.floor(Math.random() * pool.length)].id) : null;
+    await act('ry_play', { song: i, how: opt.how, per: opt.per, solo, max: maxTurns(i), off, t0: srvAt(p.p0) + shift + off / 1000 });
+    await X.refresh();
+    if (play !== p) return;
+    const r = R();
+    r.turns.forEach((g, n) => {
+      const c = chart(i, n, r.seed); p.ch[n] = c;
+      const at = t => p.when + p.shift + t;
+      for (let k = 0; k < 3; k++) SFX.tick(fx, at(timeAt(i, c.s + k)));
+      SFX.turn(fx, at(timeAt(i, c.s + 3)));
+      if (SONGS[i - 1].k === 'cake') c.cues.forEach(q => SFX.chef(fx, at(q.t)));
+      if (SONGS[i - 1].k === 'ball') c.cues.forEach(q => SFX[q.d === 1 ? 'fast' : 'slow'](fx, at(q.t)));
+    });
+    p.ready = true;
+  } catch (e) { stopPlay(); X.toast(e.message); try { await act('ry_select'); } catch {} X.refresh(); }
+}
+const songT = () => (performance.now() - play.p0) / 1000 - play.shift;
+const actor = id => play.anim[id] ||= { at: -9, j: '' };
+function onTap(m) {
+  if (!play || !play.ready || !m) return;
+  const g = R().turns?.[m.i]; if (!g || !g.includes(m.p)) return;
+  const a = actor(m.p); a.at = songT(); a.j = m.j;
+  play.pops.push({ id: m.p, j: m.j, at: songT() });
+  SFX[m.j === 'P' ? 'perfect' : m.j === 'G' ? 'good' : 'miss'](play.fx, ac.currentTime);
+}
+let clapSlot = 0, clapN = 0;
+function onClap(m) {
+  if (!play || !play.ready || !m) return;
+  const p = nameOf(m.p); if (!p) return;
+  // 박수는 다음 반 박자에 맞춰 내서 음악과 어울리게
+  const x = Math.ceil(beatAt(play.song, songT()) * 2 + .3) / 2;
+  if (x !== clapSlot) { clapSlot = x; clapN = 0; }
+  if (clapN++ < 3) SFX.clap(play.fx, Math.max(ac.currentTime, play.when + play.shift + timeAt(play.song, x)));
+  if (play.claps.length < 40) play.claps.push({ name: p.name, at: songT(), x: Math.random() });
+}
+/* AI 참가자는 전광판이 대신 눌러 준다 */
+function driveBots(T) {
+  const r = R(), i = play.song;
+  r.turns.forEach((g, n) => {
+    const c = play.ch[n]; if (!c || T < c.notes[0].t - .1 || T > timeAt(i, c.s + TL) + 3) return;
+    for (const id of g) {
+      if (!nameOf(id)?.bot) continue;
+      const b = play.bots[n + ':' + id] ||= { k: 0, p: 0, g: 0, m: 0, sent: false };
+      while (b.k < c.notes.length && T >= c.notes[b.k].t) {
+        const v = Math.random(), j = v < .55 ? 'P' : v < .85 ? 'G' : 'X'; b.k++; b[j === 'P' ? 'p' : j === 'G' ? 'g' : 'm']++; b.a = (b.a || 0) + (j === 'P' ? 60 + Math.random() * 40 : j === 'G' ? 10 + Math.random() * 40 : 0);
+        onTap({ i: n, p: id, j });
+      }
+      if (!b.sent && b.k === c.notes.length && T > timeAt(i, c.s + TL)) { b.sent = true; act('ry_bot', { turn: n, id, p: b.p, g: b.g, m: b.m, a: Math.round((b.a || 0) / c.notes.length) }).catch(() => {}); }
+    }
+  });
+}
+
+/* ---------- 그림 ---------- */
+const imgs = {};
+function face(p) {
+  if (!p) return null;
+  if (!imgs[p.id]) { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(X.Chars.of(p, 96)); imgs[p.id] = im; }
+  return imgs[p.id];
+}
+const emoji = (g, ch, x, y, size, rot = 0, flip = false) => { g.save(); g.translate(x, y); g.rotate(rot); if (flip) g.scale(-1, 1); g.fillStyle = '#000'; g.font = `${size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ch, 0, 0); g.restore(); };
+const text = (g, s, x, y, size, color = '#fff', stroke = '#1b1030') => { g.font = `900 ${size}px "Black Han Sans","Gothic A1",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = Math.max(3, size / 7); g.strokeStyle = stroke; g.strokeText(s, x, y); g.fillStyle = color; g.fillText(s, x, y); };
+function head(g, p, x, y, size) { const im = face(p); if (im?.complete) g.drawImage(im, x - size / 2, y - size / 2, size, size); }
+const JUDGE = { P: ['완벽!', '#ffe14d'], G: ['좋아!', '#7dffb0'], X: ['앗!', '#ff7a7a'] };
+
+function draw() {
+  const cv = document.getElementById('ryCv'); if (!cv || !play) return;
+  const W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(1.5, devicePixelRatio || 1);
+  if (!W || !H) return;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const i = play.song, meta = SONGS[i - 1], T = songT(), x = beatAt(i, T), r = R(), u = Math.min(H / 400, W / 700);
+  const beat = x - Math.floor(x), pulse = Math.max(0, 1 - beat * 3);
+  // 배경
+  const bg = { horse: ['#7fd4ff', '#d8f6ff'], cake: ['#ffd9a0', '#fff0d0'], ball: ['#1d2b64', '#4a6fc9'] }[meta.k];
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, bg[0]); gr.addColorStop(1, bg[1]); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  for (let k = 0; k < 14; k++) { g.beginPath(); g.fillStyle = `hsla(${k * 47 + Math.floor(x) * 40},95%,65%,${.25 + pulse * .55})`; g.arc((k + .5) * W / 14, 18 * u, (7 + pulse * 6) * u, 0, 7); g.fill(); }
+  if (!play.ready || T < 0) { text(g, T < -1.2 ? '준비…' : '시작!', W / 2, H / 2, 70 * u, '#ffe14d'); return; }
+  const n = Math.floor((x - firstBeat(i)) / TL), inTurn = x - firstBeat(i) - n * TL;
+  const counting = n >= 0 && n < r.turns.length && inTurn < 4;
+  const showN = n < 0 ? 0 : Math.min(n, r.turns.length - 1), c = play.ch[showN], group = r.turns[showN] || [];
+  const lanes = group.slice(0, 4).map(id => nameOf(id)).filter(Boolean);
+  const laneH = (H - 70 * u) / Math.max(1, lanes.length);
+
+  lanes.forEach((p, li) => {
+    const y = 40 * u + laneH * li, cy = y + laneH * .62, s = Math.min(u, laneH / 170), a = actor(p.id), since = T - a.at;
+    const hitX = W * .22;
+    if (meta.k === 'horse') {
+      g.fillStyle = '#69c95a'; g.fillRect(0, cy + 34 * s, W, 12 * s); g.fillStyle = '#b98a5a'; g.fillRect(0, cy + 46 * s, W, Math.max(0, y + laneH - cy - 50 * s));
+      for (let k = -1; k < 12; k++) { const gx = ((k * 160 * u - T * 260 * u) % (W + 200 * u) + W + 200 * u) % (W + 200 * u) - 80 * u; emoji(g, k % 3 ? '🌱' : '🌼', gx, cy + 30 * s, 20 * s); }
+      const pxs = W * .26;   // 1초에 다가오는 거리
+      c.notes.forEach(q => { const hx = hitX + (q.t - T) * pxs; if (hx > -40 && hx < W + 40) { g.fillStyle = '#fff'; g.fillRect(hx - 5 * s, cy - 6 * s, 10 * s, 42 * s); g.fillStyle = '#ff5d5d'; g.fillRect(hx - 17 * s, cy - 6 * s, 34 * s, 9 * s); g.fillRect(hx - 17 * s, cy + 10 * s, 34 * s, 7 * s); } });
+      const up = since >= 0 && since < .34 && a.j !== 'X' ? Math.sin(since / .34 * Math.PI) * 62 * s : 0;
+      const trip = a.j === 'X' && since < .35 ? Math.sin(since * 60) * .25 : 0;
+      const bob = Math.abs(Math.sin(x * Math.PI)) * 7 * s;
+      emoji(g, '🐎', hitX, cy - up - bob, 78 * s, trip + (up ? -.15 : 0), true);
+      head(g, p, hitX - 4 * s, cy - 50 * s - up - bob, 46 * s);
+    } else if (meta.k === 'cake') {
+      const callPart = inTurn >= 4 && inTurn < 8, px = W * .65;
+      emoji(g, '👨‍🍳', W * .11, cy - 14 * s - (callPart ? pulse * 14 * s : 0), 86 * s);
+      const lastCue = c.cues.filter(q => q.t <= T).pop(), cs = lastCue ? T - lastCue.t : 9;
+      emoji(g, '🍳', W * .24, cy + 8 * s, 62 * s, cs < .2 ? -.4 : 0);
+      if (cs < .3) text(g, '탁!', W * .24, cy - 52 * s, 36 * s, '#ff8a00', '#fff');
+      g.fillStyle = '#3a2a2a'; g.beginPath(); g.ellipse(px, cy + 30 * s, 110 * s, 24 * s, 0, 0, 7); g.fill(); g.fillRect(px + 100 * s, cy + 24 * s, 90 * s, 12 * s);
+      const fly = since >= 0 && since < .36 ? Math.sin(since / .36 * Math.PI) : 0, spin = since < .36 ? since / .36 * Math.PI * (a.j === 'X' ? .3 : 2) : 0;
+      g.save(); g.translate(px, cy + 20 * s - fly * 74 * s); g.rotate(spin); g.fillStyle = a.j === 'X' && since < 1 ? '#6b4a2c' : '#f2b14c'; g.beginPath(); g.ellipse(0, 0, 66 * s, 17 * s, 0, 0, 7); g.fill(); g.fillStyle = '#ffd98a'; g.beginPath(); g.ellipse(0, -4 * s, 44 * s, 8 * s, 0, 0, 7); g.fill(); g.restore();
+      head(g, p, px - 170 * s, cy, 68 * s);
+    } else {
+      const bx = hitX, mound = W * .84;
+      g.fillStyle = 'rgba(80,200,120,.8)'; g.fillRect(0, cy + 34 * s, W, 14 * s);
+      const throwing = c.cues.find(q => T >= q.t && T - q.t < .25);
+      emoji(g, '🤾', mound, cy - 8 * s, 76 * s, throwing ? -.5 : 0, true);
+      c.cues.forEach((q, k) => {
+        const note = c.notes[k], f = (T - q.t) / (note.t - q.t);
+        const hit = a.j !== 'X' && Math.abs(a.at - note.t) < GOOD + .2 && T >= a.at;
+        if (hit) { const h = T - a.at; if (h < .7) emoji(g, '⚾', bx + h * W * 1.1, cy - h * 420 * s, 34 * s, h * 20); return; }
+        if (f < 0 || f > 1.35) return;
+        const slow = q.d === 2, hx = mound + (bx + 34 * s - mound) * f, hy = cy - 8 * s - (slow ? Math.sin(clamp(f, 0, 1) * Math.PI) * 110 * s : 0);
+        g.beginPath(); g.fillStyle = slow ? 'rgba(200,110,255,.55)' : 'rgba(255,225,70,.55)'; g.arc(hx, hy, (slow ? 30 : 21) * s, 0, 7); g.fill();
+        emoji(g, '⚾', hx, hy, (slow ? 40 : 28) * s, T * (slow ? 5 : 14));
+      });
+      const swing = since >= 0 && since < .22 ? -1.9 + since / .22 * 2.9 : -1.2;
+      g.save(); g.translate(bx, cy - 4 * s); g.rotate(swing); g.fillStyle = '#d99a52'; g.fillRect(-5 * s, -78 * s, 12 * s, 70 * s); g.restore();
+      head(g, p, bx - 26 * s, cy, 72 * s);
+    }
+    text(g, p.name, meta.k === 'cake' ? W * .65 : hitX, Math.min(y + laneH - 14 * s, cy + 62 * s), 24 * s);
+    const pop = [...play.pops].reverse().find(q => q.id === p.id);
+    if (pop && T - pop.at < .5) text(g, JUDGE[pop.j][0], (meta.k === 'cake' ? W * .65 : hitX) + 90 * s, cy - 58 * s - (T - pop.at) * 40 * s, 38 * s, JUDGE[pop.j][1]);
+  });
+  if (group.length > 4) text(g, `+ ${group.length - 4}명 함께`, W - 100 * u, H - 24 * u, 22 * u);
+  if (counting) {
+    const k = Math.floor(inTurn), s = 1 + Math.max(0, 1 - (inTurn - k) * 4) * .35;
+    text(g, k < 3 ? '띡' + ' · 띡'.repeat(k) : 'Your Turn!', W / 2, H * .26, (k < 3 ? 64 : 86) * u * s, k < 3 ? '#fff' : '#ffe14d', '#d6336c');
+    text(g, group.slice(0, 6).map(id => nameOf(id)?.name).join(' · '), W / 2, H * .26 + 66 * u, 30 * u);
+  } else if (meta.k === 'cake' && n >= 0 && n < r.turns.length) {
+    text(g, inTurn < 8 ? '👂 잘 들어!' : '🥞 따라 해!', W / 2, 58 * u, 38 * u, inTurn < 8 ? '#fff' : '#ffe14d');
+  } else if (n < 0) text(g, meta.how, W / 2, H * .45, 32 * u);
+  play.claps = play.claps.filter(q => T - q.at < 1.4);
+  play.claps.forEach(q => { const h = T - q.at; g.globalAlpha = 1 - h / 1.4; emoji(g, '👏', W * (.05 + q.x * .9), H - 20 * u - h * 130 * u, 32 * u); g.globalAlpha = 1; });
+}
+function hud() {
+  if (!play?.ready) return;
+  const i = play.song, r = R(), x = beatAt(i, songT()), n = Math.floor((x - firstBeat(i)) / TL);
+  const key = n + '|' + Object.keys(r.done || {}).length + '|' + S().players.map(p => p.score).join(',');
+  if (play.hud === key) return; play.hud = key;
+  const chips = g => (g || []).map(id => { const p = nameOf(id); return p ? `<span class="rychip">${teamTag(p)}${X.Chars.of(p, 26)}${X.esc(p.name)}</span>` : ''; }).join('');
+  const el = id => document.getElementById(id); if (!el('ryNow')) return;
+  el('ryNow').innerHTML = `<b>지금</b>${chips(r.turns[n]) || '<span class="muted">준비</span>'}`;
+  el('ryNext').innerHTML = `<b>다음</b>${chips(r.turns[Math.max(0, n + 1)]) || '<span class="muted">마지막!</span>'}`;
+  el('ryProg').style.width = clamp((n + 1) / r.turns.length * 100, 0, 100) + '%';
+  el('ryRank').innerHTML = rankHtml(8);
+}
+function teamScore(t) {
+  const list = []; Object.values(R().done || {}).forEach(m => Object.entries(m).forEach(([id, v]) => { if (nameOf(id)?.team === t) list.push(v[0]); }));
+  return list.length ? Math.round(list.reduce((a, b) => a + b, 0) / list.length) : 0;
+}
+function rankHtml(n) {
+  const list = [...S().players].filter(p => p.score > 0).sort((a, b) => b.score - a.score).slice(0, n);
+  const team = R().how === 'team' ? `<div class="ryteams"><div class="blue">청팀<b>${teamScore(0)}</b></div><div class="white">백팀<b>${teamScore(1)}</b></div></div>` : '';
+  return team + (list.map((p, k) => `<div class="ryrow"><em>${k + 1}</em>${teamTag(p)}<span>${X.esc(p.name)}</span><b>${p.score}</b></div>`).join('') || '<p class="muted">점수가 여기에 떠요</p>');
+}
+function frame() {
+  if (!play) return;
+  raf = requestAnimationFrame(frame);
+  if (play.ready) {
+    const T = songT(), i = play.song, r = R();
+    driveBots(T);
+    const end = Math.min(play.src.buffer.duration, timeAt(i, firstBeat(i) + r.turns.length * TL) + 2);
+    if (T > end && !play.ending) {
+      const p = play; p.ending = true;
+      p.music.gain.setValueAtTime(p.music.gain.value, ac.currentTime); p.music.gain.linearRampToValueAtTime(0, ac.currentTime + 1.8);
+      p.endT = setTimeout(() => finish(), 2200);
+    }
+    hud();
+  }
+  draw();
+}
+async function finish() {
+  try { await act('ry_finish'); } catch (e) { X.toast(e.message); }
+  stopPlay(); X.refresh();
+}
+async function toSelect() {
+  stopPlay();
+  try { await act('ry_select'); } catch (e) { X.toast(e.message); }
+  X.refresh();
+}
+
+const songCards = () => SONGS.map((s, k) => `<div class="rysong ${opt.song === k + 1 ? 'sel' : ''}" data-i="${k + 1}" style="--c:${s.color}" data-a="pick">
+  <div class="ryic">${s.ic}</div><h2>${s.name}</h2><p>${s.desc}</p><small>♪ 파티! ${k + 1}번 · ${s.len}</small>
+  <button class="sub" data-a="pv">▶ 미리듣기</button></div>`).join('');
+const optHtml = () => {
+  const seg = (k, v, label) => `<button class="ryseg ${String(opt[k]) === String(v) ? 'on' : ''}" data-a="opt" data-k="${k}" data-v="${v}">${label}</button>`;
+  return `<div class="ryopt"><span>방식</span>${seg('how', 'relay', '🔁 릴레이')}${seg('how', 'team', '🔵⚪ 팀 대결')}${seg('how', 'solo', '🌟 혼자 도전')}</div>
+    ${opt.how === 'solo' ? `<div class="ryopt"><span>도전자</span><select id="rySolo"><option value="">🎲 랜덤 뽑기</option>${S().players.map(p => `<option value="${p.id}" ${opt.solo === p.id ? 'selected' : ''}>${X.esc(p.name)}</option>`).join('')}</select></div>`
+      : `<div class="ryopt"><span>한 번에</span>${seg('per', 0, '자동')}${seg('per', 1, '1명')}${seg('per', 2, '2명')}${seg('per', 3, '3명')}${seg('per', 4, '4명')}</div>`}`;
+};
+
+function board() {
+  const s = S(), app = X.app, r = R();
+  if (s.status === 'lobby') {
+    stopPlay();
+    const url = `${location.origin}${location.pathname}?code=${s.code}`, qr = X.qrcode(0, 'M'); qr.addData(url); qr.make();
+    app.innerHTML = `<div class="board fit lobby"><h1>🎵 다함께 리듬파티!</h1><div class="cols">
+      <div class="card center"><div>방 코드</div><div class="code">${s.code}</div><div class="qr">${qr.createImgTag(8, 0)}</div><p class="muted">${X.esc(url)}</p></div>
+      <div class="card"><h2>참가자 ${s.players.length} / 40명</h2><div class="list">${s.players.map(p => `<button class="chip" data-a="kick" data-id="${p.id}" data-n="${X.esc(p.name)}">${X.Chars.of(p, 22)} ${X.esc(p.name)}</button>`).join('') || '<p class="muted">QR을 찍거나 방 코드를 입력해 주세요</p>'}</div>
+        <div class="rules">🎵 노래를 고르면, 차례가 온 사람에게 <b>띡·띡·띡 Your Turn!</b> 이 떠요.<br>박자에 맞춰 폰 버튼을 누르고, 차례가 아닐 땐 <b>👏 박수</b>!<br>🔊 전광판(이 컴퓨터) 소리를 켜 주세요.</div>
+        <div class="row"><button class="sub" data-a="bot1">🤖 AI +1</button><button class="sub" data-a="bot5">🤖 AI +5</button><button class="sub" data-a="botx">AI 모두 제거</button></div>
+        <button class="green" data-a="start" ${s.players.length < 1 ? 'disabled' : ''}>🎶 노래 고르러 가기</button>
+        <button class="sub" data-a="close">방 닫기</button></div></div></div>`;
+    X.bind(app, {
+      kick: b => confirm(`${b.dataset.n} 학생을 내보낼까요?`) && X.host('kick', { id: b.dataset.id }),
+      bot1: b => X.host('addbots', { n: 1 }, b), bot5: b => X.host('addbots', { n: 5 }, b), botx: b => X.host('removebots', null, b),
+      start: b => { audio(); X.host('start', null, b); }, close: () => X.closeRoom()
+    });
+    return;
+  }
+  listen();
+  if (r.song && !play) opt.song = r.song;
+  if (s.phase === 'select') {
+    stopPlay(); sync();
+    app.innerHTML = `<div class="board ry rysel"><h1>🎵 노래를 골라 주세요</h1><div class="rysongs">${songCards()}</div>
+      <div class="card ryctl" id="ryOpts">${optHtml()}</div>
+      <div class="ryact"><button class="green" data-a="go">🤸 몸풀기 후 시작</button><button class="sub" data-a="go2">바로 시작</button><button class="sub" data-a="lobby">← 대기실</button></div>
+      <p class="muted center">몸풀기 = 띡 소리에 맞춰 8번 탭 → TV 소리 지연을 자동으로 맞춰요</p></div>`;
+    const redraw = () => { document.getElementById('ryOpts').innerHTML = optHtml(); const e = document.getElementById('rySolo'); if (e) e.onchange = () => { opt.solo = e.value; }; };
+    redraw();
+    app.onclick = e => {
+      const b = e.target.closest('[data-a]'); if (!b || !app.contains(b)) return;
+      const a = b.dataset.a;
+      if (a === 'pv') preview(+b.closest('.rysong').dataset.i, b.closest('.rysong'));
+      else if (a === 'pick') { opt.song = +b.dataset.i; app.querySelectorAll('.rysong').forEach(c => c.classList.toggle('sel', c === b)); load(opt.song).catch(() => {}); }
+      else if (a === 'opt') { opt[b.dataset.k] = b.dataset.k === 'per' ? +b.dataset.v : b.dataset.v; redraw(); }
+      else if (a === 'go') startWarm(true);
+      else if (a === 'go2') startWarm(false);
+      else if (a === 'lobby') { stopPreview(); X.host('rematch', null, b); }
+    };
+    return;
+  }
+  stopPreview();
+  if (s.phase === 'warm') {
+    if (!warm) { app.innerHTML = `<div class="board ry center"><h1>몸풀기가 멈췄어요</h1><button class="green" data-a="back">노래 다시 고르기</button></div>`; app.onclick = e => e.target.closest('[data-a=back]') && toSelect(); return; }
+    if (!document.getElementById('ryWarm')) {
+      app.innerHTML = `<div class="board ry center" id="ryWarm"><h1>🤸 몸풀기!</h1><p class="rybig">폰을 들고, <b>띡</b> 소리에 맞춰 탭하세요</p><div class="rybeats">${'<i></i>'.repeat(12)}</div><p class="muted">처음 4번은 듣고, 그다음 8번을 같이 눌러요</p><p id="ryCal" class="muted"></p><button class="sub" data-a="back">그만두기</button></div>`;
+      const w = warm, dots = app.querySelectorAll('.rybeats i');
+      const step = () => { if (warm !== w || !document.getElementById('ryWarm')) return; const k = Math.floor((performance.now() - w.t0p) / 1000 / WB); dots.forEach((d, j) => { d.className = j === k ? 'on' : j < 4 ? 'listen' : ''; }); requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+      app.onclick = e => e.target.closest('[data-a=back]') && toSelect();
+    }
+    document.getElementById('ryCal').textContent = `${(r.cal || []).length}명 측정 완료`;
+    return;
+  }
+  if (s.phase === 'song') {
+    if (!play) { app.innerHTML = `<div class="board ry center"><h1>노래가 멈췄어요</h1><p class="muted">전광판을 새로고침하면 곡을 다시 시작해야 해요</p><button class="green" data-a="back">노래 다시 고르기</button><button class="sub" data-a="end">지금 점수로 결과 보기</button></div>`; app.onclick = e => { if (e.target.closest('[data-a=back]')) toSelect(); else if (e.target.closest('[data-a=end]')) finish(); }; return; }
+    if (!document.getElementById('ryCv')) {
+      const m = SONGS[play.song - 1];
+      app.innerHTML = `<div class="board ry ryplay"><div class="rytop"><h2>${m.ic} ${m.name} <small>방 ${s.code}</small></h2><div class="ryprog"><i id="ryProg"></i></div></div>
+        <div class="rymain"><div class="rystage"><canvas id="ryCv"></canvas></div><aside class="card"><h3>🏆 점수</h3><div id="ryRank"></div></aside></div>
+        <div class="ryturns"><div id="ryNow"></div><div id="ryNext"></div><button class="sub" data-a="stop">⏹ 곡 멈추기</button><button class="red" data-a="end">🏁 결과 보기</button></div></div>`;
+      app.onclick = e => { if (e.target.closest('[data-a=stop]')) confirm('곡을 멈추고 노래 고르기로 갈까요?') && toSelect(); else if (e.target.closest('[data-a=end]')) confirm('지금 점수로 결과를 볼까요?') && finish(); };
+      play.hud = null; if (!raf) raf = requestAnimationFrame(frame);
+    } else if (play) play.hud = null;
+    return;
+  }
+  // 결과
+  stopPlay();
+  app.onclick = null;
+  app.innerHTML = `<div class="board ry center"><h1>🎵 결과</h1><p class="rybig">${s.winner ? `🏆 ${X.esc(s.winner)}` : ''}</p><div class="card ryfinal">${rankHtml(40)}</div>
+    <div class="row ryact"><button class="green" data-a="again">🎵 다른 노래 하기</button></div>${X.Next.html()}</div>`;
+  app.onclick = e => { if (e.target.closest('[data-a=again]')) toSelect(); };
+  ceremony(true);
+}
+function ceremony(host) {
+  const s = S(), r = R(), m = SONGS[(r.song || 1) - 1];
+  if (!host) return;
+  let places, rest = [];
+  if (r.how === 'team') {
+    const t = [[0, '청팀', '🔵'], [1, '백팀', '⚪']].map(([k, name, av]) => ({ name, av, v: teamScore(k) })).sort((a, b) => b.v - a.v);
+    places = t.map((p, k) => ({ name: p.name, av: `<span style="font-size:4rem">${p.av}</span>`, line: `평균 ${p.v}점`, rank: k && p.v === t[0].v ? 1 : k + 1 }));
+  } else {
+    const list = [...s.players].sort((a, b) => b.score - a.score);
+    let rank = 0, prev = null;
+    const ranked = list.map((p, k) => { if (p.score !== prev) { rank = k + 1; prev = p.score; } return { name: p.name, av: X.Chars.of(p, 90), line: `${p.score}점`, rank }; });
+    places = ranked.slice(0, 3); rest = ranked.slice(3, 40);
+  }
+  if (!s.players.some(p => p.score > 0)) return;
+  X.Ceremony.show({ key: `ry-${s.code}-${r.play}`, title: '🎵 리듬왕 발표', sub: `${m.ic} ${m.name}`, places, rest });
+}
+
+/* =================================================================== 폰 */
+let ph = null, pac = null, praf = 0, lastClap = 0;
+const beep = (f, d = .07, v = .25) => { if (!pac || pac.state !== 'running') return; const o = pac.createOscillator(), g = pac.createGain(), t = pac.currentTime; o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(pac.destination); o.start(t); o.stop(t + d); };
+addEventListener('pointerdown', () => { if (S()?.mode !== 'rhythm' || isHost()) return; try { pac ||= new AudioContext(); if (pac.state !== 'running') pac.resume(); } catch {} });
+function send(event, payload) {
+  const key = X.C.key, h = { apikey: key, 'Content-Type': 'application/json' };
+  if (key.startsWith('eyJ')) h.Authorization = 'Bearer ' + key;
+  fetch(`${X.C.url}/realtime/v1/api/broadcast`, { method: 'POST', headers: h, keepalive: true, body: JSON.stringify({ messages: [{ topic: 'ry:' + S().code, event, payload, private: false }] }) }).catch(() => {});
+}
+const $ = id => document.getElementById(id);
+function show(mode, title, sub, btn) {
+  const k = [mode, title, sub, btn].join('|'); if (!ph || ph.shown === k || !$('ryPad')) return; ph.shown = k;
+  $('ryPhone').dataset.m = mode; $('ryTitle').innerHTML = title; $('rySub').innerHTML = sub; $('ryPad').innerHTML = btn;
+}
+function mySlots() { const id = S().me.id; return (R().turns || []).map((g, n) => g.includes(id) ? n : -1).filter(n => n >= 0); }
+const names = g => (g || []).map(id => X.esc(nameOf(id)?.name || '')).join(' · ');
+function loop() {
+  praf = requestAnimationFrame(loop);
+  const s = S(); if (!ph || !s || s.mode !== 'rhythm' || !$('ryPhone')) return;
+  const r = R(); if (clock == null) return show('wait', '시계 맞추는 중…', '', '⏳');
+  if (s.phase === 'warm' && r.warm) {
+    const T = srvAt(performance.now()) - r.warm, k = Math.floor(T / WB);
+    if (ph.warm !== r.warm) { ph.warm = r.warm; ph.cal = []; ph.used = new Set(); ph.calSent = false; }
+    if (T > 12 * WB - .2) {
+      if (!ph.calSent) { ph.calSent = true; if (ph.cal.length >= 4) X.rpc('cm_ry_cal', { p_token: X.session().token, p_ms: Math.round(median(ph.cal) * 1000) }).catch(() => {}); }
+      return show('wait', ph.cal.length >= 4 ? '✅ 측정 완료!' : '곧 시작해요', '노래가 시작돼요', '🎵');
+    }
+    return show(k >= 4 ? 'turn' : 'wait', '🤸 몸풀기', k < 4 ? '띡 소리를 들어 보세요' : '띡 소리에 맞춰 탭!', k < 4 ? '👂' : '탭!');
+  }
+  if (s.phase !== 'song' || !r.t0) return;
+  const i = r.song, meta = SONGS[i - 1], T = srvAt(performance.now()) - r.t0, x = beatAt(i, T), n = Math.floor((x - firstBeat(i)) / TL), inT = x - firstBeat(i) - n * TL;
+  const slots = mySlots();
+  // 끝난 차례는 점수를 보낸다
+  for (const k of slots) {
+    const st = ph.turns[k] || (ph.turns[k] = newTurn(i, k, r.seed));
+    if (!st.sent && T > timeAt(i, st.c.s + TL) - .1 && T < timeAt(i, st.c.s + TL) + 20) {
+      st.sent = true;
+      const P = st.res.filter(v => v === 'P').length, G = st.res.filter(v => v === 'G').length, M = st.c.notes.length - P - G;
+      const acc = Math.round(st.acc.reduce((a, b) => a + b, 0) / st.c.notes.length * 100), bonus = Math.round(acc / 5);
+      ph.last = { at: performance.now(), P, G, M, bonus, pts: Math.max(0, Math.round((P * 100 + G * 60) / st.c.notes.length) + bonus - st.extra * 10) };
+      X.rpc('cm_ry_submit', { p_token: X.session().token, p_play: r.play, p_turn: k, p_perfect: P, p_good: G, p_miss: M, p_extra: st.extra, p_acc: acc }).catch(e => X.toast(e.message));
+    }
+  }
+  const cur = slots.includes(n) ? n : -1;
+  if (cur >= 0) {
+    if (inT < 4) {
+      const k = Math.floor(inT);
+      if (ph.tick !== n * 4 + k) { ph.tick = n * 4 + k; navigator.vibrate?.(k < 3 ? 40 : [70, 40, 70]); beep(k < 3 ? 1500 : 2100, k < 3 ? .06 : .14); }
+      return show('count', k < 3 ? '띡' + ' · 띡'.repeat(k) : 'Your Turn!', meta.how, meta.btn);
+    }
+    if (meta.k === 'cake' && inT < 7.6) return show('listen', '👂 잘 들어!', '요리사의 박자를 기억해요', '🤫');
+    return show('turn', meta.k === 'cake' ? '🥞 따라 해!' : '🎵 지금이야!', meta.how, meta.btn);
+  }
+  if (ph.last && performance.now() - ph.last.at < 3500) return show('result', `${ph.last.pts}점!`, `완벽 ${ph.last.P} · 좋아 ${ph.last.G} · 놓침 ${ph.last.M} · 타이밍 +${ph.last.bonus}`, '👏');
+  const next = slots.find(k => k > n);
+  if (next === n + 1) return show('ready', '⚡ 다음이 내 차례!', '폰을 잡고 준비해요', '👏');
+  show('clap', next == null ? '👏 응원 타임' : `내 차례까지 ${next - Math.max(n, -1) - 1}팀`, r.turns[n] ? `지금: ${names(r.turns[n])}` : '곧 시작해요', '👏');
+}
+function newTurn(i, k, seed) { const c = chart(i, k, seed); return { c, res: c.notes.map(() => null), acc: c.notes.map(() => 0), extra: 0, sent: false }; }
+function press(e) {
+  e.preventDefault();
+  const s = S(); if (!s || !ph) return;
+  const r = R(), pad = $('ryPad');
+  pad.classList.remove('hit'); void pad.offsetWidth; pad.classList.add('hit');
+  if (clock == null) return;
+  const stamp = e.timeStamp > 0 && e.timeStamp <= performance.now() + 5 ? e.timeStamp : performance.now();
+  if (s.phase === 'warm' && r.warm) {
+    const t = srvAt(stamp) - r.warm, k = Math.round(t / WB), d = t - k * WB;
+    if (k >= 4 && k < 12 && Math.abs(d) < .3 && !ph.used.has(k)) { ph.used.add(k); ph.cal.push(d); navigator.vibrate?.(15); }
+    return;
+  }
+  if (s.phase !== 'song' || !r.t0) return;
+  const i = r.song, T = srvAt(stamp) - r.t0;
+  for (const k of mySlots()) {
+    const st = ph.turns[k]; if (!st || st.sent) continue;
+    const from = st.c.notes[0].t - .3, to = timeAt(i, st.c.s + TL);
+    if (T < from || T > to) continue;
+    let best = -1, bd = 9;
+    st.c.notes.forEach((q, j) => { const d = Math.abs(T - q.t); if (st.res[j] == null && d < bd) { bd = d; best = j; } });
+    const jd = bd <= PERF ? 'P' : bd <= GOOD ? 'G' : 'X';
+    if (jd === 'X') st.extra++; else { st.res[best] = jd; st.acc[best] = Math.max(0, 1 - bd / GOOD); }
+    navigator.vibrate?.(jd === 'X' ? 60 : 15);
+    pad.dataset.j = JUDGE[jd][0]; pad.style.setProperty('--jc', JUDGE[jd][1]);
+    send('tap', { i: k, p: s.me.id, j: jd });
+    return;
+  }
+  // 내 차례가 아니면 박수
+  if ($('ryPhone').dataset.m === 'clap' || $('ryPhone').dataset.m === 'ready' || $('ryPhone').dataset.m === 'result') {
+    if (performance.now() - lastClap > 700) { lastClap = performance.now(); delete pad.dataset.j; send('clap', { p: s.me.id }); navigator.vibrate?.(10); }
+  }
+}
+function player() {
+  const s = S(), r = R(), app = X.app, me = s.me;
+  app.onclick = null;
+  if (s.phase === 'final') {
+    stopPhone();
+    const sorted = [...s.players].sort((a, b) => b.score - a.score), mine = s.players.find(p => p.id === me.id), rank = 1 + sorted.filter(p => p.score > (mine?.score || 0)).length;
+    let P = 0, G = 0, M = 0; Object.values(r.done || {}).forEach(m => { const v = m[me.id]; if (v) { P += v[1]; G += v[2]; M += v[3]; } });
+    const played = (r.turns || []).some(g => g.includes(me.id));
+    app.innerHTML = `<div class="wrap"><h1>🎵 결과</h1><div class="card center">${played ? `<div class="big">${mine?.score || 0}점</div><p>${r.how === 'team' ? `${me.team === 0 ? '청팀' : '백팀'} · ` : ''}${rank}위 (${s.players.length}명)</p><p class="muted">완벽 ${P} · 좋아 ${G} · 놓침 ${M}</p>` : '<div class="big">👏</div><p>이번 곡은 응원했어요</p>'}<p class="rybig">🏆 ${X.esc(s.winner || '')}</p></div><p class="center muted">전광판에서 발표를 확인하세요</p></div>`;
+    return;
+  }
+  if (s.phase === 'select') {
+    stopPhone(); sync();
+    app.innerHTML = `<div class="wrap"><h1>🎵 리듬파티</h1><div class="card center"><div class="big">${X.esc(me.name)}</div><p>선생님이 노래를 고르는 중이에요</p><p class="muted">📳 진동이 켜져 있으면 내 차례를 알려 줘요</p></div></div>`;
+    return;
+  }
+  const key = `${r.play}-${r.t0 || ''}-${r.song}`;
+  if (!$('ryPhone')) {
+    app.innerHTML = `<div id="ryPhone" data-m="wait"><div class="ryme">${teamTag(s.players.find(p => p.id === me.id))} ${X.esc(me.name)}</div><h1 id="ryTitle">🎵</h1><p id="rySub"></p><button id="ryPad" type="button">🎵</button></div>`;
+    $('ryPad').addEventListener('pointerdown', press);
+    $('ryPad').addEventListener('contextmenu', e => e.preventDefault());
+    ph = { turns: {}, key, shown: '' };
+  }
+  if (!ph) ph = { turns: {}, key, shown: '' };
+  app.querySelector('.ryme').innerHTML = `${teamTag(s.players.find(p => p.id === me.id))} ${X.esc(me.name)}`;
+  if (ph.key !== key) Object.assign(ph, { turns: {}, key, last: null, tick: -1, shown: '' });
+  if (ph.synced !== `${s.phase}${r.play}`) { ph.synced = `${s.phase}${r.play}`; sync(); }
+  if (!praf) praf = requestAnimationFrame(loop);
+}
+function stopPhone() { cancelAnimationFrame(praf); praf = 0; ph = null; }
+
+/* ---------- 공통 ---------- */
+function stop() { stopPlay(); stopPreview(); stopPhone(); if (chan && X?.sb) X.sb.removeChannel(chan); chan = null; chanCode = ''; }
+function effects(prev, s) {
+  if (!isHost()) return;
+  if (s.phase !== 'final') X.Ceremony.hide();
+  if (s.status !== 'play') { stopPlay(); stopPreview(); }
+}
+function init(ctx) { X = ctx; }
+return { init, board, player, effects, stop, SONGS, chart, beatAt, timeAt, firstBeat, maxTurns, _test: { onTap: m => onTap(m), onClap: m => onClap(m), state: () => ({ play, warm, ph, clock, T: play ? songT() : null }) } };
+})();
+if (typeof ART3D !== 'undefined') ART3D.rhythm = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160"><defs><radialGradient id="g" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#ff8fd0"/><stop offset="1" stop-color="#5b2a9d"/></radialGradient></defs><rect width="200" height="160" rx="18" fill="url(#g)"/><g stroke="#2a1050" stroke-width="5" stroke-linejoin="round"><path d="M78 112V44l64-14v66" fill="none" stroke="#fff" stroke-width="11"/><ellipse cx="62" cy="114" rx="20" ry="15" fill="#ffe14d"/><ellipse cx="126" cy="98" rx="20" ry="15" fill="#4fe3c1"/></g><g fill="#fff"><circle cx="36" cy="38" r="5"/><circle cx="170" cy="56" r="7"/><circle cx="160" cy="130" r="4"/><circle cx="30" cy="92" r="3"/></g></svg>');
+</script>
 <script>(() => {
 'use strict';
 const C = window.CM_CONFIG, $ = s => document.querySelector(s), app = $('#app'), modal = $('#modal');
@@ -6010,7 +6693,7 @@ const store = {
   get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
   set(k,v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
-const MODE = {normal:'일반 모드', zombie:'좀비 모드', quiz:'무한 퀴즈 릴레이', bomb:'💣 폭탄 돌리기', nunchi:'👀 눈치게임'};
+const MODE = {normal:'일반 모드', zombie:'좀비 모드', quiz:'무한 퀴즈 릴레이', bomb:'💣 폭탄 돌리기', nunchi:'👀 눈치게임', rhythm:'🎵 리듬파티'};
 const ROLES = {
   citizen:['시민','다른 사람 3명의 코드를 물어보고 입력해 임무를 완료하세요. 회의에서 마피아를 찾아내세요.','특수 능력 없음'],
   doctor:['의사','시민 편입니다. 코드를 입력하면 그 사람을 치료해요. 그날 밤 마피아에게 노려져도 살아납니다. 결과는 🗒 쪽지에 기록돼요.','치료: 코드를 입력한 사람을 보호 (라운드당 설정 횟수)'],
@@ -6065,7 +6748,7 @@ const goal = (mode, faction) => mode === 'normal'
 })();
 
 /* ---------- 서버 호출 ---------- */
-const RETRY_OK = new Set(['cm_state', 'cm_qz_answer', 'cm_qz_guess', 'cm_qz_submit', 'cm_heartbeat']);   // 다시 보내도 안전한 호출
+const RETRY_OK = new Set(['cm_state', 'cm_now', 'cm_ry_submit', 'cm_ry_cal', 'cm_qz_answer', 'cm_qz_guess', 'cm_qz_submit', 'cm_heartbeat']);   // 다시 보내도 안전한 호출
 let lastOk = performance.now();
 async function rpc(fn, args) {
   const tries = RETRY_OK.has(fn) ? 3 : 1;
@@ -6224,6 +6907,7 @@ function bgmSync(s, menu){
   else if (menu) want = 'menu';
   else if (Reveal.active) want = Reveal.active === 'pick' ? 'qdraw' : 'bomb';
   else if (s?.status === 'lobby') want = 'wait';
+  else if (s?.mode === 'rhythm') want = s.status === 'play' && s.phase === 'final' ? 'final' : null;
   else if (s?.mode === 'bomb') want = s.status === 'play' ? (s.phase === 'final' ? (s.bm?.win?.draw ? 'wait' : 'final') : 'bomb') : null;
   else if (s?.mode === 'nunchi') want = s.status === 'play' ? (s.phase === 'final' ? (s.players.every(p => !p.score) ? 'wait' : Nunchi.pending(s) ? 'qdraw' : 'final') : s.paused ? null : s.phase === 'play' || s.phase === 'last' ? (s.nc?.t === 'num' ? 'bomb' : 'qsolve') : 'qdraw') : null;
   else if (s?.mode === 'quiz') want = s.status === 'play' ? ({ write: 'qwrite', solve: 'qsolve', stats: 'qsolve', mix: 'qdraw', ready: 'qdraw', drawing: 'qdraw', rank: 'qdraw', guess: 'meet', whose: 'meet', final: null }[s.phase] || 'game') : null;
@@ -6321,7 +7005,7 @@ function voteResultHtml(){
   return `<div class="vgrid">${grid}${abst}</div><div class="card center big" style="animation:fin .7s ${(tm.end - el).toFixed(2)}s both">${esc(S.meeting_result)}</div>`;
 }
 function resetScreens(){
-  app.onclick = null; closeModal(); FX.stop(); Ceremony.hide(); Reveal.close(); Narr.stop(); Next.close(); scrKey = '';
+  app.onclick = null; closeModal(); FX.stop(); Rhythm.stop(); Ceremony.hide(); Reveal.close(); Narr.stop(); Next.close(); scrKey = '';
   document.body.classList.remove('night', 'znight');
   ['qrOv', 'qzRpt', 'qzLedAll', 'qzMap', 'reqPick', 'ncPeek'].forEach(id => document.getElementById(id)?.remove());
 }
@@ -6332,11 +7016,12 @@ function effects(prev, s){
     prev = null; Quiz.reset?.();
   }
   if (session.type === 'host') Narr.step(prev, s, s.vote_res ? voteTiming(s.vote_res).end : 0);
-  if (!(s && s.status === 'play' && s.phase === 'final' && (s.mode === 'bomb' || s.mode === 'nunchi'))) Ceremony.hide();
+  if (!(s && s.status === 'play' && s.phase === 'final' && (s.mode === 'bomb' || s.mode === 'nunchi' || s.mode === 'rhythm'))) Ceremony.hide();
   if (!(s && s.status === 'play' && s.phase === 'final' && (s.mode === 'quiz' || s.mode === 'nunchi'))) Reveal.close();
   if (s.status === 'lobby') Next.close();
   if (s?.mode === 'bomb') { document.body.classList.remove('night', 'znight'); bgmSync(s); if (prev) Bomb.effects(prev, s); lastEvent = s.events?.[0]?.id ?? 0; return; }
   if (s?.mode === 'nunchi') { document.body.classList.remove('night', 'znight'); bgmSync(s); if (prev) Nunchi.effects(prev, s); lastEvent = s.events?.[0]?.id ?? 0; return; }
+  if (s?.mode === 'rhythm') { document.body.classList.remove('night', 'znight'); bgmSync(s); Rhythm.effects(prev, s); lastEvent = 0; return; }
   if (s?.mode === 'quiz') { document.body.classList.remove('night', 'znight'); bgmSync(s); if (prev) Quiz.effects(prev, s); lastEvent = s.events?.[0]?.id ?? 0; return; }
   document.body.classList.toggle('night', s?.status === 'meeting' && s?.phase === 'night');
   document.body.classList.toggle('znight', s?.mode === 'zombie' && s?.status === 'meeting' && s?.phase === 'night');
@@ -6395,7 +7080,7 @@ function ghostOut() {
 }
 function enterAnim() { if (calm()) return; app.classList.add('enter'); clearTimeout(enterT); enterT = setTimeout(() => app.classList.remove('enter'), 900); }
 const render = () => {
-  document.body.classList.toggle('zombie', S?.mode === 'zombie'); if (!['quiz', 'bomb', 'nunchi'].includes(S?.mode)) app.onclick = null;
+  document.body.classList.toggle('zombie', S?.mode === 'zombie'); if (!['quiz', 'bomb', 'nunchi', 'rhythm'].includes(S?.mode)) app.onclick = null;
   const k = [session?.type, S?.mode, S?.status, S?.phase, S?.round ?? S?.nc?.rnd].join('|'), sw = k !== scrKey;
   if (sw && scrKey) ghostOut();
   const r = draw(); paintChat(); countUps();
@@ -6538,11 +7223,13 @@ function renderPlayer(){
   if (S.mode === 'quiz' && S.status !== 'lobby') { Quiz.bindPlayer(); return Quiz.player(); }
   if (S.mode === 'bomb' && S.status !== 'lobby') { Bomb.bindPlayer(); return Bomb.player(); }
   if (S.mode === 'nunchi' && S.status !== 'lobby') { Nunchi.bindPlayer(); return Nunchi.player(); }
+  if (S.mode === 'rhythm' && S.status !== 'lobby') return Rhythm.player();
   if (S.status === 'lobby') {
     app.innerHTML = `<div class="wrap"><h1>대기실</h1><div class="card center"><div class="big">${esc(m.name)}</div>
       <p class="muted">${MODE[S.mode]} · 방 ${S.code} · ${S.players.length}명 입장</p><p>선생님이 시작할 때까지 기다려 주세요</p><button class="sub" data-a="guide">📖 규칙 미리 보기</button></div>
       <div class="list">${S.players.map(p => `<div class="chip">${Chars.of(p,22)} ${esc(p.name)}</div>`).join('')}</div></div>`;
     if (S.mode === 'bomb') { app.querySelector('[data-a=guide]').outerHTML = '<div class="qrules">💣 폭탄이 나에게 오면 <b>터지기 전에</b> 다른 사람에게 던지세요! 언제 터질지는 아무도 몰라요. 터질 때 들고 있으면 탈락 · 🧩 해제 미니게임과 ⚡ 대기 미션이 있어요 · 가끔 🛡🔄🧊 아이템 · 🔥 깜짝 폭탄 주의!</div>'; }
+    else if (S.mode === 'rhythm') app.querySelector('[data-a=guide]').outerHTML = '<div class="qrules">🎵 노래 박자에 맞춰 노는 게임! 내 차례가 오면 <b>띡·띡·띡 Your Turn!</b> → 박자에 맞춰 버튼을 눌러요. 차례가 아닐 땐 <b>👏 박수</b>!<br>📳 진동 켜기 추천</div>';
     else if (S.mode === 'nunchi') { app.querySelector('[data-a=guide]').outerHTML = '<div class="qrules">👀 라운드마다 눈치 싸움! 숫자 외치기 · 소수의 방 · 다수 예측 · 신뢰 vs 배신(조별) · 정원 게임. 아무것도 안 누르면 <b>불참 +2점</b></div>'; }
     else if (S.mode === 'quiz') { app.querySelector('[data-a=guide]').outerHTML = '<div class="qrules">🎮 모두 문제 ' + (S.cfg?.qz_per ?? 1) + '개씩 출제 → 뽑기로 한 문제씩 풀기(정답 3~5점) → 출제자를 맞히면 +5점 → 가끔 ✨황금 캡슐 아이템!</div>'; }
     else bind(app, {guide: () => openGuide(false)});
@@ -6769,7 +7456,8 @@ function hostSetup(step){
     <div class="gcards">${card('mafia', '', '🔍', '마피아 게임', '코드를 교환하고, 밤에 정체를 들키지 않는 추리·생존 게임', ['👥 6~30명', '⏱ 한 판 15~25분', '🧟 좀비 모드'])}
       ${card('quiz', 'gold', '🎯', '무한 퀴즈 릴레이', '내가 낸 문제로 대결! 수업용 문제 세트와 땅따먹기 팀전까지', ['👥 2~40명', '⏱ 한 판 20~40분', '🏫 수업용 · 🗺️ 땅따먹기 팀전'])}
       ${card('bomb', 'red', '💣', '폭탄 돌리기', '미니게임으로 해제하고 던져라! 대기 미션과 깜짝 폭탄', ['👥 2~40명', '⏱ 한 판 3~10분', '👤 개인전 · 👥 팀전'])}
-      ${card('nunchi', 'green', '👀', '눈치게임', '숫자 외치기 · 소수의 방 · 다수 예측 · 신뢰 vs 배신 · 정원 게임', ['👥 2~40명', '⏱ 한 판 5~10분', '🔀 변형 · 🎁 아이템'])}</div>
+      ${card('nunchi', 'green', '👀', '눈치게임', '숫자 외치기 · 소수의 방 · 다수 예측 · 신뢰 vs 배신 · 정원 게임', ['👥 2~40명', '⏱ 한 판 5~10분', '🔀 변형 · 🎁 아이템'])}
+      ${card('rhythm', 'pink', '🎵', '다함께 리듬파티!', '노래 박자에 맞춰 리듬 경마 · 팬케이크 굽기 · 홈런 타자', ['👥 1~40명', '⏱ 한 곡 1~3분', '🔁 릴레이 · 팀 대결'])}</div>
     <button class="sub" data-a="out">로그아웃</button></div>`;
   bind(app, {
     rand: b => { b.disabled = true; const g = Next.pick({ cur: null, players: 99 }); Next.roulette(g, () => mk(b, Next.modeOf(g))); },
@@ -6777,7 +7465,8 @@ function hostSetup(step){
     mafia: () => hostSetup('mafia'),
     quiz: b => mk(b, 'quiz'),
     bomb: b => mk(b, 'bomb'),
-    nunchi: b => mk(b, 'nunchi')
+    nunchi: b => mk(b, 'nunchi'),
+    rhythm: b => mk(b, 'rhythm')
   });
 }
 function openBoard(code){
@@ -6832,6 +7521,7 @@ function renderBoard(){
   if (S.mode === 'quiz') return Quiz.board();
   if (S.mode === 'bomb') return Bomb.board();
   if (S.mode === 'nunchi') return Nunchi.board();
+  if (S.mode === 'rhythm') return Rhythm.board();
   hostToolsOpen = document.getElementById('htools') ? document.getElementById('htools').open : hostToolsOpen;
   const chips = S.players.map(p => `<button class="chip ${p.status}" data-a="chip" data-id="${p.id}" data-n="${esc(p.name)}"><span class="${p.online ? 'on' : 'off'}">${Chars.of(p,22)} ${esc(p.name)}</span></button>`).join('');
   const chip = b => {
@@ -6911,6 +7601,8 @@ Nunchi.init({ music, openGuide, Chars, app, esc, rpc, toast, FX, qrcode, S: () =
   closeRoom });
 Quiz.init({ music, openGuide, Chars, app, esc, rpc, toast, FX, qrcode, S: () => S, session: () => session, host, refresh, elapsed, resetSig: () => { sig = ''; },
   closeRoom });
+
+Rhythm.init({ rpc, toast, esc, Chars, app, qrcode, sb, C, S: () => S, session: () => session, host, refresh, bind, closeRoom, Next, Ceremony });
 
 /* ---------- 시작 ---------- */
 const code = new URLSearchParams(location.search).get('code');
