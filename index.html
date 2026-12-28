@@ -1484,6 +1484,13 @@ body:has(#modal:not([hidden])) :is(#chatFab, #chatPeek, #chatSheet) { display: n
 }
 .augift{display:inline-block;background:linear-gradient(180deg,#a78bfa,#6d28d9);color:#fff;font-weight:900;border-radius:99px;padding:.2em .8em;margin:.2em 0;animation:aubump .5s ease-out}
 .auitem .augift{font-size:.85rem}
+
+/* 경매 깜짝 이벤트 */
+#auev{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:auevin 3s both}
+#auev>div{background:linear-gradient(180deg,#2a1f5c,#14152b);border:3px solid #ffd76a;border-radius:24px;padding:1.2rem 2.4rem;text-align:center;color:#fff;box-shadow:0 0 60px #ffd76a66;max-width:92vw}
+#auev small{display:block;color:#ffd76a;font-weight:900;font-size:1.2rem}#auev span{display:block;font-size:clamp(3rem,9vh,6rem);line-height:1.2}#auev h2{margin:.2rem 0;font-size:clamp(1.8rem,6vh,3.4rem);color:#fff}#auev p{margin:.2rem 0;font-size:clamp(1.1rem,3vh,1.7rem)}#auev .who{color:#ffd76a;font-weight:800}
+@keyframes auevin{0%{opacity:0;transform:scale(.6)}10%{opacity:1;transform:scale(1.06)}16%,85%{opacity:1;transform:none}100%{opacity:0}}
+.auevtag{display:inline-block;background:#ffd76a;color:#241800;border-radius:99px;padding:.2em .9em;margin:.15em;font-weight:900}.auevtag small,.auitem .auevtag small{color:#4a3300;font-size:.75em}
 </style>
 </head>
 <body>
@@ -4275,6 +4282,10 @@ const GuideData = (() => {
       p: ['<b>미스터리 상자</b>: 낙찰해야 정체 공개 (최저가 ₩1,000)', '<b>점수 2배</b>: 마이너스도 2배', '8개 중 <b>하나씩</b> 등장'],
       sc: [C(27, 44, 42, 64, A('box'), 'art', 0), T('무엇이 들었을까', 27, 84, 3.6, 'gold', 'rise', .6), S('bolt', 73, 38, 30, 'pulse', .3), T('× 2', 73, 72, 11, 'gold', 'pop', 1)],
       s: ['가끔 특별한 유물이 나타납니다.', '미스터리 상자는 낙찰받기 전까지 무엇인지 알 수 없습니다.', '점수 두 배 유물은, 마이너스도 두 배가 됩니다.'] });
+    s.push({ t: '깜짝 이벤트', k: '언제 터질지 모릅니다', bg: 'blue',
+      p: ['<b>용돈 데이</b> · <b>행운의 주인공</b>: 돈을 더 받음', '<b>반값 세일</b> · <b>반값 환급</b>: 싸게 살 기회', '<b>번개 경매</b>: 입찰 시간 8초', '<b>1+1</b>: 아이템이 덤'],
+      sc: [O(50, 44, 60, 0, 'gold'), S('gift', 50, 44, 30, 'bounce'), S('coin', 22, 34, 15, 'spin', .3), S('coin', 78, 30, 13, 'spin', .5), S('bolt', 24, 68, 15, 'pulse', .7), S('hourglass', 76, 68, 13, 'flip', .9), T('SURPRISE', 50, 88, 6, 'gold', 'track', 1.1)],
+      s: ['경매 중간에 깜짝 이벤트가 터집니다.', '용돈을 받거나, 싸게 살 기회가 갑자기 생깁니다.', '화면에 알림이 뜨면 놓치지 마세요.'] });
     s.push({ t: '올인', k: '한 번의 용기', bg: 'red',
       p: ['가진 돈 <b>전부</b>로 낙찰받으면', '<b>₩1,000</b>을 돌려받음', '<b>1인 1번</b>, 그 뒤에는 올인 불가'],
       sc: [O(50, 44, 62, 0, 'gold'), S('coin', 50, 40, 30, 'spin'), T('ALL IN', 50, 68, 8, 'danger', 'track', .5), C(50, 86, 40, 12, '+ ₩1,000', 'line gold', 1.2, 'pop')],
@@ -4570,6 +4581,7 @@ function say(a, mode) {
     case 'au_allin': return `🔥 ${w} 올인 성공, ₩1,000 지급`;
     case 'au_bust': return `💸 ${w} 파산 (관전)`;
     case 'au_none': return `💨 유찰: ${d.item}`;
+    case 'au_event': return `🎉 깜짝 이벤트: ${d.ev}`;
     case 'au_use': return `🎒 ${d.msg}`;
     case 'chat': return `💬 ${w}: ${d.t}`;
     case 'react': return `${d.e} ${w}`;
@@ -4883,6 +4895,12 @@ const L = {   // 열쇠: [자막, 읽는 말]  (읽는 말이 음성 파일의 �
   a_gym: ['다음 유물은 체육복입니다.'], a_eraser: ['다음 유물은 지우개 가루입니다.'],
   a_box: ['미스터리 상자가 나왔습니다. 무엇이 들어 있을까요?'],
   a_x2: ['이번 유물은 점수가 두 배입니다!'],
+  a_ev_money: ['깜짝 이벤트! 모두에게 천 원씩 용돈을 드립니다.'],
+  a_ev_lucky: ['깜짝 이벤트! 행운의 주인공에게 이천 원을 드립니다.'],
+  a_ev_sale: ['깜짝 이벤트! 이번 유물은 반값 세일입니다.'],
+  a_ev_flash: ['깜짝 이벤트! 번개 경매입니다. 서두르세요.'],
+  a_ev_gift: ['깜짝 이벤트! 이번 유물에는 아이템이 덤으로 붙습니다.'],
+  a_ev_cashback: ['깜짝 이벤트! 낙찰하면 절반을 돌려드립니다.'],
   a_secret: ['비밀 경매입니다. 아무도 모르게 금액을 내 주세요.'],
   a_gift: ['덤으로 아이템도 드립니다.'],
   a_hot: ['가격이 치솟고 있습니다!'],
@@ -5003,9 +5021,10 @@ const GAMES = {
     if (s.phase === 'lot') {
       const q = [];
       if (s.round === 1) q.push('a_start');
+      if (a.ev) q.push('a_ev_' + a.ev);
       q.push(s.round === a.total && a.total > 1 ? 'a_last' : a.box ? 'a_box' : 'a_' + a.item);
       if (a.x2) q.push('a_x2');
-      if (a.gift) q.push('a_gift');
+      if (a.gift && a.ev !== 'gift') q.push('a_gift');
       if (a.secret) q.push('a_secret');
       if (once('lot' + k, () => chain(q))) return;
       if (a.secret || !a.bidder) return;
@@ -6544,7 +6563,19 @@ const FLOOR = { eraser: 300, tray: 500, recorder: 600, slipper: 700, gum: 800, m
 const BOX = ['❓ 미스터리 상자', '낙찰해야 정체가 드러나요'];
 ART.box = svg(`<rect x="42" y="84" width="116" height="86" rx="10" fill="#7c3aed"/><rect x="34" y="62" width="132" height="32" rx="9" fill="#9d6bff"/><rect x="90" y="62" width="20" height="108" fill="#ffd76a"/><path d="M100 62c-14-30-50-26-34-6 8 8 24 8 34 6zm0 0c14-30 50-26 34-6-8 8-24 8-34 6z" fill="#ffd76a"/><text x="70" y="148" text-anchor="middle" font-size="46" font-weight="900" fill="#fff">?</text><text x="132" y="148" text-anchor="middle" font-size="46" font-weight="900" fill="#fff">?</text>`);
 const info = k => (k === 'box' ? BOX : ITEM[k]) || ['', ''];
-const extraTags = a => `${a.x2 ? '<div class="aux2">⚡ 점수 2배! <small>마이너스도 2배</small></div>' : ''}`;
+// 깜짝 이벤트 (서버 cm.au_event 와 같은 종류)
+const EV = { money: ['💰', '용돈 데이', '모두에게 ₩1,000!'], lucky: ['🎯', '행운의 주인공', '뽑힌 사람에게 ₩2,000!'], sale: ['🏷', '반값 세일', '이번 최저가가 절반!'],
+  flash: ['⏱', '번개 경매', '입찰 시간 8초! 서두르세요'], gift: ['🎁', '1+1 덤', '낙찰하면 아이템도!'], cashback: ['💸', '반값 환급', '낙찰가의 절반을 돌려줌!'] };
+const evTag = a => EV[a.ev] ? `<div class="auevtag">${EV[a.ev][0]} <b>${EV[a.ev][1]}</b> <small>${EV[a.ev][2]}</small></div>` : '';
+const extraTags = a => `${evTag(a)}${a.x2 ? '<div class="aux2">⚡ 점수 2배! <small>마이너스도 2배</small></div>' : ''}`;
+const backLine = r => r.back ? `<div class="auallin">💸 반값 환급 +${won(r.back)}</div>` : '';
+function eventPop(a, meId) {
+  const e = EV[a.ev]; if (!e) return;
+  const who = a.evwho || [], mine = who.some(w => w.id === meId);
+  document.getElementById('auev')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div id="auev"><div><small>🎉 깜짝 이벤트!</small><span>${e[0]}</span><h2>${e[1]}</h2><p>${e[2]}</p>${who.length ? `<p class="who">${mine ? '🎉 내가 당첨! +₩2,000<br>' : ''}${who.map(w => esc(w.n)).join(' · ')}</p>` : ''}</div></div>`);
+  setTimeout(() => document.getElementById('auev')?.remove(), 3000);
+}
 // 시상식 칭호: 낙찰을 안 해도 받을 수 있는 것도 있다
 function awards(S) {
   const P = S.players.filter(p => !p.out), out = [];
@@ -6647,7 +6678,7 @@ function lobby(S, app) {
   const c = S.cfg || {}, rounds = c.au_rounds ?? 0, secs = c.au_secs ?? 15, auto = Math.min(32, Math.max(8, Math.ceil(S.players.length / 8) * 8));
   const chips = S.players.map(p => `<button class="chip" data-a="chip" data-id="${p.id}" data-n="${esc(p.name)}"><span class="${p.online ? 'on' : 'off'}">${X.Chars.of(p, 22)} ${esc(p.name)}</span></button>`).join('');
   app.innerHTML = `<div class="board fit lobby aulobby"><h1>🔨 유물 경매</h1><div class="cols">
-    <div class="card center"><div>방 코드</div><div class="code">${S.code}</div><div class="qr">${qr.createImgTag(8, 0)}</div><p class="muted">${esc(url)}</p><div class="qrules">💰 <b>₩10,000</b>으로 시작 · 낙찰된 사람만 냄 · 유물마다 <b>최저가</b><br>📢 <b>일반</b>: 새 최고가가 나올 때마다 <b>+5초</b><br>🤫 <b>비밀</b>: 몰래 제출 → 끝나면 <b>전부 공개</b><br>🔥 <b>올인</b> 낙찰 → ₩1,000 지급 (1인 1번, 그 뒤엔 올인 불가)<br>❓ <b>미스터리 상자</b> · ⚡ <b>점수 2배</b> 유물<br>🏆 P가 높으면 우승 · 남은 돈 <b>₩1,000 = 1P</b></div></div>
+    <div class="card center"><div>방 코드</div><div class="code">${S.code}</div><div class="qr">${qr.createImgTag(8, 0)}</div><p class="muted">${esc(url)}</p><div class="qrules">💰 <b>₩10,000</b>으로 시작 · 낙찰된 사람만 냄 · 유물마다 <b>최저가</b><br>📢 <b>일반</b>: 새 최고가가 나올 때마다 <b>+5초</b><br>🤫 <b>비밀</b>: 몰래 제출 → 끝나면 <b>전부 공개</b><br>🔥 <b>올인</b> 낙찰 → ₩1,000 지급 (1인 1번, 그 뒤엔 올인 불가)<br>❓ <b>미스터리 상자</b> · ⚡ <b>점수 2배</b> · 🎉 <b>깜짝 이벤트</b><br>🏆 P가 높으면 우승 · 남은 돈 <b>₩1,000 = 1P</b></div></div>
     <div class="card"><h2>참가자 ${S.players.length} / 40명</h2><div class="list">${chips || '<p class="muted">QR을 찍거나 방 코드를 입력해 주세요</p>'}</div>
       <div class="lbl">유물 ${Object.keys(ITEM).length}종 · 8개마다 아이템 2 + 랜덤 6종 (괄호는 최저가)</div><div class="aulist">${Object.entries(ITEM).map(([k, i]) => `<div>${ART[k]}<p><b>${i[0]} <i>(${FLOOR[k].toLocaleString('ko-KR')})</i></b><small>${i[1].replace('아이템 · ', '')}</small></p></div>`).join('')}</div>
       <div class="ncsel"><label>유물 개수 <select id="auRounds">${[0, 8, 16, 24, 32, 40, 48].map(v => `<option value="${v}" ${v === rounds ? 'selected' : ''}>${v ? v + '개' : `인원에 맞춰 (${auto}개)`}</option>`).join('')}</select></label>
@@ -6671,7 +6702,7 @@ function boardMain(S) {
   return `<div class="card center aumain ${sold ? 'sold' : ''} ${list ? 'haslist' : ''} ${a.secret ? 'secret' : ''}">${kindTag(a)}${list ? '' : `<div class="auart">${ART[a.item] || ''}</div>`}
     <h2>${sold && r.box ? `<small>❓ 상자 속에는…</small> ` : ''}${it[0]}</h2>${list ? '' : `<p class="aueff">${it[1]} · 최저가 ${won(a.floor)}</p>`}${sold ? (r.x2 ? '<div class="aux2">⚡ 점수 2배 적용!</div>' : '') : extraTags(a) + giftTag(a)}
     ${sold ? `<div class="austamp ${r.none ? 'none' : ''}">${r.none ? '유찰' : '낙찰!'}</div>
-      <div class="auwho">${r.none ? '' : `<b>${esc(r.name)}</b> · ${won(r.price)}`}</div><div class="aures ${resCls(r)}">${resText(r)}</div>${giftGot(r)}${r.allin ? '<div class="auallin">🔥 올인 성공! ₩1,000 지급</div>' : ''}${r.bust ? `<div class="aubust">💸 ${esc(r.name)} 님 파산! 관전</div>` : ''}${list ? `<div class="lbl">🤫 비밀 입찰 내역</div>${bidList(r)}` : ''}`
+      <div class="auwho">${r.none ? '' : `<b>${esc(r.name)}</b> · ${won(r.price)}`}</div><div class="aures ${resCls(r)}">${resText(r)}</div>${giftGot(r)}${backLine(r)}${r.allin ? '<div class="auallin">🔥 올인 성공! ₩1,000 지급</div>' : ''}${r.bust ? `<div class="aubust">💸 ${esc(r.name)} 님 파산! 관전</div>` : ''}${list ? `<div class="lbl">🤫 비밀 입찰 내역</div>${bidList(r)}` : ''}`
     : a.secret ? `<div class="auprice">🤫 ₩ ?</div><div class="auwho"><b id="auSealed">${a.sealed || 0}</b>명이 몰래 냈어요</div><div class="autime">⏱ <b data-aut></b>초</div>`
     : `<div class="auprice ${a.price ? '' : 'floor'}" id="auPrice">${a.price ? won(a.price) : `최저 ${won(a.floor)}`}</div><div class="auwho" id="auWho">${a.bidder ? `최고가 · ${esc(a.bname)}` : '아직 입찰한 사람이 없어요'}</div>
       <div class="autime">⏱ <b data-aut></b>초 <small id="auBids">${a.bids ? `입찰 ${a.bids}회` : ''}</small></div><div class="aucall" id="auCall"></div>`}</div>`;
@@ -6764,7 +6795,7 @@ function player() {
     const card = `<div class="card auitem ${a.secret ? 'secret' : ''}"><div class="auart">${ART[a.item] || ''}</div><div><small>${S.round} / ${a.total} · ${a.secret ? '🤫 비밀 경매' : '📢 일반 경매'}</small><h2>${it[0]}</h2><p>${it[1]}</p><p class="aufloor">최저가 ${won(a.floor)}</p>${S.phase === 'sold' ? (r?.x2 ? '<div class="aux2">⚡ 점수 2배 적용!</div>' : '') : extraTags(a) + giftTag(a)}</div></div>`;
     if (S.phase === 'sold' && r) {
       const mine = r.who === me.id;
-      body = `${card}<div class="card center ausold ${mine ? 'mine' : ''}"><h2>${r.none ? '💨 유찰' : mine ? '🔨 내가 낙찰!' : `🔨 ${esc(r.name)} 님 낙찰`}</h2>${r.none ? '' : `<p>${won(r.price)}</p>`}<div class="aures ${resCls(r)}">${resText(r)}</div>${giftGot(r)}${r.allin ? `<div class="auallin">${mine ? '🔥 올인 성공! ₩1,000 받았어요<br><small>이제 올인은 못 해요</small>' : '🔥 올인 성공! ₩1,000 지급'}</div>` : ''}${r.bust ? `<div class="aubust">💸 ${mine ? '돈을 다 써서 파산! 이제 관전해요' : `${esc(r.name)} 님 파산`}</div>` : ''}</div>${items}${r.secret && r.bids ? `<div class="card"><div class="lbl">🤫 비밀 입찰 내역</div>${bidList(r)}</div>` : ''}`;
+      body = `${card}<div class="card center ausold ${mine ? 'mine' : ''}"><h2>${r.none ? '💨 유찰' : mine ? '🔨 내가 낙찰!' : `🔨 ${esc(r.name)} 님 낙찰`}</h2>${r.none ? '' : `<p>${won(r.price)}</p>`}<div class="aures ${resCls(r)}">${resText(r)}</div>${giftGot(r)}${mine ? backLine(r) : ''}${r.allin ? `<div class="auallin">${mine ? '🔥 올인 성공! ₩1,000 받았어요<br><small>이제 올인은 못 해요</small>' : '🔥 올인 성공! ₩1,000 지급'}</div>` : ''}${r.bust ? `<div class="aubust">💸 ${mine ? '돈을 다 써서 파산! 이제 관전해요' : `${esc(r.name)} 님 파산`}</div>` : ''}</div>${items}${r.secret && r.bids ? `<div class="card"><div class="lbl">🤫 비밀 입찰 내역</div>${bidList(r)}</div>` : ''}`;
     } else if (me.out) {
       body = `${card}<div class="card center"><div class="auemo">💸</div><h2>파산! 관전 중</h2><p>전광판을 보며 응원해 주세요</p><div class="autime">⏱ <b data-aut></b>초</div></div>`;
     } else if (a.secret) {
@@ -6794,7 +6825,8 @@ function effects(prev, s) {
     }
   }
   if (!prev || prev.mode !== 'auction' || !s.au || !prev.au) return;
-  if (s.phase === 'lot' && (prev.phase !== 'lot' || prev.round !== s.round)) { sending = false; if (host) X.FX.sound('pop'); else navigator.vibrate?.(50); }
+  if (s.phase === 'lot' && (prev.phase !== 'lot' || prev.round !== s.round)) { sending = false; if (host) X.FX.sound(s.au.ev ? 'clear' : 'pop'); else navigator.vibrate?.(s.au.ev ? [80, 50, 80] : 50); eventPop(s.au, s.me?.id); }
+  if (s.phase !== 'lot') document.getElementById('auev')?.remove();
   if (s.phase === 'sold' && prev.phase === 'lot') {
     const r = s.au.res;
     if (host) X.FX.sound(r?.none ? 'miss' : 'hit');
@@ -9333,7 +9365,7 @@ function voteResultHtml(){
 function resetScreens(){
   app.onclick = null; closeModal(); FX.stop(); Rhythm.stop(); Ceremony.hide(); Reveal.close(); Narr.stop(); Next.close(); scrKey = '';
   document.body.classList.remove('night', 'znight');
-  ['qrOv', 'aufx', 'qzRpt', 'qzLedAll', 'qzMap', 'reqPick', 'ncPeek'].forEach(id => document.getElementById(id)?.remove());
+  ['qrOv', 'aufx', 'auev', 'qzRpt', 'qzLedAll', 'qzMap', 'reqPick', 'ncPeek'].forEach(id => document.getElementById(id)?.remove());
 }
 function effects(prev, s){
   if (prev && prev.mode !== s.mode) {
