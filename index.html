@@ -1140,7 +1140,7 @@ body:has(#rv) #narr{bottom:76px}
 .rysong.playing .ryeq i:nth-child(2n) { animation-delay: .21s; } .rysong.playing .ryeq i:nth-child(3n) { animation-delay: .1s; }
 @keyframes ryeq { to { height: 18px; } }
 .rysong button.sub { min-height: 38px; padding: 4px 14px; width: auto; margin: 0; }
-.rygames { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 6px; }
+.rygames { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 6px; }
 .rygame b { font-size: .95rem; white-space: nowrap; }
 .rygame u { text-decoration: none; background: #ffe14d; color: #241043; border-radius: 8px; padding: 0 6px; font-size: .8rem; }
 .ryctl button.rygame { width: 100%; padding: 4px; margin: 0; background: #241042; color: #fff; border: 3px solid rgba(255,255,255,.3); box-shadow: none; display: flex; flex-direction: column; gap: 4px; }
@@ -6687,6 +6687,27 @@ function still(game, w, h, dpr) {
     glow(g, w * .5, h * .26, 200 * u, 'rgba(220,255,235,.75)'); g.fillStyle = '#eafff2'; g.beginPath(); g.arc(w * .5, h * .26, 72 * u, 0, TAU); g.fill();
     for (let i = 0; i < 16; i++) { const x = (i * w / 15) + ((i * 53) % 30) * u, bw = (12 + i % 4 * 4) * u; g.fillStyle = i % 2 ? '#0e4a34' : '#12603f'; g.fillRect(x, 0, bw, floor); g.fillStyle = '#082b20'; for (let y = 30 * u + (i % 5) * 14 * u; y < floor; y += 92 * u) g.fillRect(x - 2, y, bw + 4, 6 * u); }
     g.fillStyle = lin(g, 0, floor - 14 * u, 0, h, ['#245c3c', '#08221a']); g.fillRect(0, floor - 14 * u, w, h);
+  } else if (game === 'balloon') {
+    g.fillStyle = lin(g, 0, 0, 0, floor, ['#3a6fe0', '#8ec5ff', '#ffd9ec']); g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 12; i++) { const x = (i * 263) % w, y = (i * 71) % (h * .5) + 20 * u, col = ['#ff6b8b', '#ffd23f', '#6dffb0', '#c9a0ff'][i % 4]; g.globalAlpha = .55; ell(g, x, y, 17 * u, 22 * u); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y + 22 * u); g.quadraticCurveTo(x + 8 * u, y + 40 * u, x - 4 * u, y + 56 * u); g.stroke(); g.globalAlpha = 1; }
+    g.fillStyle = lin(g, 0, floor - 14 * u, 0, h, ['#7ed957', '#2e7d32']); g.fillRect(0, floor - 14 * u, w, h);
+  } else if (game === 'ghost') {
+    g.fillStyle = lin(g, 0, 0, 0, floor, ['#070414', '#1d1145', '#4b2d73']); g.fillRect(0, 0, w, h);
+    glow(g, w * .82, h * .2, 130 * u, 'rgba(230,230,255,.8)'); g.fillStyle = '#f2efff'; g.beginPath(); g.arc(w * .82, h * .2, 46 * u, 0, TAU); g.fill();
+    for (let i = 0; i < 9; i++) { const x = w * (.04 + i * .115), y = floor - (20 + i % 3 * 14) * u; rr(g, x, y - 40 * u, 44 * u, 66 * u, 22 * u); paint(g, '#5d5785', 3); g.fillStyle = '#2b2650'; g.fillRect(x + 19 * u, y - 26 * u, 6 * u, 26 * u); g.fillRect(x + 12 * u, y - 20 * u, 20 * u, 6 * u); }
+    g.fillStyle = lin(g, 0, floor - 6 * u, 0, h, ['#2f5744', '#0d1f18']); g.fillRect(0, floor - 6 * u, w, h);
+  } else if (game === 'rope' || game === 'jump') {
+    g.fillStyle = lin(g, 0, 0, 0, floor, game === 'rope' ? ['#2f7fe0', '#8fd0ff', '#fff2c4'] : ['#4b2a8a', '#e0607a', '#ffc06a']); g.fillRect(0, 0, w, h);
+    g.fillStyle = game === 'rope' ? '#c9d3ea' : '#5a3560'; g.fillRect(w * .28, floor - 170 * u, w * .44, 160 * u);
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 8; i++) { g.fillStyle = game === 'rope' ? '#6d86c0' : '#ffd97a'; g.fillRect(w * .3 + i * w * .052, floor - 155 * u + r * 46 * u, w * .03, 26 * u); }
+    for (let i = 0; i < 26; i++) { g.fillStyle = ['#ff5a7a', '#ffd23f', '#35d0ff', '#6dffb0'][i % 4]; const x = i * w / 25, y = h * .09 + Math.sin(i / 25 * Math.PI * 3) ** 2 * 16 * u; g.beginPath(); g.moveTo(x - 12 * u, y); g.lineTo(x + 12 * u, y); g.lineTo(x, y + 24 * u); g.fill(); }
+    g.fillStyle = lin(g, 0, floor - 12 * u, 0, h, ['#e0b070', '#9a6030']); g.fillRect(0, floor - 12 * u, w, h);
+    g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(0, floor + 50 * u, w, 5 * u);
+  } else if (game === 'pong') {
+    g.fillStyle = lin(g, 0, 0, 0, floor, ['#0c1638', '#1b3a6b', '#2f6a8f']); g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 6; i++) { glow(g, w * (.08 + i * .17), h * .08, 60 * u, 'rgba(255,255,230,.7)'); rr(g, w * (.08 + i * .17) - 30 * u, h * .06, 60 * u, 12 * u, 6 * u); g.fillStyle = '#fff'; g.fill(); }
+    g.fillStyle = lin(g, 0, floor - 120 * u, 0, h, ['#a5653a', '#5a331c']); g.fillRect(0, floor - 120 * u, w, h);
+    for (let i = 0; i < 16; i++) { g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(i * w / 15, floor - 120 * u, 3, h); }
   } else {
     g.fillStyle = lin(g, 0, 0, 0, floor, ['#070a24', '#17215a', '#31489a']); g.fillRect(0, 0, w, h);
     for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(255,255,220,${.25 + (i % 5) * .12})`; g.fillRect((i * 197) % w, (i * 83) % (h * .3), 2, 2); }
@@ -6954,6 +6975,89 @@ function fruit(g, x, y, r, kind, rot, cut = -1) {
   });
   for (let i = 0; i < 9; i++) { const a = i * .7, d = r * (1 + cut * 6); g.fillStyle = flesh; g.beginPath(); g.arc(x + Math.cos(a) * d, y + Math.sin(a) * d + cut * cut * r * 9, r * .12 * clamp(1 - cut, 0, 1), 0, TAU); g.fill(); }
 }
+/* 풍선 부는 친구: grow 0~1 부푼 크기, fly 0~1 날아감, popped 터짐 */
+function balloonKid(g, x, y, s, { rider, grow = 0, fly = -1, popped = false, puff = false } = {}) {
+  shadow(g, x, y + 4, 62 * s);
+  g.save(); g.translate(x, y); g.scale(s, s);
+  jersey(g, 0, -118, 76, 108, '#2f86ff'); face(g, rider, 0, -160, 110);
+  if (puff) { ell(g, 46, -146, 13, 10); paint(g, '#ffb3a0', 0); }
+  const bx = 128, by = -176;
+  if (fly >= 0 && popped) burst(g, bx, by, 96, fly, '#ff5a7a');
+  else if (fly >= 0 || grow > 0) {
+    const r = fly >= 0 ? 92 * (1 - fly * .2) : 20 + grow * 76, oy = fly >= 0 ? -fly * 230 : 0, ox = fly >= 0 ? fly * 60 : Math.sin(grow * 18) * 3;
+    g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(fly >= 0 ? bx + ox : 50, fly >= 0 ? by + oy + r * 1.18 : -144); g.quadraticCurveTo(bx - 40 + ox, by + oy + r * 1.6, bx + ox - 6, by + oy + r * 1.18); g.stroke();
+    ell(g, bx + ox, by + oy, r * .9, r * 1.14); paint(g, lin(g, 0, by + oy - r, 0, by + oy + r, grow > .8 && fly < 0 ? ['#ff9a5a', '#e8264a'] : ['#ff9ac0', '#e8437a']), 4);
+    ell(g, bx + ox - r * .32, by + oy - r * .42, r * .16, r * .28, .5); g.fillStyle = 'rgba(255,255,255,.65)'; g.fill();
+  }
+  g.restore();
+}
+/* 귀신: (x, y)는 몸 가운데, r 크기 */
+function ghost(g, x, y, r, alpha = 1) {
+  g.save(); g.globalAlpha *= alpha; glow(g, x, y, r * 2, 'rgba(190,150,255,.7)', .8 * alpha);
+  g.beginPath(); g.arc(x, y - r * .15, r * .85, Math.PI, 0); g.lineTo(x + r * .85, y + r * .85);
+  for (let i = 1; i <= 4; i++) g.quadraticCurveTo(x + r * .85 - (i - .5) * r * .425, y + r * (i % 2 ? .45 : 1.1), x + r * .85 - i * r * .425, y + r * .85);
+  g.closePath(); paint(g, '#e9e2ff', Math.max(2, r * .1));
+  g.fillStyle = INK; ell(g, x - r * .3, y - r * .25, r * .13, r * .2); g.fill(); ell(g, x + r * .3, y - r * .25, r * .13, r * .2); g.fill(); ell(g, x, y + r * .22, r * .16, r * .2); g.fill();
+  g.restore();
+}
+/* 별 잡는 친구 (잠자리채) */
+function hunter(g, x, y, s, { rider, swing = -1 } = {}) {
+  shadow(g, x, y + 4, 62 * s);
+  g.save(); g.translate(x, y); g.scale(s, s);
+  jersey(g, 0, -122, 74, 112, '#35b86a'); face(g, rider, 0, -164, 108);
+  g.translate(30, -96); g.rotate(swing < 0 ? -.45 : -.45 + Math.min(1, swing) * 1.5);
+  rr(g, -5, -112, 10, 122, 5); paint(g, '#c98a50', 3.5);
+  ell(g, 0, -138, 34, 30); paint(g, 'rgba(255,255,255,.28)', 6, '#ffd54a');
+  g.restore();
+}
+/* 줄다리기: pos -1(왼쪽 승) ~ 1(오른쪽 승) */
+function tug(g, x, y, s, { pos = 0, tug: t = 0, sides = [[], []], team = false } = {}) {
+  const cols = team ? ['#2f86ff', '#f4f6ff'] : ['#ff4d5e', '#2f86ff'], mid = x + pos * 120 * s;
+  g.fillStyle = 'rgba(255,255,255,.75)'; g.fillRect(x - 3 * s, y - 20 * s, 6 * s, 46 * s);
+  [-1, 1].forEach((d, k) => sides[k].forEach((img, i) => {
+    const px = mid + d * (150 + i * 78) * s, lean = d * (10 + t * 16) * s;
+    g.save(); g.translate(px, y); g.scale(s, s);
+    shadow(g, 0, 4, 36);
+    g.beginPath(); g.moveTo(-14, -2); g.lineTo(d * 10, -50); g.moveTo(14, -2); g.lineTo(d * 10, -50); g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 18; g.stroke();
+    jersey(g, lean / s, -108, 52, 64, cols[k]); face(g, img, lean / s * 1.3, -134, 78);
+    g.restore();
+  }));
+  const ry = y - 74 * s, x0 = mid - 390 * s, x1 = mid + 390 * s;
+  [[14, INK], [8, '#e0a860']].forEach(([w, c]) => { g.strokeStyle = c; g.lineWidth = w * s; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, ry); g.quadraticCurveTo(mid, ry + (1 - t) * 14 * s, x1, ry); g.stroke(); });
+  g.beginPath(); g.moveTo(mid - 18 * s, ry); g.lineTo(mid + 18 * s, ry); g.lineTo(mid, ry + 46 * s); g.closePath(); paint(g, '#ffd21f', 4);
+  label(g, pos < -.12 ? '◀ 앞서는 중' : pos > .12 ? '앞서는 중 ▶' : '팽팽!', x, y - 232 * s, 30 * s, '#ffe14d');
+}
+/* 탁구: ball {f:0(상대)~1(내 앞), side:-1|1}, pad -1|0|1 라켓 위치 */
+function pingpong(g, x, y, s, { rider, ball = null, pad = 0 } = {}) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  jersey(g, 0, -268, 54, 54, '#ff4d6d'); ell(g, 0, -288, 26, 25); paint(g, '#ffd3a8', 4); g.fillStyle = INK; ell(g, -9, -290, 3.5, 5); g.fill(); ell(g, 9, -290, 3.5, 5); g.fill();
+  g.beginPath(); g.moveTo(-115, -226); g.lineTo(115, -226); g.lineTo(235, -66); g.lineTo(-235, -66); g.closePath(); paint(g, lin(g, 0, -226, 0, -66, ['#146a8c', '#1f9ac0']), 6, '#fff');
+  g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -226); g.lineTo(0, -66); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.75)'; g.fillRect(-165, -158, 330, 14);
+  if (ball) {
+    const f = clamp(ball.f, 0, 1.15), bx = ball.side * 150 * f, by = -232 + 160 * f - Math.sin(clamp(f, 0, 1) * Math.PI) * 74, r = 9 + 13 * f;
+    glow(g, bx, by, r * 2.6, 'rgba(255,240,120,.9)', .8); ell(g, bx, by, r, r); paint(g, '#fff6d8', 3);
+  }
+  const px = pad * 150;
+  rr(g, px + 22, -36, 14, 36, 6); paint(g, '#c98a50', 3.5); ell(g, px + 28, -58, 34, 30); paint(g, '#e8364f', 5);
+  face(g, rider, px - 34, -30, 96);
+  g.restore();
+}
+/* 단체 줄넘기: turn 0~1 (0·1에서 줄이 발밑) */
+function jumprope(g, x, y, s, { turn = 0, jump = 0, trip = false, rider, T = 0 } = {}) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  const a = turn * TAU, mid = -96 + Math.cos(a) * 104, behind = Math.sin(a) > 0;
+  const rope = () => [[12, INK], [6, '#ffd54a']].forEach(([w, c]) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(-222, -96); g.bezierCurveTo(-110, mid * 1.33 + 32, 110, mid * 1.33 + 32, 222, -96); g.stroke(); });
+  [-1, 1].forEach(d => { shadow(g, d * 250, 4, 36); jersey(g, d * 250, -112, 56, 108, d < 0 ? '#8a5ae0' : '#e0782f'); ell(g, d * 250, -138, 28, 27); paint(g, '#ffd3a8', 4); g.fillStyle = INK; ell(g, d * 250 - d * 12, -142, 4, 5); g.fill(); g.beginPath(); g.moveTo(d * 232, -90); g.lineTo(d * 222, -96); g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 12; g.stroke(); });
+  if (behind) rope();
+  shadow(g, 0, 4, 58 * (1 - jump / 200));
+  g.save(); g.translate(0, -jump); if (trip) g.rotate(Math.sin(T * 40) * .16);
+  g.beginPath(); g.moveTo(-16, -52); g.lineTo(-20 - (jump ? 10 : 0), jump ? -20 : -6); g.moveTo(16, -52); g.lineTo(20 + (jump ? 10 : 0), jump ? -20 : -6); g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 19; g.stroke(); g.strokeStyle = '#2b2f66'; g.lineWidth = 12; g.stroke();
+  jersey(g, 0, -122, 66, 74, '#ff4fa0'); face(g, rider, 0, -160, 108);
+  g.restore();
+  if (!behind) rope();
+  g.restore();
+}
 /* 키 표시: 화살표(←↓↑→)는 직접 그려 어느 기기에서나 똑같이 */
 function sym(g, x, y, r, s, color = '#fff') {
   const dir = { '←': Math.PI, '↓': Math.PI / 2, '↑': -Math.PI / 2, '→': 0 }[s];
@@ -6963,6 +7067,8 @@ function sym(g, x, y, r, s, color = '#fff') {
   g.restore();
 }
 function note(g, x, y, r, n) {
+  if (n.fake) return ghost(g, x, y, r * 1.05);
+  if (n.rel) { glow(g, x, y, r * 1.8, 'rgba(255,225,70,.9)', .8); ell(g, x, y, r, r); paint(g, '#3a1650', 6, '#ffe14d'); return label(g, '떼!', x, y + 1, r * .9, '#ffe14d'); }
   ell(g, x, y, r, r); paint(g, n.col, 4, '#fff');
   if (n.sym) sym(g, x, y, r * .95, n.sym); else { ell(g, x, y, r * .45, r * .45); paint(g, '#fff', 0); }
 }
@@ -7016,6 +7122,13 @@ function lane(g, X, Y, W, H, o) {
   glow(g, hx, cy, r * (2.6 + pulse), 'rgba(255,236,110,.9)', .55 + pulse * .4);
   g.fillStyle = '#ffe14d'; g.fillRect(hx - 5, Y + 4, 10, H - 8); g.fillStyle = '#fff'; g.fillRect(hx - 2, Y + 4, 4, H - 8);
   ell(g, hx, cy, r * 1.3, r * 1.3); paint(g, null, 5, '#fff');
+  // 꾹 누르는 구간 막대 (눌렀으면 판정선부터 남은 길이)
+  (o.notes || []).forEach(n => {
+    if (n.end == null || n.end < o.beat - .4) return;
+    const x0 = hx + (n.b - o.beat) * o.ppb, a = n.done ? Math.max(hx, x0) : x0, b = hx + (n.end - o.beat) * o.ppb;
+    if (b <= a || a > X + W) return;
+    rr(g, a, cy - r * .5, b - a, r, r * .5); paint(g, n.done ? '#ffd1e0' : n.col, 3, '#fff');
+  });
   (o.notes || []).forEach(n => {
     const px = hx + (n.b - o.beat) * o.ppb; if (px < X - r * 2 || px > X + W + r * 2 || n.done) return;
     g.save(); if (n.ghost || n.b < o.beat - .4) g.globalAlpha = .35;
@@ -7043,6 +7156,11 @@ function thumb(cv, game) {
     else if (kind === 'dance') { dancer(g, ww * .5, h * .95, s * .82, { pose: 2, amount: .8 }); sym(g, ww * .2, h * .5, h * .2, '←', '#35d0ff'); sym(g, ww * .8, h * .5, h * .2, '→', '#ffd23f'); }
     else if (kind === 'mole') { [.22, .5, .78].forEach((px, i) => { hole(g, ww * px, h * .84, s * .62); mole(g, ww * px, h * .84, s * .62, i === 1 ? 1 : i ? .55 : 0, false, ['#ff5f9e', '#ffd23f', '#35d0ff'][i]); }); hammer(g, ww * .46, h * .62, s * .5, .3); }
     else if (kind === 'drum') janggu(g, ww * .5, h * .98, s * .62, { hit: 1, amount: .7 });
+    else if (kind === 'balloon') balloonKid(g, ww * .36, h * .97, s * .82, { grow: .75, puff: true });
+    else if (kind === 'ghost') { hunter(g, ww * .26, h * .96, s * .76, { swing: .4 }); ghost(g, ww * .76, h * .46, h * .2); star(g, ww * .55, h * .4, h * .12, '#ffd21f'); }
+    else if (kind === 'rope') tug(g, ww * .5, h * .98, s * .52, { tug: .6, sides: [[null, null], [null, null]] });
+    else if (kind === 'pong') pingpong(g, ww * .5, h * .99, s * .66, { ball: { f: .7, side: 1 }, pad: 1 });
+    else if (kind === 'jump') jumprope(g, ww * .5, h * .93, s * .66, { turn: .02, jump: 46 });
     else { ninja(g, ww * .3, h * .96, s * .72, { slash: .8 }); fruit(g, ww * .68, h * .45, h * .18, 0, .4); fruit(g, ww * .86, h * .7, h * .11, 2, 0); }
     g.restore();
   };
@@ -7050,7 +7168,7 @@ function thumb(cv, game) {
   else paintOne(game, 0, w);
 }
 
-return { rr, ell, paint, lin, label, pill, glow, star, burst, stage, horse, hurdle, chef, stove, pancake, flapjack, pitcher, batter, ball, dancer, hole, mole, hammer, janggu, ninja, fruit, sym, columns, count, lane, thumb, jersey, face };
+return { rr, ell, paint, lin, label, pill, glow, star, burst, stage, horse, hurdle, chef, stove, pancake, flapjack, pitcher, batter, ball, dancer, hole, mole, hammer, janggu, ninja, fruit, sym, balloonKid, ghost, hunter, tug, pingpong, jumprope, columns, count, lane, thumb, jersey, face };
 })();
 </script>
 <script>/* 🎵 다함께 리듬파티: 전광판이 노래를 틀고, 폰은 버튼. 판정은 폰이 '서버 시계 기준'으로 해서 네트워크 지연과 무관 */
@@ -7068,7 +7186,13 @@ const GAMES = {
     keys: [{ s: '왼', col: '#ff4f7b' }, { s: '중', col: '#d99a06' }, { s: '오', col: '#1f8fe0' }] },
   drum: { ic: '🥁', name: '장구 장단', how: '파랑은 쿵(왼쪽), 빨강은 덕(오른쪽)!', btn: '쿵덕!', col: '#e8632e',
     keys: [{ s: '쿵', col: '#2f7cf6' }, { s: '덕', col: '#e8403a' }] },
-  ninja: { ic: '🥷', name: '닌자 베기', how: '날아온 과일이 칼 앞에 오면 싹둑!', btn: '베기!', col: '#22b8a0' }
+  ninja: { ic: '🥷', name: '닌자 베기', how: '날아온 과일이 칼 앞에 오면 싹둑!', btn: '베기!', col: '#22b8a0' },
+  balloon: { ic: '🎈', name: '풍선 불기', how: '꾹 눌러 불다가 "떼!"에서 딱 떼기!', btn: '꾹!', col: '#ff5a8a' },
+  ghost: { ic: '👻', name: '귀신은 치지 마', how: '별은 탭! 귀신이 오면 참기!', btn: '탭!', col: '#f0b400' },
+  rope: { ic: '💪', name: '박자 줄다리기', how: '"영차!" 박자에 맞춰 당기기!', btn: '영차!', col: '#e0782f' },
+  pong: { ic: '🏓', name: '리듬 탁구', how: '공이 오는 쪽으로 밀거나 눌러서 받아치기!', btn: '받아!', col: '#1fa8e8', swipe: true,
+    keys: [{ s: '←', col: '#1fa8e8' }, { s: '→', col: '#e8930c' }] },
+  jump: { ic: '🦘', name: '단체 줄넘기', how: '줄이 발밑에 올 때 점프! 3번 걸리면 그 차례 탈락', btn: '점프!', col: '#2fae66' }
 };
 const ALL_GAMES = Object.keys(GAMES);
 const keysOf = game => GAMES[game].keys;
@@ -7149,6 +7273,31 @@ const PAT = {
     8: [[1, 2, 3, 5, 6], [0, 2, 4, 4.5, 5], [0, 1, 2, 4, 6, 7], [0, 3, 4, 5, 6]],
     4: [[0, 1, 2], [0, 1.5, 2, 3], [0, 2, 2.5, 3]],
     all8: [[0, 2, 4, 6]], all4: [[0, 1, 2]]
+  },
+  balloon: {   // [부는 박, 길이]
+    8: [[[0, 1], [2, 2], [5, 1]], [[0, 2], [3, 1], [5, 2]], [[0, 3], [4, 3]], [[0, 1], [2, 1], [4, 3]], [[1, 2], [4, 2]]],
+    4: [[[0, 1], [2, 1]], [[0, 2]], [[0, 1.5], [2.5, 1]], [[0, 3]]],
+    all8: [[[0, 2], [4, 2]]], all4: [[[0, 2]]]
+  },
+  ghost: {   // r: 칠 박, f: 귀신 박
+    8: [{ r: [0, 2, 4, 6], f: [3] }, { r: [0, 1, 4, 6], f: [2, 5] }, { r: [0, 3, 4, 6], f: [1, 2] }, { r: [1, 2, 5, 7], f: [0, 4] }, { r: [0, 2, 3, 6], f: [4, 5] }],
+    4: [{ r: [0, 2], f: [1] }, { r: [0, 1, 3], f: [2] }, { r: [1, 3], f: [0, 2] }, { r: [0, 3], f: [1, 2] }],
+    all8: [{ r: [0, 2, 4, 6], f: [3] }], all4: [{ r: [0, 2, 3], f: [1] }]
+  },
+  rope: {
+    8: [[0, 2, 4, 6], [0, 2, 4, 5, 6], [0, 1, 4, 5], [0, 1, 2, 4, 6]],
+    4: [[0, 2], [0, 1, 2, 3], [0, 1, 2]],
+    all8: [[0, 2, 4, 6]], all4: [[0, 1, 2, 3]]
+  },
+  pong: {   // [던지는 박, 쪽] — 1박 뒤에 도착
+    8: [[[0, 0], [2, 1], [4, 0], [6, 1]], [[0, 1], [2, 0], [3, 1], [5, 0], [6, 0]], [[0, 0], [1, 1], [2, 0], [3, 1], [5, 1]], [[0, 1], [2, 1], [4, 0], [5, 1], [6, 0]]],
+    4: [[[0, 0], [1, 1], [2, 0]], [[0, 1], [2, 0]], [[0, 0], [1, 0], [2, 1]]],
+    all8: [[[0, 0], [2, 1], [4, 0], [6, 1]]], all4: [[[0, 0], [2, 1]]]
+  },
+  jump: {   // 곡이 흐를수록 촘촘해지는 3단계
+    8: [[0, 2, 4, 6], [0, 2, 4, 5, 6, 7], [0, 1, 2, 3, 4, 5, 6, 7]],
+    4: [[0, 2], [0, 2, 3], [0, 1, 2, 3]],
+    all8: [[0, 2, 4, 6], [0, 2, 4, 5, 6, 7], [0, 1, 2, 3, 4, 5, 6, 7]], all4: [[0, 2], [0, 2, 3], [0, 1, 2, 3]]
   }
 };
 let planKey = '', planVal = [];
@@ -7161,14 +7310,18 @@ function plan(r) {
   planVal = (r.turns || []).map((group, n) => {
     if (all.has(n)) block++;
     const game = r.game && r.game !== 'mix' ? r.game : mix[(r.gm?.length ? r.gm[n] : all.size ? Math.max(0, block) : Math.floor(n / 4)) % mix.length];
-    const s = f + n * L, rand = rng((r.seed + n * 7919) | 0), table = PAT[game][all.has(n) ? 'all' + L : L], p = table[Math.floor(rand() * table.length)];
+    const s = f + n * L, rand = rng((r.seed + n * 7919) | 0), table = PAT[game][all.has(n) ? 'all' + L : L];
+    const p = table[game === 'jump' ? Math.min(2, Math.floor(3 * n / r.turns.length)) : Math.floor(rand() * table.length)];
     const at = (b, d, k = 0) => ({ b, t: timeAt(i, b), d, k });
-    let notes, cues = [];
-    if (game === 'horse' || game === 'ninja') notes = p.map(o => at(s + o));
+    let notes, cues = [], fakes = [];
+    if (['horse', 'ninja', 'rope', 'jump'].includes(game)) notes = p.map(o => at(s + o));
+    else if (game === 'ghost') { notes = p.r.map(o => at(s + o)); fakes = p.f.map(o => at(s + o)); }
+    else if (game === 'balloon') notes = p.flatMap(([a, len]) => [{ ...at(s + a), end: s + a + len }, { ...at(s + a + len), rel: true }]);
+    else if (game === 'pong') { cues = p.map(([a, k]) => at(s + a, 1, k)); notes = p.map(([a, k]) => at(s + a + 1, 1, k)); }
     else if (keysOf(game)) notes = p.map(([o, k]) => at(s + o, 0, k));
     else if (game === 'cake') { cues = p.map(o => at(s + o)); notes = p.map(o => at(s + L / 2 + o)); }
     else { cues = p.map(([a, d]) => at(s + a, d)); notes = p.map(([a, d]) => at(s + a + d, d)); }
-    return { n, s, L, game, all: all.has(n), group, notes, cues };
+    return { n, s, L, game, all: all.has(n), group, notes, cues, fakes };
   });
   planKey = key;
   return planVal;
@@ -7184,7 +7337,7 @@ function clapSeg(P, slots, b) {
   if (slots.includes(n) || (slots.includes(n + 1) && b === P[n].s + P[n].L - 1)) return -1;   // 내 첫 음 바로 앞 박은 제외
   return n;
 }
-const laneNote = (seg, q) => ({ b: q.b, k: q.k, K: keysOf(seg.game)?.length || 1, sym: keysOf(seg.game)?.[q.k].s, col: noteCol(seg, q) });
+const laneNote = (seg, q) => ({ b: q.b, k: q.k, end: q.end, rel: q.rel, K: keysOf(seg.game)?.length || 1, sym: keysOf(seg.game)?.[q.k].s, col: noteCol(seg, q) });
 
 /* ---------- 서버 시계 맞추기 ---------- */
 let clock = null, syncing = null, samples = [];
@@ -7285,6 +7438,10 @@ const SFX = {
   deok: (o, t) => { noise(o, t, .09, 2600, 1.6, .45); tone(o, t, 520, .07, 'triangle', .2, 300); },
   pop: (o, t) => tone(o, t, 300, .09, 'sine', .28, 700),
   swish: (o, t) => noise(o, t, .16, 1800, 2.5, .35, 5000),
+  blow: (o, t, d) => tone(o, t, 260, d, 'triangle', .2, 720),
+  boo: (o, t) => tone(o, t, 330, .3, 'sine', .3, 170),
+  star: (o, t) => { tone(o, t, 1175, .1, 'triangle', .24); tone(o, t + .04, 1760, .09, 'triangle', .14); },
+  tok: (o, t) => { tone(o, t, 1500, .045, 'square', .14, 900); noise(o, t, .02, 3200, 3, .2); },
   n0: (o, t) => tone(o, t, 523, .09, 'triangle', .22), n1: (o, t) => tone(o, t, 659, .09, 'triangle', .22), n2: (o, t) => tone(o, t, 784, .09, 'triangle', .22), n3: (o, t) => tone(o, t, 1046, .09, 'triangle', .2),
   crash: (o, t) => noise(o, t, .7, 6500, .5, .22, 3000),
   wood: (o, t) => tone(o, t, 1250, .05, 'triangle', .22, 800),
@@ -7377,15 +7534,33 @@ async function startSong(base) {
       if (seg.game === 'drum') seg.notes.forEach(q => SFX[q.k ? 'deok' : 'kung'](fx, at(q.b)));
       if (seg.game === 'mole') seg.notes.forEach(q => SFX.pop(fx, at(q.b - 1)));
       if (seg.game === 'ninja') seg.notes.forEach(q => SFX.swish(fx, at(q.b - 1)));
+      if (seg.game === 'balloon') seg.notes.forEach((q, j) => { if (!q.rel) SFX.blow(fx, at(q.b), at(q.end) - at(q.b)); else SFX.pop(fx, at(q.b)); });
+      if (seg.game === 'ghost') { seg.notes.forEach(q => SFX.star(fx, at(q.b))); seg.fakes.forEach(q => SFX.boo(fx, at(q.b))); }
+      if (seg.game === 'rope') seg.notes.forEach(q => { SFX.kung(fx, at(q.b)); SFX.wood(fx, at(q.b)); });
+      if (seg.game === 'pong') { seg.cues.forEach(q => SFX.tok(fx, at(q.b))); seg.notes.forEach(q => SFX[q.k ? 'n2' : 'n0'](fx, at(q.b))); }
+      if (seg.game === 'jump') seg.notes.forEach(q => SFX.swish(fx, at(q.b - .2)));
     });
     p.ready = true;
   } catch (e) { stopPlay(); X.toast(e.message); try { await act('ry_select'); } catch {} X.refresh(); }
 }
 const songT = () => (performance.now() - play.p0) / 1000 - play.shift;
 const actor = id => play.anim[id] ||= { at: -9, j: '' };
+// 줄다리기 편 나누기: 팀 대결이면 청/백, 아니면 들어온 순서로 번갈아
+const ropeSide = id => { const p = nameOf(id); return R().how === 'team' && p?.team != null ? p.team : Math.max(0, S().players.findIndex(q => q.id === id)) % 2; };
+function ropePos() {
+  if (!play?.rope) return 0;
+  if (R().how === 'solo') return clamp((play.rope[0] - play.rope[1]) / 12, -1, 1);
+  const n = [0, 0]; S().players.forEach(p => n[ropeSide(p.id)]++);
+  return clamp((play.rope[1] / Math.max(1, n[1]) - play.rope[0] / Math.max(1, n[0])) / 6, -1, 1);   // -1: 왼쪽(0) 편이 이김
+}
 function onTap(m) {
   if (!play || !play.ready || !m) return;
   const seg = plan(R())[m.i]; if (!seg || !seg.group.includes(m.p)) return;
+  if (seg.game === 'rope') {
+    play.rope ||= [0, 0];
+    const v = m.j === 'P' ? 2 : m.j === 'G' ? 1 : 0;
+    if (R().how === 'solo') { play.rope[0] += m.j === 'X' ? 0 : v; play.rope[1] += m.j === 'X' ? 2 : .6; } else play.rope[ropeSide(m.p)] += v;
+  }
   const T = songT(), a = actor(m.p); a.at = T; a.j = m.j; a.k = m.k || 0;
   play.combo[m.p] = m.c != null ? +m.c || 0 : m.j === 'P' ? (play.combo[m.p] || 0) + 1 : 0;   // 폰이 센 값이 가장 정확
   noteCombo(m.p, +m.b || play.combo[m.p]);
@@ -7499,6 +7674,61 @@ function perform(g, P, n, T, x, W, H, u, since, j, rider, solo, key = 0) {
       art.fruit(g, W * .72 + (cutX - W * .72) * f, cutY - Math.sin(clamp(f, 0, 1.35) * Math.PI) * 130 * u + (1 - f) * 60 * u, rad, kind, T * 6);
     });
     return { x: nx, y: ground - 260 * sc };
+  }
+  if (seg.game === 'balloon') {
+    const sc = u * 1.2, cx = W * .4;
+    let grow = 0, popped = false, fly = -1;
+    seg.notes.forEach((q, c) => {
+      if (q.rel) return; const end = seg.notes[c + 1];
+      if (T >= q.t && T < end.t) grow = .15 + .85 * clamp((T - q.t) / (end.t - q.t), 0, 1);
+      else if (T >= end.t && T - end.t < .6) { fly = (T - end.t) / .6; popped = !ok; }
+    });
+    art.balloonKid(g, cx, ground + 26 * u, sc, { rider, grow, fly, popped, puff: grow > 0 });
+    if (fly >= 0) art.label(g, popped ? '펑!' : '둥실~', cx - 170 * sc, ground - 220 * sc, 54 * u, popped ? '#ff8a7a' : '#ffe14d');
+    else if (grow > .75) art.label(g, '떼!', cx - 170 * sc, ground - 190 * sc, (50 + grow * 16) * u, '#ffe14d');
+    return { x: cx, y: ground - 300 * sc };
+  }
+  if (seg.game === 'ghost') {
+    const sc = u * 1.15, cx = W * .24, catchX = cx + 120 * sc, cy = ground - 110 * sc, spb = .45;
+    art.hunter(g, cx, ground + 26 * u, sc, { rider, swing: since >= 0 && since < .3 ? since / .12 : -1 });
+    for (let m = Math.max(0, n - 1); m <= Math.min(P.length - 1, n + 1); m++) if (P[m].game === 'ghost') {
+      P[m].notes.forEach(q => {
+        const f = (T - (q.t - spb * 2)) / (spb * 2);
+        if (ok && since >= 0 && Math.abs(T - since - q.t) < GOOD + .2) { if (since < .4) art.burst(g, catchX, cy, 60 * sc, since / .4, '#ffe14d'); return; }
+        if (f < 0 || f > 1.3) return;
+        art.star(g, W * .8 + (catchX - W * .8) * f, cy - Math.sin(clamp(f, 0, 1.3) * Math.PI) * 60 * u, 36 * sc, '#ffd21f');
+      });
+      P[m].fakes.forEach(q => { const f = (T - (q.t - spb * 2)) / (spb * 2); if (f < 0 || f > 2) return; art.ghost(g, W * .8 + (catchX - W * .8) * f, cy + Math.sin(T * 7) * 12 * u, 46 * sc); });
+    }
+    return { x: cx, y: ground - 260 * sc };
+  }
+  if (seg.game === 'rope') {
+    const pos = ropePos(), tug = since >= 0 && since < .3 && ok ? Math.sin(since / .3 * Math.PI) : 0;
+    const sides = [0, 1].map(k => S().players.filter(q => ropeSide(q.id) === k).slice(0, 3).map(face));
+    art.tug(g, W / 2, ground + 10 * u, u * 1.15, { pos, tug, sides, team: R().how === 'team' });
+    return { x: W / 2, y: ground - 240 * u };
+  }
+  if (seg.game === 'pong') {
+    const sc = u * 1.15, cx = W * .4;
+    let ball = null, pad = 0;
+    for (let k = Math.max(0, n - 1); k <= Math.min(P.length - 1, n + 1); k++) if (P[k].game === 'pong') P[k].cues.forEach((q, c) => {
+      const note = P[k].notes[c], f = (T - q.t) / (note.t - q.t);
+      if (f >= 0 && f <= 1.15) ball = { f, side: q.k ? 1 : -1 };
+      else if (ok && since >= 0 && since < .4 && Math.abs(T - since - note.t) < GOOD + .2) ball = { f: 1 - since / .4, side: q.k ? 1 : -1 };
+    });
+    if (since >= 0 && since < .35) pad = key ? 1 : -1;
+    art.pingpong(g, cx, ground + 40 * u, sc, { rider, ball, pad });
+    return { x: cx, y: ground - 280 * sc };
+  }
+  if (seg.game === 'jump') {
+    const sc = u * 1.2, cx = W * .4;
+    const next = seg.notes.findIndex(q => q.t > T), a = next > 0 ? seg.notes[next - 1].t : next === 0 ? seg.notes[0].t - .9 : seg.notes[seg.notes.length - 1].t;
+    const b = next >= 0 ? seg.notes[next].t : a + .9;
+    const turn = clamp((T - a) / Math.max(.1, b - a), 0, 1);   // 0과 1에서 줄이 발밑
+    const jump = since >= 0 && since < .34 && ok ? Math.sin(since / .34 * Math.PI) * 90 : 0;
+    art.jumprope(g, cx, ground + 34 * u, sc, { turn, jump, trip: !ok && since < .5, rider, T });
+    if (!ok && since < .5) art.label(g, '걸렸다!', cx, ground - 290 * sc, 50 * u, '#ff8a7a');
+    return { x: cx, y: ground - 260 * sc };
   }
   const sc = u * 1.2, bx = W * .26, mx = W * .66, hitX = bx + 80 * sc, hitY = ground - 76 * sc;
   const throwing = seg.cues.find(q => T >= q.t && T - q.t < .25);
@@ -7624,6 +7854,7 @@ function draw() {
   for (let k = Math.max(0, n - 1); k <= Math.min(P.length - 1, n + 3); k++) {
     const q = P[k];
     q.notes.forEach(o => notes.push(laneNote(q, o)));
+    q.fakes.forEach(o => notes.push({ b: o.b, fake: true }));
     if (q.game === 'cake') q.cues.forEach(o => cues.push({ b: o.b }));
     const nm = q.all ? `${GAMES[q.game].ic} 다 함께` : `${GAMES[q.game].ic} ${q.group.length > 2 ? `${q.group.length}명` : q.group.map(id => nameOf(id)?.name).filter(Boolean).join('·').slice(0, 10)}`;
     tags.push({ b: q.s, text: nm, bg: q.all ? '#ff3d81' : '#7c3bff', fg: '#fff' });
@@ -7941,14 +8172,20 @@ function show(mode, title, sub, btn) {
   $('ryPhone').dataset.m = mode; $('ryTitle').innerHTML = title; $('rySub').innerHTML = sub; $('ryPad').innerHTML = btn;
 }
 const mySlots = () => { const id = S().me.id; return (R().turns || []).map((g, n) => g.includes(id) ? n : -1).filter(n => n >= 0); };
-const newTurn = seg => ({ c: seg, res: seg.notes.map(() => null), acc: seg.notes.map(() => 0), gone: [], extra: 0, sent: false });
-function phoneLane(o, keys) {
+const newTurn = seg => ({ c: seg, res: seg.notes.map(() => null), acc: seg.notes.map(() => 0), gone: [], extra: 0, sent: false, hold: null, trip: 0, out: false });
+// 줄넘기: 한 차례에 3번 걸리면 그 차례는 탈락 (다음 차례에 부활 — 점수 기회는 똑같게)
+function tripped(st) {
+  if (st.c.game !== 'jump' || ++st.trip < 3 || st.out) return;
+  st.out = true; floatText('💥 3번 걸려서 탈락!', '#ff8a7a');
+}
+function phoneLane(o, keys, swipe) {
   const cv = $('ryLane'); if (!cv) return;
   const box = $('ryPhone'), K = keys ? keys.length : 1;
-  if (box.dataset.k !== String(K) || (keys && box.dataset.g !== keys[0].s)) {   // 키 개수가 바뀌면 버튼을 다시 만든다
-    box.dataset.k = K; box.dataset.g = keys ? keys[0].s : '';
+  const sig = keys ? keys.map(k => k.s).join('') : '';
+  if (box.dataset.k !== String(K) || box.dataset.g !== sig || box.dataset.sw !== String(!!swipe)) {   // 키 모양이 바뀌면 버튼을 다시 만든다
+    box.dataset.k = K; box.dataset.g = sig; box.dataset.sw = !!swipe;
     $('ryKeys').innerHTML = keys ? keys.map((k, i) => `<button type="button" data-k="${i}" style="--c:${k.col}">${k.s}</button>`).join('') : '';
-    $('ryKeys').querySelectorAll('button').forEach(b => { b.addEventListener('pointerdown', press); b.addEventListener('contextmenu', e => e.preventDefault()); });
+    $('ryKeys').querySelectorAll('button').forEach(b => { if (swipe) swipeKey(b); else b.addEventListener('pointerdown', press); b.addEventListener('contextmenu', e => e.preventDefault()); });
   }
   const z = size(cv); if (!z) return;
   const { g, W, H } = z; g.clearRect(0, 0, W, H);
@@ -7980,9 +8217,12 @@ function loop() {
   for (let b = Math.floor(x) - 1; b <= Math.floor(x) + 5; b++) { const k = clapSeg(P, slots, b); if (k >= 0) notes.push({ b, col: CLAP_COL, done: ph.clap.segs[k]?.hit[b] }); }
   for (const k of slots) {
     const st = ph.turns[k] || (ph.turns[k] = newTurn(P[k])), c = st.c;
-    const last = c.notes[c.notes.length - 1].t;
+    const last = Math.max(c.notes[c.notes.length - 1].t, ...c.fakes.map(q => q.t));
     // 못 누르고 지나간 박자는 콤보가 끊긴다
-    if (!st.sent) c.notes.forEach((q, j) => { if (st.res[j] == null && !st.gone[j] && T > q.t + GOOD) { st.gone[j] = true; comboAdd('X'); } });
+    if (!st.sent) c.notes.forEach((q, j) => { if (st.res[j] == null && !st.gone[j] && T > q.t + GOOD) {
+      st.gone[j] = true; comboAdd('X'); tripped(st);
+      if (q.rel && st.hold === j - 1) { st.hold = null; floatText('펑! 늦었어', JUDGE.X[1]); hitSound('X'); }
+    } });
     // 끝난 차례는 점수를 보낸다
     if (!st.sent && T > last + GOOD + .05 && T < last + 20) {
       st.sent = true;
@@ -7995,6 +8235,7 @@ function loop() {
     }
     if (k >= n - 1 && k <= n + 1) {
       c.notes.forEach((q, j) => notes.push({ ...laneNote(c, q), seg: k, done: st.res[j] != null }));
+      c.fakes.forEach(q => notes.push({ b: q.b, fake: true, seg: k }));
       if (c.game === 'cake') c.cues.forEach(q => cues.push({ b: q.b }));
     }
   }
@@ -8005,7 +8246,7 @@ function loop() {
   const view = nowLeft ? P[n] : counting && left <= 1 ? P[nx] : mine ? P[n] : null;
   const keys = view ? keysOf(view.game) : null;
   const shown = keys ? notes.filter(q => q.seg != null && P[q.seg].game === view.game) : notes;
-  phoneLane({ beat: x, bar: DATA(i).down, notes: shown, cues, flashes: ph.flash ? [{ t: (now - ph.flash.at) / 300, col: ph.flash.col, k: ph.flash.k }] : [] }, keys);
+  phoneLane({ beat: x, bar: DATA(i).down, notes: shown, cues, flashes: ph.flash ? [{ t: (now - ph.flash.at) / 300, col: ph.flash.col, k: ph.flash.k }] : [] }, keys, view && GAMES[view.game].swipe);
   scene(P, i, x, T, n, slots, pre, now);
   if (counting) {
     const k = Math.ceil(left) - 1, seg = P[nx], G = GAMES[seg.game];   // 3, 2, 1, 0
@@ -8017,7 +8258,8 @@ function loop() {
   if (mine) {
     const seg = P[n], G = GAMES[seg.game], title = seg.all ? '🎉 다 함께!' : '🔥 Your Turn!';
     if (seg.game === 'cake' && x < seg.s + seg.L / 2 - .4) return show('listen', '👂 잘 들어!', '요리사의 박자를 기억해요', '🤫');
-    return show(seg.all ? 'all' : 'turn', title, `${G.ic} ${G.how}`, G.btn);
+    const side = seg.game === 'rope' && r.how !== 'solo' ? `<br>내 편: ${ropeSide(s.me.id) ? '전광판 오른쪽 ▶' : '◀ 전광판 왼쪽'}` : '';
+    return show(seg.all ? 'all' : 'turn', title, `${G.ic} ${G.how}${side}`, G.btn);
   }
   if (pre) return show('ready', slots.includes(0) ? '곧 다 함께!' : '👏 응원 준비', '판정선을 잘 보세요', '🎵');
   if (slots.includes(nx)) return show('ready', '⚡ 다음이 내 차례!', `${GAMES[P[nx].game].ic} 3·2·1까지 👏 계속!`, '👏');
@@ -8030,13 +8272,53 @@ function floatText(text, color, cls = 'main') {
   box.querySelectorAll('.ryfloat.' + cls).forEach((e, k, a) => { if (cls === 'clapf' || k < a.length - 1) e.remove(); });
   const e = document.createElement('div'); e.className = 'ryfloat ' + cls; e.textContent = text; e.style.color = color; box.appendChild(e); setTimeout(() => e.remove(), 800);
 }
+const stampOf = e => e.timeStamp > 0 && e.timeStamp <= performance.now() + 5 ? e.timeStamp : performance.now();
 function press(e) {
   e.preventDefault();
+  const pad = e.currentTarget;
+  try { pad.setPointerCapture(e.pointerId); } catch {}
+  tapPad(pad, stampOf(e));
+}
+// 밀어서 치기(탁구): 민 방향의 버튼을 친 것으로, 안 밀고 떼면 누른 버튼
+function swipeKey(b) {
+  let d = null;
+  const fire = (k, now) => { const s0 = d; d = null; tapPad($('ryKeys').querySelector(`[data-k="${k}"]`) || b, now - s0.t > 250 ? now : s0.t); };
+  b.addEventListener('pointerdown', e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch {} d = { x: e.clientX, t: stampOf(e) }; });
+  b.addEventListener('pointermove', e => { if (d && Math.abs(e.clientX - d.x) > 22) fire(e.clientX > d.x ? 1 : 0, stampOf(e)); });
+  b.addEventListener('pointerup', () => { if (d) fire(+b.dataset.k, d.t); });
+  b.addEventListener('pointercancel', () => { d = null; });
+}
+function feedback(jd, pad, key, T) {
+  comboAdd(jd);
+  ph.flash = { at: performance.now(), col: JUDGE[jd][1], k: key };
+  ph.act = { at: T, j: jd, k: key };
+  hitSound(jd, myCombo.now); juice(jd, pad, myCombo.now);
+  navigator.vibrate?.(jd === 'X' ? 60 : jd === 'P' ? 30 : 15);
+}
+function sendTap(where, jd, key) {
+  // 다 함께 구간은 27명이 동시에 보내므로 간격을 둔다
+  if (!where.st.c.all || performance.now() - lastSend > 700) { lastSend = performance.now(); send('tap', { i: where.k, p: S().me.id, j: jd, k: key, c: myCombo.now, b: myCombo.best }); myCombo.sent = myCombo.best; }
+}
+// 풍선 불기: 떼는 순간 판정
+function release(e) {
+  if (!ph || clock == null || S()?.phase !== 'song' || !R().t0) return;
+  const T = srvAt(stampOf(e)) - R().t0;
+  for (const [k, st] of Object.entries(ph.turns)) {
+    if (st.hold == null) continue;
+    const j = st.hold + 1, q = st.c.notes[j]; st.hold = null;
+    if (st.sent || st.res[j] != null || st.gone[j]) continue;
+    const d = Math.abs(T - q.t), jd = d <= PERF ? 'P' : d <= GOOD ? 'G' : 'X';
+    st.res[j] = jd; st.acc[j] = jd === 'X' ? 0 : 1 - d / GOOD;
+    feedback(jd, $('ryPad'), 0, T);
+    floatText(jd === 'X' ? '너무 빨리 뗐어!' : JUDGE[jd][0], JUDGE[jd][1]);
+    sendTap({ k: +k, st }, jd, 0);
+  }
+}
+function tapPad(pad, stamp) {
   const s = S(); if (!s || !ph) return;
-  const r = R(), pad = e.currentTarget, key = +(pad.dataset.k || 0), multi = pad.dataset.k != null;
+  const r = R(), key = +(pad.dataset.k || 0), multi = pad.dataset.k != null;
   pad.classList.remove('hit'); void pad.offsetWidth; pad.classList.add('hit');
   if (clock == null) return;
-  const stamp = e.timeStamp > 0 && e.timeStamp <= performance.now() + 5 ? e.timeStamp : performance.now();
   if (s.phase === 'warm' && r.warm) {
     const t = srvAt(stamp) - r.warm, k = Math.round(t / WB), d = t - k * WB;
     if (k >= 4 && k < 12 && Math.abs(d) < .3 && !ph.used.has(k)) { ph.used.add(k); ph.cal.push(d); ph.flash = { at: performance.now(), col: '#7dff8a' }; navigator.vibrate?.(15); }
@@ -8049,22 +8331,21 @@ function press(e) {
   for (const k of mySlots()) {
     const st = ph.turns[k]; if (!st || st.sent) continue;
     const multiSeg = !!keysOf(st.c.game);
-    st.c.notes.forEach((q, j) => { const d = Math.abs(T - q.t); if (st.res[j] == null && d <= bd && (!multiSeg || (multi && q.k === key))) { bd = d; hit = { k, st, j }; } });
-    if (T > st.c.notes[0].t - .3 && T < st.c.notes[st.c.notes.length - 1].t + .3) inside = { k, st };
+    st.c.notes.forEach((q, j) => { const d = Math.abs(T - q.t); if (!q.rel && st.res[j] == null && d <= bd && (!multiSeg || (multi && q.k === key))) { bd = d; hit = { k, st, j }; } });
+    const ts = [...st.c.notes, ...st.c.fakes].map(q => q.t);
+    if (T > Math.min(...ts) - .3 && T < Math.max(...ts) + .3) inside = { k, st };
   }
   const where = hit || inside;
   if (!where) return clapPress(plan(r), r.song, T, mySlots(), performance.now(), pad);   // 내 차례가 아니면 박자 박수
+  if (where.st.out) return;   // 줄넘기 탈락한 차례
   let jd = 'X';
-  if (hit) { jd = bd <= PERF ? 'P' : 'G'; hit.st.res[hit.j] = jd; hit.st.acc[hit.j] = Math.max(0, 1 - bd / GOOD); }
-  else where.st.extra++;
-  comboAdd(jd);
-  ph.flash = { at: performance.now(), col: JUDGE[jd][1], k: key };
-  floatText(JUDGE[jd][0], JUDGE[jd][1]);
-  ph.act = { at: T, j: jd, k: key };
-  hitSound(jd, myCombo.now); juice(jd, pad, myCombo.now);
-  navigator.vibrate?.(jd === 'X' ? 60 : jd === 'P' ? 30 : 15);
-  // 다 함께 구간은 27명이 동시에 보내므로 간격을 둔다
-  if (!where.st.c.all || performance.now() - lastSend > 700) { lastSend = performance.now(); send('tap', { i: where.k, p: s.me.id, j: jd, k: key, c: myCombo.now, b: myCombo.best }); myCombo.sent = myCombo.best; }
+  if (hit) { jd = bd <= PERF ? 'P' : 'G'; hit.st.res[hit.j] = jd; hit.st.acc[hit.j] = Math.max(0, 1 - bd / GOOD); if (hit.st.c.notes[hit.j].end != null) hit.st.hold = hit.j; }
+  else { where.st.extra++; }
+  const fooled = !hit && where.st.c.fakes.some(q => Math.abs(T - q.t) <= GOOD + .05);
+  feedback(jd, pad, key, T);
+  floatText(fooled ? '👻 속았지!' : JUDGE[jd][0], JUDGE[jd][1]);
+  if (!hit) tripped(where.st);
+  sendTap(where, jd, key);
 }
 const meHtml = () => {
   const s = S(), me = s.players.find(p => p.id === s.me.id);
@@ -8098,6 +8379,7 @@ function player() {
     app.innerHTML = `<div id="ryPhone" data-m="wait"><div class="ryme"></div><h1 id="ryTitle">🎵</h1><p id="rySub"></p><div id="ryCombo"></div><canvas id="ryScene"></canvas><canvas id="ryLane"></canvas><button id="ryPad" type="button">🎵</button><div id="ryKeys"></div><button id="rySnd" type="button" aria-label="효과음 켜고 끄기">${muted ? '🔇' : '🔊'}</button></div>`;
     $('rySnd').addEventListener('pointerdown', e => { e.preventDefault(); muted = !muted; e.currentTarget.textContent = muted ? '🔇' : '🔊'; try { localStorage.setItem('ry_mute', muted ? '1' : '0'); } catch {} });
     $('ryPad').addEventListener('pointerdown', press);
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => $('ryPad').addEventListener(n, release));
     $('ryPad').addEventListener('contextmenu', e => e.preventDefault());
     ph = { turns: {}, key, shown: '' };
   }
