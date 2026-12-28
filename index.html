@@ -5143,7 +5143,7 @@ function init(ctx) {
     else if (a === 'random') { if (el) return; const g = pick({ cur: S.mode, players: S.players.length }); roulette(g, () => go(modeOf(g))); }
   });
 }
-return { init, html, pick, modeOf, roulette, close };
+return { init, html, pick, modeOf, roulette, close, chooser };
 })();
 </script>
 <script>/* 무한 퀴즈 릴레이 — 전광판(host) + 휴대폰(player) 화면 */
@@ -9097,14 +9097,16 @@ function bgmSync(s, menu){
   }
   // 진행자 버튼은 한 묶음(#tools)으로 — 좁은 화면에서는 CSS가 화면 맨 위 한 줄로 내려 겹치지 않게 한다
   let tools = $('#tools');
-  if (!tools) { document.body.insertAdjacentHTML('beforeend', '<div id="tools"><button id="fsBtn" class="sub">⛶ 전체화면</button><button id="qrBtn" class="sub">📱 QR 접속</button><button id="bgmBtn" class="sub"></button><button id="setBtn" class="sub">⚙ 설정</button></div>'); tools = $('#tools'); document.body.classList.add('htools');
+  if (!tools) { document.body.insertAdjacentHTML('beforeend', '<div id="tools"><button id="gmBtn" class="sub">🎮 게임 변경</button><button id="fsBtn" class="sub">⛶ 전체화면</button><button id="qrBtn" class="sub">📱 QR 접속</button><button id="bgmBtn" class="sub"></button><button id="setBtn" class="sub">⚙ 설정</button></div>'); tools = $('#tools'); document.body.classList.add('htools');
     $('#fsBtn').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); };
     $('#qrBtn').onclick = showQR;
+    $('#gmBtn').onclick = () => { if (S) Next.chooser(S); };
     $('#bgmBtn').onclick = () => { const v = Opts.get('mvol'); Opts.set('mvol', !v ? 100 : v > 50 ? 50 : 0); bgmSync(inMenu ? null : S, inMenu); };
     $('#setBtn').onclick = openSettings;
     if (!document.documentElement.requestFullscreen) $('#fsBtn').remove(); }
   $('#bgmBtn').textContent = volLabel();
   $('#setBtn').style.display = session?.token ? '' : 'none';
+  $('#gmBtn').style.display = session?.type === 'host' && s && s.status === 'lobby' ? '' : 'none';
   const q = $('#qrBtn');
   q.style.display = s && s.status !== 'lobby' ? '' : 'none';
 }
@@ -9197,7 +9199,7 @@ function effects(prev, s){
   if (session.type === 'host') Narr.step(prev, s, s.vote_res ? voteTiming(s.vote_res).end : 0);
   if (!(s && s.status === 'play' && s.phase === 'final' && (s.mode === 'bomb' || s.mode === 'nunchi' || s.mode === 'rhythm' || s.mode === 'auction'))) Ceremony.hide();
   if (!(s && s.status === 'play' && s.phase === 'final' && (s.mode === 'quiz' || s.mode === 'nunchi'))) Reveal.close();
-  if (s.status === 'lobby') Next.close();
+  if (s.status === 'lobby' && prev && prev.status !== 'lobby') Next.close();   // 대기실에서 연 게임 고르기 창은 그대로
   if (s?.mode === 'bomb') { document.body.classList.remove('night', 'znight'); bgmSync(s); if (prev) Bomb.effects(prev, s); lastEvent = s.events?.[0]?.id ?? 0; return; }
   if (s?.mode === 'nunchi') { document.body.classList.remove('night', 'znight'); bgmSync(s); if (prev) Nunchi.effects(prev, s); lastEvent = s.events?.[0]?.id ?? 0; return; }
   if (s?.mode === 'auction') { document.body.classList.remove('night', 'znight'); bgmSync(s); Auction.effects(prev, s); lastEvent = s.events?.[0]?.id ?? 0; return; }
