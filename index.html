@@ -1388,6 +1388,19 @@ body:has(#modal:not([hidden])) :is(#chatFab, #chatPeek, #chatSheet) { display: n
 .board.fit.aulobby .ncsel select{min-height:0;padding:.3em;margin:0;flex:1;min-width:0}
 .auallin{font-weight:900;color:#ffb347;font-size:1.3em}.auallin small{font-size:.7em;color:#c9c6ea}
 .aubids.one{grid-template-columns:1fr}
+.aux2{display:inline-block;background:linear-gradient(180deg,#ffb347,#ff6b35);color:#2b1200;font-weight:900;border-radius:99px;padding:.15em .9em}.aux2 small{font-size:.7em}
+.aumain h2 small{font-size:.5em;color:#c9b6ff;display:block}
+.aucall{position:absolute;right:.6em;bottom:.5em;font-size:3em;font-weight:900;color:#ffd76a;text-shadow:0 0 .4em #ff9f1c;pointer-events:none}
+.aucall.hit{animation:aucallhit .5s ease-out}@keyframes aucallhit{0%{transform:scale(1.8) rotate(-12deg);opacity:0}100%{transform:scale(1);opacity:1}}
+.austamp::before{content:'🔨';display:inline-block;margin-right:.2em;transform-origin:80% 90%;animation:augavel .5s ease-out}.austamp.none::before{content:'💨';animation:none}
+@keyframes augavel{0%{transform:rotate(60deg)}60%{transform:rotate(-30deg)}100%{transform:rotate(0)}}
+.cerawards{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em;margin-top:.3em}.cerawards span{background:#ffffff14;border:1px solid #ffd76a55;border-radius:99px;padding:.15em .8em;font-size:.95rem}.cerawards b{color:#ffd76a}.cerawards i{font-style:normal;color:#9aa0d8;font-size:.85em}
+.aumyaward{font-weight:900;color:#ffd76a;font-size:1.15rem}
+#guide .gpn.x-art .ga>span,#guide .gart{display:flex;width:100%;height:100%;align-items:center;justify-content:center}#guide .gart svg{width:100%;height:100%}
+.aux2 small,.auitem .aux2 small{color:#4a2000}
+.cer .cerawards{position:absolute;left:1.2vw;top:3vh;flex-direction:column;align-items:flex-start;max-width:24vw;z-index:2}
+.cer .cerawards span{border-radius:12px;text-align:left;background:#14152bcc}
+@media (max-width:900px){.cer .cerawards{position:static;flex-direction:row;max-width:none;justify-content:center}}
 .augrid{flex:1;min-height:0;display:grid;grid-template-columns:1.2fr 1fr;gap:1.2vw}
 .augrid>section,.augrid>aside{min-height:0;display:flex;flex-direction:column;gap:1vh}
 .board.fit .aumain{flex:1;min-height:0;justify-content:center;align-items:center;gap:.5vh;position:relative;overflow:hidden}
@@ -4234,9 +4247,48 @@ const GuideData = (() => {
     return s;
   }
 
+  function auction() {
+    const s = [], A = k => `<span class="gart">${Auction.ART[k]}</span>`;
+    const gallery = (keys, y, d = 0) => keys.map((k, j) => C(9 + j * (82 / 6), y, 12, 24, A(k), 'art', d + j * .12, 'pop'));
+    s.push({ t: '유물 경매', k: '₩10,000으로 시작하는 한판 승부', bg: 'gold',
+      p: ['모두 <b>₩10,000</b>으로 시작', '유물을 낙찰받아 <b>P(점수)</b> 모으기', '마지막에 <b>P</b>가 가장 높은 사람 우승'],
+      sc: [O(50, 42, 68, 0, 'gold'), C(27, 42, 20, 38, A('baton'), 'art', .2, 'pop'), C(50, 36, 24, 46, A('box'), 'art', .4, 'pop'), C(73, 42, 20, 38, A('stamp'), 'art', .6, 'pop'), T('AUCTION', 50, 74, 6.4, 'logo', 'track', .7), T('₩10,000', 50, 88, 5, 'gold', 'pop', 1.2)],
+      s: ['유물 경매에 오신 것을 환영합니다.', '모두 만 원을 가지고 시작합니다.', '좋은 유물을 차지해서, 점수를 가장 많이 모으면 우승입니다.'] });
+    s.push({ t: '일반 경매', k: '더 높게 부르세요', bg: 'blue',
+      p: ['유물마다 <b>최저가</b>가 있음', '<b>+100 · +500 · +1,000</b>씩 올려 부르기', '새 최고가가 나오면 <b>+5초</b>', '돈은 <b>낙찰된 사람만</b> 냄'],
+      sc: [S('phone', 26, 52, 36, 'float'), C(26, 36, 21, 13, '₩2,400', 'digit', .3, 'pop'), ...['+100', '+500', '+1,000'].map((t, j) => C(26, 52 + j * 11, 20, 9, t, 'btn', .5 + j * .2)),
+        C(70, 34, 44, 13, '내가 최고가!', 'line ok pulse', 1.2), T('+5초', 70, 56, 9, 'gold', 'pop', 1.6), S('hourglass', 70, 77, 14, 'flip', 1.8)],
+      s: ['일반 경매는 모두가 가격을 볼 수 있습니다.', '유물마다 정해진 최저가부터 시작합니다.', '더 높은 값을 부르면 최고가가 되고, 시간이 오 초 늘어납니다.', '시간이 끝났을 때 최고가인 사람이 낙찰받고, 그 사람만 돈을 냅니다.'] });
+    s.push({ t: '비밀 경매', k: '아무도 모르게 적어 내세요', bg: 'violet',
+      p: ['일반과 비밀이 <b>번갈아</b> 진행', '각자 <b>몰래</b> 금액 제출', '<b>가장 많이</b> 낸 사람 낙찰 (같으면 먼저 낸 사람)', '끝나면 <b>입찰 내역 공개</b>'],
+      sc: [S('lock', 50, 24, 17, 'pulse'), ...['pawn_v', 'pawn_b', 'pawn_t', 'pawn_g'].map((n, j) => S(n, 14 + j * 24, 68, 15, 'float', j * .2)), ...[0, 1, 2, 3].map(j => C(14 + j * 24, 48, 17, 11, '₩ ?', 'line', .5 + j * .2, 'pop')), T('누가 얼마를 적었을까', 50, 90, 3.6, 'logo', 'track', 1.6)],
+      s: ['두 번에 한 번은 비밀 경매입니다.', '다른 사람이 얼마를 냈는지 모른 채, 금액을 적어 냅니다.', '가장 많이 낸 사람이 낙찰받습니다.', '끝나면 누가 얼마를 냈는지 모두 공개됩니다.'] });
+    s.push({ t: '유물', k: '낙찰받으면 점수가 정해집니다', bg: 'teal',
+      p: ['대부분 점수가 <b>랜덤</b>', '<b>마이너스</b>가 나올 수도 있음', '<b>밑줄 형광펜</b> +5 · <b>칭찬 도장</b> +10 (확정)', '<b>4B 연필</b>은 0 아니면 30'],
+      sc: [...gallery(['gum', 'pen', 'bread', 'naoh', 'pencil', 'tray', 'milk'], 30), ...gallery(['slipper', 'stamp', 'recorder', 'gym', 'eraser', 'tape', 'baton'], 62, .8), T('P = ?', 50, 90, 6, 'gold', 'pop', 1.8)],
+      s: ['유물을 낙찰받으면 점수를 얻습니다.', '점수는 대부분 무작위이고, 깎일 수도 있습니다.', '형광펜과 칭찬 도장은 정해진 점수를 줍니다.', '4B 연필은 0점 아니면 30점입니다.|사 비 연필은 영 점 아니면 삼십 점입니다.'] });
+    s.push({ t: '아이템', k: '원하는 순간에 쓰세요', bg: 'red',
+      p: ['<b>수정테이프</b>: 한 명을 0점으로', '<b>지휘봉</b>: 한 명과 점수 바꾸기', '가끔 유물에 <b>덤</b>으로 붙음', '경매 중 <b>언제든</b> 사용'],
+      sc: [C(27, 46, 42, 68, A('tape'), 'art', 0), T('0점으로', 27, 86, 4.4, 'danger', 'rise', .6), C(73, 46, 42, 68, A('baton'), 'art', .3), T('점수 바꾸기', 73, 86, 4.4, 'gold', 'rise', .8), S('gift', 50, 14, 13, 'bounce', 1)],
+      s: ['아이템은 두 가지입니다.', '수정테이프는 한 사람의 점수를 0점으로 만듭니다.|수정테이프는 한 사람의 점수를 영 점으로 만듭니다.', '지휘봉은 한 사람과 점수를 맞바꿉니다.', '아이템은 원하는 순간에 휴대폰에서 사용하세요.'] });
+    s.push({ t: '특별 유물', k: '갑자기 분위기가 달라집니다', bg: 'violet',
+      p: ['<b>미스터리 상자</b>: 낙찰해야 정체 공개 (최저가 ₩1,000)', '<b>점수 2배</b>: 마이너스도 2배', '8개 중 <b>하나씩</b> 등장'],
+      sc: [C(27, 44, 42, 64, A('box'), 'art', 0), T('무엇이 들었을까', 27, 84, 3.6, 'gold', 'rise', .6), S('bolt', 73, 38, 30, 'pulse', .3), T('× 2', 73, 72, 11, 'gold', 'pop', 1)],
+      s: ['가끔 특별한 유물이 나타납니다.', '미스터리 상자는 낙찰받기 전까지 무엇인지 알 수 없습니다.', '점수 두 배 유물은, 마이너스도 두 배가 됩니다.'] });
+    s.push({ t: '올인', k: '한 번의 용기', bg: 'red',
+      p: ['가진 돈 <b>전부</b>로 낙찰받으면', '<b>₩1,000</b>을 돌려받음', '<b>1인 1번</b>, 그 뒤에는 올인 불가'],
+      sc: [O(50, 44, 62, 0, 'gold'), S('coin', 50, 40, 30, 'spin'), T('ALL IN', 50, 68, 8, 'danger', 'track', .5), C(50, 86, 40, 12, '+ ₩1,000', 'line gold', 1.2, 'pop')],
+      s: ['가진 돈을 모두 걸어 낙찰받으면, 천 원을 돌려드립니다.', '단, 올인은 한 사람당 한 번뿐입니다.'] });
+    s.push({ t: '마지막과 승리', k: '끝까지 알 수 없습니다', bg: 'gold', end: 1,
+      p: ['<b>마지막 유물부터</b> 점수는 비밀', '마지막 <b>아이템 시간</b>', '남은 돈 <b>₩1,000 = 1P</b>', '<b>큰손 · 행운손 · 꽝손 · 저축왕</b> 칭호'],
+      sc: [O(50, 40, 66, 0, 'gold'), S('trophy', 50, 42, 32, 'float'), S('lock', 24, 34, 13, 'pulse', .4), S('crown', 76, 30, 15, 'pulse', .7), T('₩1,000 = 1P', 50, 74, 4.6, 'gold', 'rise', 1), T('휴대폰 화면 켜 두기', 50, 90, 3, 'soft', 'rise', 1.4)],
+      s: ['마지막 유물부터는 점수가 비밀이 됩니다.', '남은 아이템으로 마지막 역전을 노려 보세요.', '경매가 끝나면, 남은 돈 천 원마다 일 점을 더합니다.', '준비되셨나요? 경매를 시작합니다.'] });
+    return s;
+  }
+
   // "자막|읽는 글" → {sub, say}
   const lines = s => s.map(x => { const [a, b] = x.split('|'); return { sub: a, say: b || a }; });
-  return (mode, info) => (mode === 'nunchi' ? nunchi() : mode === 'quiz' ? quiz(info) : mode === 'bomb' ? bomb(info) : mafia(mode, info)).map(x => ({ ...x, s: lines(x.s) }));
+  return (mode, info) => (mode === 'auction' ? auction() : mode === 'nunchi' ? nunchi() : mode === 'quiz' ? quiz(info) : mode === 'bomb' ? bomb(info) : mafia(mode, info)).map(x => ({ ...x, s: lines(x.s) }));
 })();
 
 /* ---------- 룰 설명 무대: 3D 소품 애니메이션 + 자막 + 해설 음성 ---------- */
@@ -4248,7 +4300,7 @@ const Guide = (() => {
     again: '<path d="M5 12a7 7 0 1 0 2.300-5.200M5 4v4h4"/>', auto: '<path d="M7 5l10 7-10 7z"/>', pause: '<path d="M8 5v14M16 5v14"/>'
   };
   const ico = n => `<svg class="gi" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
-  const NAME = { normal: '마피아 · 일반 모드', zombie: '마피아 · 좀비 모드', quiz: '무한 퀴즈 릴레이', bomb: '폭탄 돌리기', nunchi: '눈치게임' };
+  const NAME = { normal: '마피아 · 일반 모드', zombie: '마피아 · 좀비 모드', quiz: '무한 퀴즈 릴레이', bomb: '폭탄 돌리기', nunchi: '눈치게임', auction: '유물 경매' };
   const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
   let slides = [], i = 0, line = 0, el = null, onClose = null, timer = null, gen = 0, auto = false, on = true, opt = {};
   const load = () => { try { return JSON.parse(localStorage.getItem('cm_voice')) || {}; } catch { return {}; } };
@@ -4264,6 +4316,16 @@ const Guide = (() => {
       document.head.appendChild(s);
     }));
   };
+  // 경매 해설 음성은 따로 담아 둔다 (다른 게임을 느리게 하지 않게)
+  const loadAu = id => {
+    if (window.CM_VOICE_AU?.[id]) return Promise.resolve(true);
+    return packs['au' + id] || (packs['au' + id] = new Promise(res => {
+      const s = document.createElement('script'); s.src = `voice_au_${id}.js`;
+      s.onload = () => res(!!window.CM_VOICE_AU?.[id]); s.onerror = () => { delete packs['au' + id]; s.remove(); res(false); };
+      document.head.appendChild(s);
+    }));
+  };
+  const clipOf = async (id, say, au) => (au ? (await loadAu(id)) && window.CM_VOICE_AU[id][say] : (await loadPack(id)) && window.CM_VOICE[id][say]) || '';
   let devVoices = [];
   const loadDev = () => { try { devVoices = speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang)); } catch { devVoices = []; } if (el && !el.querySelector('.g-menu').hidden) paintMenu(); };
   if ('speechSynthesis' in window) { loadDev(); speechSynthesis.onvoiceschanged = loadDev; }
@@ -4288,17 +4350,17 @@ const Guide = (() => {
     const read = () => { if (my === gen) timer = setTimeout(next, (L[k].sub.length * 105 + 1100) / pref.rate); };   // 무음: 읽을 시간만큼 넘김
     if (!on) return read();
     if (VOICES.some(v => v[0] === pref.v)) {
-      if (!window.CM_VOICE?.[pref.v]) note('AI 해설 음성을 불러오는 중…');
-      const ok = await loadPack(pref.v);
+      const au = opt.mode === 'auction';
+      if (!(au ? window.CM_VOICE_AU : window.CM_VOICE)?.[pref.v]) note('AI 해설 음성을 불러오는 중…');
+      const clip = await clipOf(pref.v, L[k].say, au);
       if (my !== gen) return;
-      const clip = ok && window.CM_VOICE[pref.v][L[k].say];
       if (clip) {
         note('');
         audio.src = 'data:audio/mpeg;base64,' + clip; audio.playbackRate = pref.rate; audio.onended = next;
         try { await audio.play(); } catch { if (my === gen) { note('화면을 한 번 누르면 해설이 시작됩니다.'); read(); } }
         return;
       }
-      note('AI 음성 파일(voice_' + pref.v + '.js)이 없어 이 기기의 목소리로 읽습니다.');
+      note('AI 음성 파일이 없어 이 기기의 목소리로 읽습니다.');
     } else note('');
     if (!('speechSynthesis' in window)) return read();
     const u = new SpeechSynthesisUtterance(L[k].say), v = devVoice(pref.v.startsWith('dev:') ? pref.v.slice(4) : '');
@@ -4371,7 +4433,7 @@ const Guide = (() => {
   function open(mode, info, opts = {}) {
     if (el) { stop(); document.removeEventListener('keydown', key); el.remove(); }
     if (!document.getElementById('gfont')) { const s = document.createElement('style'); s.id = 'gfont'; s.textContent = GFONT; document.head.appendChild(s); }
-    opt = opts; slides = GuideData(mode, info); i = 0; auto = false; on = opts.voice !== false && pref.v !== 'off';
+    opt = { ...opts, mode }; slides = GuideData(mode, info); i = 0; auto = false; on = opts.voice !== false && pref.v !== 'off';
     el = document.createElement('div'); el.id = 'guide';
     el.innerHTML = `<div class="g-top"><div class="g-brand"><small>GAME RULES</small><b>${NAME[mode] || NAME.normal}</b></div><span class="g-count"></span>
         <button data-g="voice"></button><button data-g="close" aria-label="닫기">${ico('close')}<span>닫기</span></button></div>
@@ -4405,7 +4467,7 @@ const Guide = (() => {
   // 전광판에서는 고른 목소리를 미리 받아 둠
   const preload = () => { if (VOICES.some(v => v[0] === pref.v)) loadPack(pref.v); };
   const setVoice = v => { pref.v = v; save(); preload(); };
-  return { open, close, preload, loadPack, pref, VOICES, setVoice };
+  return { open, close, preload, loadPack, loadAu, clipOf, pref, VOICES, setVoice };
 })();
 </script>
 <script>/* ⚙ 전광판 설정: 음악 크기 · 해설 · 3D 모드 · 서버 상태 (이 컴퓨터에 저장) */
@@ -4811,7 +4873,34 @@ const L = {   // 열쇠: [자막, 읽는 말]  (읽는 말이 음성 파일의 �
   q_rank2: ['순위가 바뀌었을까요?'],
   q_secret: ['마지막 순위는 비밀입니다.'],
   q_final2: ['결승전입니다. 두 사람 중 누가 살아남을까요?'],
-  q_end: ['모든 문제가 끝났습니다. 결과를 발표하겠습니다.']
+  q_end: ['모든 문제가 끝났습니다. 결과를 발표하겠습니다.'],
+  // 🔨 유물 경매
+  a_start: ['유물 경매를 시작합니다. 만 원으로 좋은 유물을 차지해 보세요.'],
+  a_gum: ['다음 유물은 자일리톨 껌입니다.'], a_pen: ['다음 유물은 밑줄 형광펜입니다.'], a_bread: ['다음 유물은 잼있는 빵입니다.'],
+  a_naoh: ['다음 유물은 수산화나트륨 용액입니다.'], a_tape: ['다음 유물은 수정테이프입니다.'], a_baton: ['다음 유물은 지휘봉입니다.'],
+  a_pencil: ['다음 유물은 4B 연필입니다.', '다음 유물은 사 비 연필입니다.'], a_tray: ['다음 유물은 식판입니다.'], a_milk: ['다음 유물은 급식 우유입니다.'],
+  a_slipper: ['다음 유물은 삼선 슬리퍼입니다.'], a_stamp: ['다음 유물은 칭찬 도장입니다.'], a_recorder: ['다음 유물은 리코더입니다.'],
+  a_gym: ['다음 유물은 체육복입니다.'], a_eraser: ['다음 유물은 지우개 가루입니다.'],
+  a_box: ['미스터리 상자가 나왔습니다. 무엇이 들어 있을까요?'],
+  a_x2: ['이번 유물은 점수가 두 배입니다!'],
+  a_secret: ['비밀 경매입니다. 아무도 모르게 금액을 내 주세요.'],
+  a_gift: ['덤으로 아이템도 드립니다.'],
+  a_hot: ['가격이 치솟고 있습니다!'],
+  a_call: ['더 부를 사람 없습니까?'],
+  a_last: ['마지막 유물입니다. 이제부터 점수는 비밀입니다.'],
+  a_sold: ['낙찰입니다!'],
+  a_none: ['아쉽게도 유찰입니다.'],
+  a_list: ['비밀 입찰 내역을 공개합니다.'],
+  a_big: ['대박입니다! 점수가 크게 올랐습니다.'],
+  a_up: ['점수를 얻었습니다.'],
+  a_zero: ['아, 꽝입니다.'],
+  a_down: ['이런, 점수가 깎였습니다.'],
+  a_item: ['아이템을 손에 넣었습니다.'],
+  a_allin: ['올인 성공입니다! 천 원을 돌려드립니다.'],
+  a_use_zero: ['수정테이프가 발동했습니다!'],
+  a_use_swap: ['지휘봉이 점수를 바꿔 놓았습니다!'],
+  a_items: ['마지막 아이템 시간입니다. 지금이 뒤집을 기회입니다.'],
+  a_end: ['경매가 끝났습니다. 경매왕을 발표하겠습니다.']
 };
 const audio = new Audio();
 let gen = 0, timers = [], el = null, hideT = 0;
@@ -4823,19 +4912,21 @@ function box(t) {
 }
 function unbox(ms = 900) { clearTimeout(hideT); hideT = setTimeout(() => el?.classList.remove('on'), ms); }
 function stop() { gen++; timers.forEach(clearTimeout); timers = []; audio.pause(); audio.onended = null; try { speechSynthesis.cancel(); } catch {} duck(false); unbox(0); }
-async function play(k, force) {
+// 여러 문장을 차례로. 첫 문장 자막은 바꿔 쓸 수 있다
+function chain(keys, sub) { const [k, ...rest] = keys; if (k) play(k, false, () => chain(rest), sub); }
+async function play(k, force, then, subText) {
   if (!force && !Opts.get('narr')) return;
   const e = L[k]; if (!e) return;
-  const my = ++gen, sub = e[0], say = e[1] || e[0];
+  const my = ++gen, sub = subText || e[0], say = e[1] || e[0];
   audio.pause(); try { speechSynthesis.cancel(); } catch {}
   box(sub); duck(true);
-  const fin = () => { if (my !== gen) return; duck(false); unbox(); };
+  let over = false;
+  const fin = () => { if (my !== gen || over) return; over = true; duck(false); unbox(); if (then) timers.push(setTimeout(() => { if (my === gen) then(); }, 220)); };
   const guard = setTimeout(fin, sub.length * 260 + 4000); timers.push(guard);
   const v = Guide.pref.v, rate = Guide.pref.rate || 1;
   if (Guide.VOICES.some(x => x[0] === v) || v === 'off') {
-    const id = v === 'off' ? 'f1' : v, ok = await Guide.loadPack(id);
+    const id = v === 'off' ? 'f1' : v, clip = await Guide.clipOf(id, say, k.startsWith('a_'));
     if (my !== gen) return;
-    const clip = ok && window.CM_VOICE[id][say];
     if (clip) { audio.src = 'data:audio/mpeg;base64,' + clip; audio.playbackRate = rate; audio.onended = fin; try { await audio.play(); } catch { timers.push(setTimeout(fin, 2500)); } return; }
   }
   if (!('speechSynthesis' in window)) { timers.push(setTimeout(fin, 2800)); return; }
@@ -4901,6 +4992,35 @@ const GAMES = {
     else if (s.phase === 'play') { if (prev.phase !== 'intro' || prev.nc?.rnd !== nc.rnd) once(k, () => play('n_' + nc.t)); }
     else if (s.phase === 'last') once(k, () => play('n_hide'));
     else if (s.phase === 'result') once(k, () => play(nc.rnd === nc.total ? 'n_secret' : nc.rnd % 2 ? 'n_res1' : 'n_res2'));
+  },
+  auction(prev, s, once) {
+    const a = s.au, pa = prev.au; if (!a) return;
+    if (s.phase === 'final') { once('end', () => play('a_end')); return; }
+    const fx = a.fx;
+    if (fx && fx.n !== pa?.fx?.n && once('fx' + fx.n, () => play('a_use_' + fx.kind))) return;
+    if (s.phase === 'items') { once('items', () => play('a_items')); return; }
+    const k = s.round;
+    if (s.phase === 'lot') {
+      const q = [];
+      if (s.round === 1) q.push('a_start');
+      q.push(s.round === a.total && a.total > 1 ? 'a_last' : a.box ? 'a_box' : 'a_' + a.item);
+      if (a.x2) q.push('a_x2');
+      if (a.gift) q.push('a_gift');
+      if (a.secret) q.push('a_secret');
+      if (once('lot' + k, () => chain(q))) return;
+      if (a.secret || !a.bidder) return;
+      if (s.left <= 4) once('call' + k, () => play('a_call'));
+      else if (a.price >= 5000) once('hot' + k, () => play('a_hot'));
+      return;
+    }
+    const r = a.res; if (s.phase !== 'sold' || !r) return;
+    once('sold' + k, () => {
+      if (r.none) return play('a_none');
+      const q = ['a_sold'];
+      if (r.secret) q.push('a_list');
+      q.push(r.allin ? 'a_allin' : r.get ? 'a_item' : r.d == null ? null : r.d >= 15 ? 'a_big' : r.d > 0 ? 'a_up' : r.d === 0 ? 'a_zero' : 'a_down');
+      chain(q.filter(Boolean), r.name ? `🔨 낙찰! ${r.name} 님` : '');
+    });
   },
   quiz(prev, s, once) {
     const p = s.phase, k = p + '|' + (s.i || 0), say = key => once(k, () => play(key));
@@ -6058,7 +6178,7 @@ function show(o) {
       <div class="cerav">${p.av || ''}</div><div class="cernm">${esc(p.name)}</div><div class="cerln">${esc(p.line)}</div><div class="cerbase"><b>${p.rank}</b><small>${p.rank === 1 ? 'WINNER' : p.rank === 2 ? 'SECOND' : 'THIRD'}</small></div></div>`; };
   el = document.createElement('div'); el.id = 'cer'; el.className = 'cer';
   el.innerHTML = `<div class="cerbeam a"></div><div class="cerbeam b"></div>
-    <div class="cerin"><div class="cerhd"><h1>${esc(o.title)}</h1><p>${esc(o.sub || '')}</p><div class="cercap" id="cerCap">지금부터 결과를 발표하겠습니다</div></div>
+    <div class="cerin"><div class="cerhd"><h1>${esc(o.title)}</h1><p>${esc(o.sub || '')}</p><div class="cercap" id="cerCap">지금부터 결과를 발표하겠습니다</div>${o.extra ? `<div class="cerawards rv" style="animation-delay:${(REVEAL + 1200) / 1000}s">${o.extra}</div>` : ''}</div>
     <div class="cerpod">${step(1)}${step(0)}${step(2)}</div>
     <div class="cerrest rv" style="animation-delay:${(REVEAL + 2200) / 1000}s">${(o.rest || []).map(p => `<span><em>${p.rank}</em>${esc(p.name)}<b>${esc(p.line)}</b></span>`).join('')}</div>
     <div class="cerbtns rv" style="animation-delay:${(REVEAL + 1500) / 1000}s">${Next.html()}</div></div>`;
@@ -6421,6 +6541,25 @@ const USE = { zero: ['🧽', '수정테이프', '누구를 0점으로 만들까�
 const GET = { zero: '수정테이프', swap: '지휘봉' };
 // 최저가 (서버 cm.au_floor 와 같은 값)
 const FLOOR = { eraser: 300, tray: 500, recorder: 600, slipper: 700, gum: 800, milk: 800, pen: 1000, bread: 1000, naoh: 1000, gym: 1000, pencil: 1500, tape: 1500, baton: 2000, stamp: 2000 };
+const BOX = ['❓ 미스터리 상자', '낙찰해야 정체가 드러나요'];
+ART.box = svg(`<rect x="42" y="84" width="116" height="86" rx="10" fill="#7c3aed"/><rect x="34" y="62" width="132" height="32" rx="9" fill="#9d6bff"/><rect x="90" y="62" width="20" height="108" fill="#ffd76a"/><path d="M100 62c-14-30-50-26-34-6 8 8 24 8 34 6zm0 0c14-30 50-26 34-6-8 8-24 8-34 6z" fill="#ffd76a"/><text x="70" y="148" text-anchor="middle" font-size="46" font-weight="900" fill="#fff">?</text><text x="132" y="148" text-anchor="middle" font-size="46" font-weight="900" fill="#fff">?</text>`);
+const info = k => (k === 'box' ? BOX : ITEM[k]) || ['', ''];
+const extraTags = a => `${a.x2 ? '<div class="aux2">⚡ 점수 2배! <small>마이너스도 2배</small></div>' : ''}`;
+// 시상식 칭호: 낙찰을 안 해도 받을 수 있는 것도 있다
+function awards(S) {
+  const P = S.players.filter(p => !p.out), out = [];
+  const pick = (icon, title, val, fmt) => {
+    const v = Math.max(...P.map(val)); if (!(v > 0)) return;
+    const w = P.filter(p => val(p) === v);
+    out.push({ icon, title, ids: w.map(p => p.id), names: w.slice(0, 2).map(p => p.name).join(', ') + (w.length > 2 ? ` 외 ${w.length - 2}명` : ''), val: fmt(v) });
+  };
+  pick('💸', '큰손', p => p.spent || 0, v => won(v));
+  pick('🍀', '행운손', p => p.best || 0, v => '+' + v + 'P');
+  pick('🙈', '꽝손', p => -(p.worst || 0), v => '−' + v + 'P');
+  pick('🐷', '저축왕', p => p.money || 0, v => won(v));
+  return out;
+}
+const awardHtml = list => list.map(a => `<span>${a.icon} <b>${a.title}</b> ${esc(a.names)} <i>${a.val}</i></span>`).join('');
 const bidList = r => r.bids ? `<ol class="aubidlist">${r.bids.map((b, i) => `<li class="${i ? '' : 'first'}"><span>${esc(b.n)}</span><b>${won(b.a)}</b></li>`).join('')}</ol>` : '';
 
 // 점수가 비밀일 때(score 없음)는 이름순
@@ -6443,6 +6582,11 @@ function poll() {
 function tick() {
   const S = X && X.S(); if (!S?.au || S.mode !== 'auction') return;
   const l = left(S);
+  const call = $('#auCall');
+  if (call) {
+    const t = S.phase === 'lot' && !S.paused && S.au.bidder && l >= 1 && l <= 3 ? `🔨 ${['', '하나!', '둘!', '셋!'][l]}` : '';
+    if (call.textContent !== t) { call.textContent = t; if (t) { call.classList.remove('hit'); void call.offsetWidth; call.classList.add('hit'); X.FX.sound('tick'); } }
+  }
   document.querySelectorAll('[data-aut]').forEach(e => { if (e.textContent !== String(l)) { e.textContent = l; e.classList.toggle('hurry', S.phase === 'lot' && l <= 5); } });
 }
 // 누가 입찰하면 다시 불러오지 않고 가격만 바로 바꾼다
@@ -6503,18 +6647,18 @@ function lobby(S, app) {
   const c = S.cfg || {}, rounds = c.au_rounds ?? 0, secs = c.au_secs ?? 15, auto = Math.min(32, Math.max(8, Math.ceil(S.players.length / 8) * 8));
   const chips = S.players.map(p => `<button class="chip" data-a="chip" data-id="${p.id}" data-n="${esc(p.name)}"><span class="${p.online ? 'on' : 'off'}">${X.Chars.of(p, 22)} ${esc(p.name)}</span></button>`).join('');
   app.innerHTML = `<div class="board fit lobby aulobby"><h1>🔨 유물 경매</h1><div class="cols">
-    <div class="card center"><div>방 코드</div><div class="code">${S.code}</div><div class="qr">${qr.createImgTag(8, 0)}</div><p class="muted">${esc(url)}</p><div class="qrules">💰 <b>₩10,000</b>으로 시작 · 낙찰된 사람만 냄 · 유물마다 <b>최저가</b><br>📢 <b>일반</b>: 새 최고가가 나올 때마다 <b>+5초</b><br>🤫 <b>비밀</b>: 몰래 제출 → 끝나면 <b>전부 공개</b><br>🔥 <b>올인</b> 낙찰 → ₩1,000 지급 (1인 1번, 그 뒤엔 올인 불가)<br>🏆 P가 높으면 우승 · 남은 돈 <b>₩1,000 = 1P</b></div></div>
+    <div class="card center"><div>방 코드</div><div class="code">${S.code}</div><div class="qr">${qr.createImgTag(8, 0)}</div><p class="muted">${esc(url)}</p><div class="qrules">💰 <b>₩10,000</b>으로 시작 · 낙찰된 사람만 냄 · 유물마다 <b>최저가</b><br>📢 <b>일반</b>: 새 최고가가 나올 때마다 <b>+5초</b><br>🤫 <b>비밀</b>: 몰래 제출 → 끝나면 <b>전부 공개</b><br>🔥 <b>올인</b> 낙찰 → ₩1,000 지급 (1인 1번, 그 뒤엔 올인 불가)<br>❓ <b>미스터리 상자</b> · ⚡ <b>점수 2배</b> 유물<br>🏆 P가 높으면 우승 · 남은 돈 <b>₩1,000 = 1P</b></div></div>
     <div class="card"><h2>참가자 ${S.players.length} / 40명</h2><div class="list">${chips || '<p class="muted">QR을 찍거나 방 코드를 입력해 주세요</p>'}</div>
       <div class="lbl">유물 ${Object.keys(ITEM).length}종 · 8개마다 아이템 2 + 랜덤 6종 (괄호는 최저가)</div><div class="aulist">${Object.entries(ITEM).map(([k, i]) => `<div>${ART[k]}<p><b>${i[0]} <i>(${FLOOR[k].toLocaleString('ko-KR')})</i></b><small>${i[1].replace('아이템 · ', '')}</small></p></div>`).join('')}</div>
       <div class="ncsel"><label>유물 개수 <select id="auRounds">${[0, 8, 16, 24, 32, 40, 48].map(v => `<option value="${v}" ${v === rounds ? 'selected' : ''}>${v ? v + '개' : `인원에 맞춰 (${auto}개)`}</option>`).join('')}</select></label>
         <label>입찰 시간 <select id="auSecs">${[10, 15, 20, 30].map(v => `<option value="${v}" ${v === secs ? 'selected' : ''}>${v}초</option>`).join('')}</select></label></div>
       <div class="row"><button class="sub" data-a="bot1">🤖 AI +1</button><button class="sub" data-a="bot5">🤖 AI +5</button><button class="sub" data-a="botx">AI 모두 제거</button></div>
-      <button class="green" data-a="start" ${S.players.length < 2 ? 'disabled' : ''}>경매 시작 (최소 2명)</button>
-      <button class="sub" data-a="close">방 닫기</button></div></div></div>`;
+      <div class="row"><button class="sub" data-a="guide">📖 룰 설명 (해설 음성)</button><button class="sub" data-a="close">방 닫기</button></div>
+      <button class="green" data-a="start" ${S.players.length < 2 ? 'disabled' : ''}>경매 시작 (최소 2명)</button></div></div></div>`;
   app.onclick = ev => { const b = ev.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
     if (a === 'chip') { if (confirm(`${b.dataset.n} 학생을 내보낼까요?`)) X.host('kick', { id: b.dataset.id }); }
     else if (a === 'bot1') X.host('addbots', { n: 1 }, b); else if (a === 'bot5') X.host('addbots', { n: 5 }, b); else if (a === 'botx') X.host('removebots', null, b);
-    else if (a === 'start') X.host('start', null, b); else if (a === 'close') X.closeRoom(); };
+    else if (a === 'start') X.host('start', null, b); else if (a === 'guide') X.openGuide(true); else if (a === 'close') X.closeRoom(); };
   $('#auRounds').onchange = e => X.host('au_cfg', { k: 'au_rounds', v: +e.target.value });
   $('#auSecs').onchange = e => X.host('au_cfg', { k: 'au_secs', v: +e.target.value });
 }
@@ -6523,14 +6667,14 @@ function boardMain(S) {
   const a = S.au;
   if (S.phase === 'items') return `<div class="card center aumain"><div class="auemo">🎒</div><h2>마지막 아이템 시간!</h2><p>아이템이 있는 사람은 원할 때 사용하세요</p><p class="muted">아직 아이템이 있는 사람: ${S.players.filter(p => p.inv?.length).map(p => esc(p.name)).join(', ') || '없음'}</p><button class="green aureveal" data-a="skip" ${S.paused ? 'disabled' : ''}>🏆 결과 발표</button></div>`;
   if (S.phase === 'final') return `<div class="card center aumain"><div class="auemo">🏆</div><h2>경매 종료</h2>${Next.html()}</div>`;
-  const it = ITEM[a.item] || ['', ''], r = a.res, sold = S.phase === 'sold' && r, list = sold && r.secret && r.bids;
+  const it = info(a.item), r = a.res, sold = S.phase === 'sold' && r, list = sold && r.secret && r.bids;
   return `<div class="card center aumain ${sold ? 'sold' : ''} ${list ? 'haslist' : ''} ${a.secret ? 'secret' : ''}">${kindTag(a)}${list ? '' : `<div class="auart">${ART[a.item] || ''}</div>`}
-    <h2>${it[0]}</h2>${list ? '' : `<p class="aueff">${it[1]} · 최저가 ${won(a.floor)}</p>`}${sold ? '' : giftTag(a)}
+    <h2>${sold && r.box ? `<small>❓ 상자 속에는…</small> ` : ''}${it[0]}</h2>${list ? '' : `<p class="aueff">${it[1]} · 최저가 ${won(a.floor)}</p>`}${sold ? (r.x2 ? '<div class="aux2">⚡ 점수 2배 적용!</div>' : '') : extraTags(a) + giftTag(a)}
     ${sold ? `<div class="austamp ${r.none ? 'none' : ''}">${r.none ? '유찰' : '낙찰!'}</div>
       <div class="auwho">${r.none ? '' : `<b>${esc(r.name)}</b> · ${won(r.price)}`}</div><div class="aures ${resCls(r)}">${resText(r)}</div>${giftGot(r)}${r.allin ? '<div class="auallin">🔥 올인 성공! ₩1,000 지급</div>' : ''}${r.bust ? `<div class="aubust">💸 ${esc(r.name)} 님 파산! 관전</div>` : ''}${list ? `<div class="lbl">🤫 비밀 입찰 내역</div>${bidList(r)}` : ''}`
     : a.secret ? `<div class="auprice">🤫 ₩ ?</div><div class="auwho"><b id="auSealed">${a.sealed || 0}</b>명이 몰래 냈어요</div><div class="autime">⏱ <b data-aut></b>초</div>`
     : `<div class="auprice ${a.price ? '' : 'floor'}" id="auPrice">${a.price ? won(a.price) : `최저 ${won(a.floor)}`}</div><div class="auwho" id="auWho">${a.bidder ? `최고가 · ${esc(a.bname)}` : '아직 입찰한 사람이 없어요'}</div>
-      <div class="autime">⏱ <b data-aut></b>초 <small id="auBids">${a.bids ? `입찰 ${a.bids}회` : ''}</small></div>`}</div>`;
+      <div class="autime">⏱ <b data-aut></b>초 <small id="auBids">${a.bids ? `입찰 ${a.bids}회` : ''}</small></div><div class="aucall" id="auCall"></div>`}</div>`;
 }
 function board() {
   const S = X.S(), app = X.app;
@@ -6552,8 +6696,9 @@ function board() {
 }
 function ceremony(S) {
   const r = ranked(S), alive = r.filter(p => !p.out), pod = (alive.length ? alive : r).slice(0, 3), top = r.filter(p => rankOf(r, p) === 1);
+  const extra = awardHtml(awards(S));
   const line = p => p.out ? `💸 파산 · ${p.score}P` : `${p.score}P${p.bonus ? ` (남은 돈 +${p.bonus}P)` : ''}`;
-  Ceremony.show({ key: `au|${S.code}|${S.game_no}`, title: '🏆 경매왕 🏆', sub: top.length > 1 ? '공동 우승!' : '오늘의 경매 시상식',
+  Ceremony.show({ key: `au|${S.code}|${S.game_no}`, title: '🏆 경매왕 🏆', extra, sub: top.length > 1 ? '공동 우승!' : '오늘의 경매 시상식',
     places: pod.map(p => ({ rank: rankOf(r, p), name: p.name, line: line(p), av: X.Chars.of(p, 88) })),
     rest: r.filter(p => !pod.includes(p)).map(p => ({ rank: rankOf(r, p), name: p.name, line: line(p) })) });
 }
@@ -6611,12 +6756,12 @@ function player() {
   } else if (S.phase === 'final') {
     if (wait) body = '<div class="card center"><div class="auemo">🥁</div><h2>결과 발표 중…</h2><p>전광판을 보세요!</p></div>';
     else { const r = ranked(S), mine = S.players.find(p => p.id === me.id), rk = mine ? rankOf(r, mine) : '-';
-      body = `<div class="card center"><div class="auemo">${me.out ? '💸' : rk === 1 ? '👑' : rk <= 3 ? '🏅' : '🎉'}</div><h2>${me.out ? '파산' : `${rk}위`} · ${me.score}P</h2><p>남은 돈 ${won(me.money)}${me.bonus ? ` → <b>+${me.bonus}P</b> 포함` : ''}</p><p class="muted">${(me.got || []).length ? '낙찰: ' + me.got.map(k => ITEM[k]?.[0]).join(', ') : '낙찰한 유물 없음'}</p></div>`; }
+      body = `<div class="card center"><div class="auemo">${me.out ? '💸' : rk === 1 ? '👑' : rk <= 3 ? '🏅' : '🎉'}</div><h2>${me.out ? '파산' : `${rk}위`} · ${me.score}P</h2><p>남은 돈 ${won(me.money)}${me.bonus ? ` → <b>+${me.bonus}P</b> 포함` : ''}</p><p class="muted">${(me.got || []).length ? '낙찰: ' + me.got.map(k => ITEM[k]?.[0]).join(', ') : '낙찰한 유물 없음'}</p>${awards(S).filter(x => x.ids.includes(me.id)).map(x => `<div class="aumyaward">${x.icon} ${x.title} 칭호!</div>`).join('')}</div>`; }
   } else if (S.phase === 'items') {
     body = `<div class="card center"><div class="auemo">🎒</div><h2>마지막 아이템 시간</h2><p>${inv.length ? '원할 때 쓰세요. 선생님이 발표하면 끝!' : '전광판을 보세요'}</p></div>${items}`;
   } else {
-    const it = ITEM[a.item] || ['', ''], r = a.res;
-    const card = `<div class="card auitem ${a.secret ? 'secret' : ''}"><div class="auart">${ART[a.item] || ''}</div><div><small>${S.round} / ${a.total} · ${a.secret ? '🤫 비밀 경매' : '📢 일반 경매'}</small><h2>${it[0]}</h2><p>${it[1]}</p><p class="aufloor">최저가 ${won(a.floor)}</p>${S.phase === 'sold' ? '' : giftTag(a)}</div></div>`;
+    const it = info(a.item), r = a.res;
+    const card = `<div class="card auitem ${a.secret ? 'secret' : ''}"><div class="auart">${ART[a.item] || ''}</div><div><small>${S.round} / ${a.total} · ${a.secret ? '🤫 비밀 경매' : '📢 일반 경매'}</small><h2>${it[0]}</h2><p>${it[1]}</p><p class="aufloor">최저가 ${won(a.floor)}</p>${S.phase === 'sold' ? (r?.x2 ? '<div class="aux2">⚡ 점수 2배 적용!</div>' : '') : extraTags(a) + giftTag(a)}</div></div>`;
     if (S.phase === 'sold' && r) {
       const mine = r.who === me.id;
       body = `${card}<div class="card center ausold ${mine ? 'mine' : ''}"><h2>${r.none ? '💨 유찰' : mine ? '🔨 내가 낙찰!' : `🔨 ${esc(r.name)} 님 낙찰`}</h2>${r.none ? '' : `<p>${won(r.price)}</p>`}<div class="aures ${resCls(r)}">${resText(r)}</div>${giftGot(r)}${r.allin ? `<div class="auallin">${mine ? '🔥 올인 성공! ₩1,000 받았어요<br><small>이제 올인은 못 해요</small>' : '🔥 올인 성공! ₩1,000 지급'}</div>` : ''}${r.bust ? `<div class="aubust">💸 ${mine ? '돈을 다 써서 파산! 이제 관전해요' : `${esc(r.name)} 님 파산`}</div>` : ''}</div>${items}${r.secret && r.bids ? `<div class="card"><div class="lbl">🤫 비밀 입찰 내역</div>${bidList(r)}</div>` : ''}`;
@@ -6658,7 +6803,7 @@ function effects(prev, s) {
 }
 // 결과가 나오거나 순위가 바뀌는 순간에는 다른 곡
 const results = s => fxOn || s.phase === 'sold';
-return { init, board, player, bindPlayer, effects, live, results };
+return { init, board, player, bindPlayer, effects, live, results, ART, ITEM };
 })();
 </script>
 <script>/* 👀 눈치게임 — 전광판(host) + 휴대폰(player) */
@@ -9412,7 +9557,7 @@ function renderPlayer(){
       <p class="muted">${MODE[S.mode]} · 방 ${S.code} · ${S.players.length}명 입장</p><p>선생님이 시작할 때까지 기다려 주세요</p><button class="sub" data-a="guide">📖 규칙 미리 보기</button></div>
       <div class="list">${S.players.map(p => `<div class="chip">${Chars.of(p,22)} ${esc(p.name)}</div>`).join('')}</div></div>`;
     if (S.mode === 'bomb') { app.querySelector('[data-a=guide]').outerHTML = '<div class="qrules">💣 폭탄이 나에게 오면 <b>터지기 전에</b> 다른 사람에게 던지세요! 언제 터질지는 아무도 몰라요. 터질 때 들고 있으면 탈락 · 🧩 해제 미니게임과 ⚡ 대기 미션이 있어요 · 가끔 🛡🔄🧊 아이템 · 🔥 깜짝 폭탄 주의!</div>'; }
-    else if (S.mode === 'auction') app.querySelector('[data-a=guide]').outerHTML = '<div class="qrules">🔨 <b>₩10,000</b>으로 유물 경매! 낙찰받으면 <b>랜덤 P</b>나 <b>아이템</b>! <b>올인</b> 낙찰은 ₩1,000 지급(1번만), 남은 돈은 <b>₩1,000 = 1P</b>.</div>';
+    else if (S.mode === 'auction') { app.querySelector('[data-a=guide]').insertAdjacentHTML('beforebegin', '<div class="qrules">🔨 <b>₩10,000</b>으로 유물 경매! 낙찰받으면 <b>랜덤 P</b>나 <b>아이템</b>! <b>올인</b> 낙찰은 ₩1,000 지급(1번만), 남은 돈은 <b>₩1,000 = 1P</b>.</div>'); bind(app, {guide: () => openGuide(false)}); }
     else if (S.mode === 'rhythm') app.querySelector('[data-a=guide]').outerHTML = '<div class="qrules">🎵 노래 박자에 맞춰 노는 게임! 내 차례가 오면 <b>띡·띡·띡 Your Turn!</b> → 박자에 맞춰 버튼을 눌러요. 차례가 아닐 땐 <b>👏 박수</b>!<br>📳 진동 켜기 추천</div>';
     else if (S.mode === 'nunchi') { app.querySelector('[data-a=guide]').outerHTML = '<div class="qrules">👀 라운드마다 눈치 싸움! 숫자 외치기 · 소수의 방 · 다수 예측 · 신뢰 vs 배신(조별) · 정원 게임. 아무것도 안 누르면 <b>불참 +1점</b></div>'; }
     else if (S.mode === 'quiz') { app.querySelector('[data-a=guide]').outerHTML = '<div class="qrules">🎮 모두 문제 ' + (S.cfg?.qz_per ?? 1) + '개씩 출제 → 뽑기로 한 문제씩 풀기(정답 3~5점) → 출제자를 맞히면 +5점 → 가끔 ✨황금 캡슐 아이템!</div>'; }
@@ -9793,7 +9938,7 @@ Quiz.init({ music, openGuide, Chars, app, esc, rpc, toast, FX, qrcode, S: () => 
 
 Rec.init({ rpc });
 Chat.init({ rpc, toast, host, S: () => S, session: () => session });
-Auction.init({ music: () => music(), rpc, toast, esc, Chars, FX, qrcode, S: () => S, session: () => session, host, refresh, closeRoom, elapsed: () => (performance.now() - got) / 1000, resetSig: () => { sig = ''; }, get app() { return app; } });
+Auction.init({ openGuide, music: () => music(), rpc, toast, esc, Chars, FX, qrcode, S: () => S, session: () => session, host, refresh, closeRoom, elapsed: () => (performance.now() - got) / 1000, resetSig: () => { sig = ''; }, get app() { return app; } });
 Rhythm.init({ rpc, toast, esc, Chars, app, qrcode, sb, C, S: () => S, session: () => session, host, refresh, bind, closeRoom, Next, Ceremony });
 
 /* ---------- 시작 ---------- */
