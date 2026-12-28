@@ -1441,6 +1441,8 @@ body:has(#modal:not([hidden])) :is(#chatFab, #chatPeek, #chatSheet) { display: n
   button.gcard.au .gplay{flex:none;margin-right:14px;min-width:120px}
   button.gcard.pink .gplay{min-width:120px;margin-right:14px}
 }
+.augift{display:inline-block;background:linear-gradient(180deg,#a78bfa,#6d28d9);color:#fff;font-weight:900;border-radius:99px;padding:.2em .8em;margin:.2em 0;animation:aubump .5s ease-out}
+.auitem .augift{font-size:.85rem}
 </style>
 </head>
 <body>
@@ -4474,7 +4476,7 @@ function say(a, mode) {
   switch (a.k) {
     case 'au_bid': return `💰 ${w} 입찰 ₩${d.price} (${d.item})`;
     case 'au_seal': return `🤫 ${w} 비밀 입찰 ₩${d.price} (${d.item})`;
-    case 'au_win': return `🔨 ${w} 낙찰: ${d.item} ₩${d.price} → ${d.get ? item(mode, d.get) + ' 획득' : (d.d > 0 ? '+' : '') + d.d + 'P'}`;
+    case 'au_win': return `🔨 ${w} 낙찰: ${d.item} ₩${d.price} → ${d.get ? item(mode, d.get) + ' 획득' : (d.d > 0 ? '+' : '') + d.d + 'P'}${d.gift ? ` + 덤 ${item(mode, d.gift)}` : ''}`;
     case 'au_none': return `💨 유찰: ${d.item}`;
     case 'au_use': return `🎒 ${d.msg}`;
     case 'chat': return `💬 ${w}: ${d.t}`;
@@ -6356,7 +6358,7 @@ return { init, board, player, bindPlayer, effects };
 <script>/* 🔨 유물 경매 — 전광판(host) + 휴대폰(player) */
 const Auction = (() => {
 'use strict';
-let X, lastKey = '', pick = '', draft = 0, draftK = '', lastPoll = 0, sending = false, revealT = 0, revealKey = '', fxSeen = '', fxHide = 0;
+let X, fxOn = false, lastKey = '', pick = '', draft = 0, draftK = '', lastPoll = 0, sending = false, revealT = 0, revealKey = '', fxSeen = '', fxHide = 0;
 const $ = s => document.querySelector(s);
 const esc = v => X.esc(v);
 const won = n => '₩' + Number(n || 0).toLocaleString('ko-KR');
@@ -6381,7 +6383,11 @@ const ITEM = {
 const USE = { zero: ['🧽', '수정테이프', '누구를 0점으로 만들까요?'], swap: ['🪄', '지휘봉', '누구와 점수를 바꿀까요?'] };
 const GET = { zero: '수정테이프', swap: '지휘봉' };
 
-const ranked = S => [...S.players].sort((a, b) => b.score - a.score || (b.money ?? 0) - (a.money ?? 0) || a.name.localeCompare(b.name, 'ko', { numeric: true }));
+// 점수가 비밀일 때(score 없음)는 이름순
+const ranked = S => [...S.players].sort((a, b) => (b.score ?? 0) - (a.score ?? 0) || (b.money ?? 0) - (a.money ?? 0) || a.name.localeCompare(b.name, 'ko', { numeric: true }));
+const pts = v => v == null ? '🔒' : v + 'P';
+const giftTag = a => a.gift ? `<div class="augift">🎁 덤: ${USE[a.gift][0]} ${USE[a.gift][1]}도 드려요!</div>` : '';
+const giftGot = r => r.gift && !r.none ? `<div class="augift">🎁 덤 ${USE[r.gift][0]} ${USE[r.gift][1]} 획득!</div>` : '';
 const rankOf = (r, p) => 1 + r.filter(x => x.score > p.score || (x.score === p.score && (x.money ?? 0) > (p.money ?? 0))).length;
 const badges = inv => (inv || []).map(k => USE[k]?.[0] || '').join('');
 const left = S => Math.ceil(Math.max(0, S.left - (S.paused ? 0 : X.elapsed())));
@@ -6435,8 +6441,8 @@ function paint(S) {
     b.querySelector('small').textContent = next > S.me.money ? '돈 부족' : `→ ${won(next)}`;
   });
 }
-const resText = r => r.none ? '아무도 안 샀어요' : r.get ? `🎒 ${GET[r.get]} 획득!` : `${sign(r.d)}P`;
-const resCls = r => r.none ? '' : r.get ? 'it' : r.d > 0 ? 'up' : r.d < 0 ? 'dn' : '';
+const resText = r => r.none ? '아무도 안 샀어요' : r.get ? `🎒 ${GET[r.get]} 획득!` : r.d == null ? '🔒 P는 비밀!' : `${sign(r.d)}P`;
+const resCls = r => r.none ? '' : r.get || r.d == null ? 'it' : r.d > 0 ? 'up' : r.d < 0 ? 'dn' : '';
 
 /* ---- 전광판 ---- */
 function fit() {
@@ -6471,9 +6477,9 @@ function boardMain(S) {
   if (S.phase === 'final') return `<div class="card center aumain"><div class="auemo">🏆</div><h2>경매 종료</h2>${Next.html()}</div>`;
   const it = ITEM[a.item] || ['', ''], r = a.res;
   return `<div class="card center aumain ${S.phase === 'sold' ? 'sold' : ''} ${a.secret ? 'secret' : ''}">${kindTag(a)}<div class="auart">${ART[a.item] || ''}</div>
-    <h2>${it[0]}</h2><p class="aueff">${it[1]}</p>
+    <h2>${it[0]}</h2><p class="aueff">${it[1]}</p>${S.phase === 'sold' ? '' : giftTag(a)}
     ${S.phase === 'sold' && r ? `<div class="austamp ${r.none ? 'none' : ''}">${r.none ? '유찰' : '낙찰!'}</div>
-      <div class="auwho">${r.none ? '' : `<b>${esc(r.name)}</b> · ${r.secret ? '🤫 금액 비밀' : won(r.price)}`}</div><div class="aures ${resCls(r)}">${resText(r)}</div>`
+      <div class="auwho">${r.none ? '' : `<b>${esc(r.name)}</b> · ${r.secret ? '🤫 금액 비밀' : won(r.price)}`}</div><div class="aures ${resCls(r)}">${resText(r)}</div>${giftGot(r)}`
     : a.secret ? `<div class="auprice">🤫 ₩ ?</div><div class="auwho"><b id="auSealed">${a.sealed || 0}</b>명이 몰래 냈어요</div><div class="autime">⏱ <b data-aut></b>초</div>`
     : `<div class="auprice" id="auPrice">${won(a.price)}</div><div class="auwho" id="auWho">${a.bidder ? `최고가 · ${esc(a.bname)}` : '아직 입찰한 사람이 없어요'}</div>
       <div class="autime">⏱ <b data-aut></b>초 <small id="auBids">${a.bids ? `입찰 ${a.bids}회` : ''}</small></div>`}</div>`;
@@ -6491,7 +6497,7 @@ function board() {
     <div class="tb"><span class="rc">방 ${S.code}</span>${over ? '' : `<button class="sub" data-a="pause">${S.paused ? '▶ 재개' : '⏸ 정지'}</button><button class="sub" data-a="skip" ${S.paused ? 'disabled' : ''}>⏭ 넘기기</button><button class="red" data-a="end">종료</button>`}</div></div>
     ${S.paused ? '<div class="alert">⏸ 일시정지</div>' : ''}
     <div class="augrid"><section>${boardMain(S)}</section>
-    <aside><div class="card aurank"><h2>📈 점수판 <small class="muted">돈은 비밀</small></h2><div class="aurankbox"><ol class="${r.length > 14 ? 'two' : ''}">${r.map(p => `<li><button data-a="chip" data-id="${p.id}" data-n="${esc(p.name)}"><em>${rankOf(r, p)}</em><span class="${p.online ? '' : 'off'}">${esc(p.name)}</span><i>${badges(p.inv)}</i><b>${p.score}P</b></button></li>`).join('')}</ol></div></div>
+    <aside><div class="card aurank"><h2>${S.hidden ? '🔒 마지막 점수는 비밀!' : '📈 점수판 <small class="muted">돈은 비밀</small>'}</h2><div class="aurankbox"><ol class="${r.length > 14 ? 'two' : ''}">${r.map(p => `<li><button data-a="chip" data-id="${p.id}" data-n="${esc(p.name)}"><em>${S.hidden ? '' : rankOf(r, p)}</em><span class="${p.online ? '' : 'off'}">${esc(p.name)}</span><i>${badges(p.inv)}</i><b>${pts(p.score)}</b></button></li>`).join('')}</ol></div></div>
     <div class="card aufeed">${(S.events || []).slice(0, 4).map(e => `<div>${esc(e.message)}</div>`).join('')}</div></aside></div></div>`;
   if (over) ceremony(S);
   tick(); fit();
@@ -6504,8 +6510,9 @@ function ceremony(S) {
 }
 function banner(f) {
   $('#aufx')?.remove();
-  document.body.insertAdjacentHTML('beforeend', `<div id="aufx"><div>${ART[f.kind === 'zero' ? 'tape' : 'baton']}<p><b>${esc(f.from)}</b> 님의 ${GET[f.kind]}!</p><h2>${f.kind === 'zero' ? `${esc(f.to)} 님 ${f.b}P → 0P` : `${esc(f.from)} ↔ ${esc(f.to)}<br>${f.a}P ↔ ${f.b}P`}</h2></div></div>`);
-  clearTimeout(fxHide); fxHide = setTimeout(() => $('#aufx')?.remove(), 3200);
+  document.body.insertAdjacentHTML('beforeend', `<div id="aufx"><div>${ART[f.kind === 'zero' ? 'tape' : 'baton']}<p><b>${esc(f.from)}</b> 님의 ${GET[f.kind]}!</p><h2>${f.kind === 'zero' ? `${esc(f.to)} 님 ${f.b == null ? '점수 → 0P' : `${f.b}P → 0P`}` : `${esc(f.from)} ↔ ${esc(f.to)}${f.a == null ? '<br>점수 바꾸기 🔒' : `<br>${f.a}P ↔ ${f.b}P`}`}</h2></div></div>`);
+  fxOn = true; X.music();
+  clearTimeout(fxHide); fxHide = setTimeout(() => { fxOn = false; $('#aufx')?.remove(); X.music(); }, 3200);
 }
 
 /* ---- 휴대폰 ---- */
@@ -6543,15 +6550,15 @@ function player() {
   if (pick && (!inv.includes(pick) || S.phase === 'final')) pick = '';
   const fk = `${S.code}|${S.game_no}`, wait = S.phase === 'final' && revealKey !== fk;
   if (wait && !revealT) revealT = setTimeout(() => { revealT = 0; revealKey = fk; const s = X.S(); if (s?.mode === 'auction' && s.phase === 'final') { player(); if (rankOf(ranked(s), s.players.find(p => p.id === s.me.id) || {}) <= 3) X.FX.confetti(160); navigator.vibrate?.([80, 60, 200]); } }, Ceremony.REVEAL);
-  const key = [fk, S.phase, S.round, a.secret, pick, me.money, me.score, inv.join(), S.paused, wait, pick ? S.players.map(p => p.id + p.score).join() : ''].join('|');
+  const key = [fk, S.phase, S.round, S.hidden, a.secret, pick, me.money, me.score, inv.join(), S.paused, wait, pick ? S.players.map(p => p.id + p.score).join() : ''].join('|');
   if (key === lastKey && $('#auP')) { if (S.phase === 'lot') paint(S); tick(); return; }
   lastKey = key;
-  const head = `<div class="ncph"><span><b>${esc(me.name)}</b>${wait ? '' : ` · <b class="aup">${me.score}P</b>`}</span><span>💰 ${won(me.money)}</span></div>`;
+  const head = `<div class="ncph"><span><b>${esc(me.name)}</b>${wait ? '' : ` · <b class="aup">${me.score == null ? '🔒 점수 비밀' : me.score + 'P'}</b>`}</span><span>💰 ${won(me.money)}</span></div>`;
   const items = inv.length && S.phase !== 'final' ? `<div class="auinv">${inv.map(k => `<button data-a="open" data-k="${k}" ${S.paused ? 'disabled' : ''}>${USE[k][0]} <b>${USE[k][1]} 쓰기</b></button>`).join('')}</div>` : '';
   let body = '';
   if (pick) {
     const others = ranked(S).filter(p => p.id !== me.id);
-    body = `<div class="card center"><h2>${USE[pick][0]} ${USE[pick][2]}</h2><p class="muted">내 점수 ${me.score}P</p></div><div class="aupicks">${others.map(p => `<button data-a="target" data-id="${p.id}" data-n="${esc(p.name)}"><span>${esc(p.name)}</span><b>${p.score}P</b></button>`).join('')}</div><button class="sub" data-a="cancel">취소</button>`;
+    body = `<div class="card center"><h2>${USE[pick][0]} ${USE[pick][2]}</h2><p class="muted">${me.score == null ? '🔒 마지막이라 점수는 비밀! 감으로 고르세요' : `내 점수 ${me.score}P`}</p></div><div class="aupicks">${others.map(p => `<button data-a="target" data-id="${p.id}" data-n="${esc(p.name)}"><span>${esc(p.name)}</span><b>${pts(p.score)}</b></button>`).join('')}</div><button class="sub" data-a="cancel">취소</button>`;
   } else if (S.phase === 'final') {
     if (wait) body = '<div class="card center"><div class="auemo">🥁</div><h2>결과 발표 중…</h2><p>전광판을 보세요!</p></div>';
     else { const r = ranked(S), mine = S.players.find(p => p.id === me.id), rk = mine ? rankOf(r, mine) : '-';
@@ -6560,10 +6567,10 @@ function player() {
     body = `<div class="card center"><div class="auemo">🎒</div><h2>마지막 아이템 시간</h2><p>${inv.length ? '지금 안 쓰면 사라져요!' : '전광판을 보세요'}</p><div class="autime"><b data-aut></b>초</div></div>${items}`;
   } else {
     const it = ITEM[a.item] || ['', ''], r = a.res;
-    const card = `<div class="card auitem ${a.secret ? 'secret' : ''}"><div class="auart">${ART[a.item] || ''}</div><div><small>${S.round} / ${a.total} · ${a.secret ? '🤫 비밀 경매' : '📢 일반 경매'}</small><h2>${it[0]}</h2><p>${it[1]}</p></div></div>`;
+    const card = `<div class="card auitem ${a.secret ? 'secret' : ''}"><div class="auart">${ART[a.item] || ''}</div><div><small>${S.round} / ${a.total} · ${a.secret ? '🤫 비밀 경매' : '📢 일반 경매'}</small><h2>${it[0]}</h2><p>${it[1]}</p>${S.phase === 'sold' ? '' : giftTag(a)}</div></div>`;
     if (S.phase === 'sold' && r) {
       const mine = r.who === me.id;
-      body = `${card}<div class="card center ausold ${mine ? 'mine' : ''}"><h2>${r.none ? '💨 유찰' : mine ? '🔨 내가 낙찰!' : `🔨 ${esc(r.name)} 님 낙찰`}</h2>${r.none ? '' : `<p>${!r.secret ? won(r.price) : mine ? won(me.sealed) : '🤫 금액 비밀'}</p>`}<div class="aures ${resCls(r)}">${resText(r)}</div></div>${items}`;
+      body = `${card}<div class="card center ausold ${mine ? 'mine' : ''}"><h2>${r.none ? '💨 유찰' : mine ? '🔨 내가 낙찰!' : `🔨 ${esc(r.name)} 님 낙찰`}</h2>${r.none ? '' : `<p>${!r.secret ? won(r.price) : mine ? won(me.sealed) : '🤫 금액 비밀'}</p>`}<div class="aures ${resCls(r)}">${resText(r)}</div>${giftGot(r)}</div>${items}`;
     } else if (a.secret) {
       const dk = `${fk}|${S.round}`; if (draftK !== dk) { draftK = dk; draft = me.sealed || 0; }
       body = `${card}<div class="card center aubidbox secret"><div class="auprice" id="auDraft">₩0</div><div class="auwho" id="auMine"></div><div class="autime">⏱ <b data-aut></b>초</div></div>
@@ -6581,7 +6588,7 @@ function player() {
 }
 function effects(prev, s) {
   const host = X.session()?.type === 'host';
-  if (s.status !== 'play') $('#aufx')?.remove();
+  if (s.status !== 'play') { fxOn = false; $('#aufx')?.remove(); }
   const f = s.au?.fx, id = f ? `${s.code}|${s.game_no}|${f.n}` : '';
   if (id && id !== fxSeen) {
     const fresh = prev?.mode === 'auction'; fxSeen = id;
@@ -6595,10 +6602,12 @@ function effects(prev, s) {
   if (s.phase === 'sold' && prev.phase === 'lot') {
     const r = s.au.res;
     if (host) X.FX.sound(r?.none ? 'miss' : 'hit');
-    else if (r && r.who === s.me?.id) { X.FX.sound(r.d < 0 ? 'miss' : 'clear'); if (r.get || r.d > 0) X.FX.confetti(90); navigator.vibrate?.(r.d < 0 ? [120, 60, 120] : [60, 40, 120]); }
+    else if (r && r.who === s.me?.id) { X.FX.sound(r.d < 0 ? 'miss' : 'clear'); if (r.get || r.gift || r.d > 0) X.FX.confetti(90); navigator.vibrate?.(r.d < 0 ? [120, 60, 120] : [60, 40, 120]); }
   }
 }
-return { init, board, player, bindPlayer, effects, live };
+// 결과가 나오거나 순위가 바뀌는 순간에는 다른 곡
+const results = s => fxOn || s.phase === 'sold';
+return { init, board, player, bindPlayer, effects, live, results };
 })();
 </script>
 <script>/* 👀 눈치게임 — 전광판(host) + 휴대폰(player) */
@@ -9007,7 +9016,7 @@ setInterval(tickTimers, 250);
 /* 배경음악: 전광판에서만 재생(게임 진행 중), 일시정지·종료 시 멈춤 */
 let bgm = null, guideOpen = false;
 const tracks = {};
-const TRK = { game: ['boss.mp3', 0.35], rules: ['bgm_rules.mp3', 0.1], meet: ['bgm_meeting.mp3', 0.35], night: ['bgm_night.mp3', 0.4], qdraw: ['bgm_q_draw.mp3', 0.35], qsolve: ['bgm_q_solve.mp3', 0.35], qwrite: ['bgm_q_write.mp3', 0.3], bomb: ['bgm_bomb.mp3', 0.35], menu: ['bgm_menu.mp3', 0.3], wait: ['bgm_wait.mp3', 0.3], final: ['bgm_final.mp3', 0.6] };
+const TRK = { game: ['boss.mp3', 0.35], rules: ['bgm_rules.mp3', 0.1], meet: ['bgm_meeting.mp3', 0.35], night: ['bgm_night.mp3', 0.4], qdraw: ['bgm_q_draw.mp3', 0.35], qsolve: ['bgm_q_solve.mp3', 0.35], qwrite: ['bgm_q_write.mp3', 0.3], bomb: ['bgm_bomb.mp3', 0.35], menu: ['bgm_menu.mp3', 0.3], wait: ['bgm_wait.mp3', 0.3], aucbid: ['bgm_auction.mp3', 0.35], aucres: ['bgm_auction_result.mp3', 0.45], final: ['bgm_final.mp3', 0.6] };
 let inMenu = false, duckK = 1;
 const vol = k => TRK[k][1] * (Opts.get('mvol') / 100) * duckK || 0;
 window.cmDuck = on => { duckK = on ? .22 : 1; for (const [k, a] of Object.entries(tracks)) a.volume = vol(k); };
@@ -9026,7 +9035,7 @@ function bgmSync(s, menu){
   else if (Reveal.active) want = Reveal.active === 'pick' ? 'qdraw' : 'bomb';
   else if (s?.status === 'lobby') want = 'wait';
   else if (s?.mode === 'rhythm') want = s.status === 'play' && s.phase === 'final' ? 'final' : null;
-  else if (s?.mode === 'auction') want = s.status === 'play' ? (s.phase === 'final' ? 'final' : s.paused ? null : s.phase === 'lot' ? 'qsolve' : 'qdraw') : null;
+  else if (s?.mode === 'auction') want = s.status === 'play' ? (s.phase === 'final' ? 'final' : s.paused ? null : Auction.results(s) ? 'aucres' : 'aucbid') : null;
   else if (s?.mode === 'bomb') want = s.status === 'play' ? (s.phase === 'final' ? (s.bm?.win?.draw ? 'wait' : 'final') : 'bomb') : null;
   else if (s?.mode === 'nunchi') want = s.status === 'play' ? (s.phase === 'final' ? (s.players.every(p => !p.score) ? 'wait' : Nunchi.pending(s) ? 'qdraw' : 'final') : s.paused ? null : s.phase === 'play' || s.phase === 'last' ? (s.nc?.t === 'num' ? 'bomb' : 'qsolve') : 'qdraw') : null;
   else if (s?.mode === 'quiz') want = s.status === 'play' ? ({ write: 'qwrite', solve: 'qsolve', stats: 'qsolve', mix: 'qdraw', ready: 'qdraw', drawing: 'qdraw', rank: 'qdraw', guess: 'meet', whose: 'meet', final: null }[s.phase] || 'game') : null;
@@ -9731,7 +9740,7 @@ Quiz.init({ music, openGuide, Chars, app, esc, rpc, toast, FX, qrcode, S: () => 
 
 Rec.init({ rpc });
 Chat.init({ rpc, toast, host, S: () => S, session: () => session });
-Auction.init({ rpc, toast, esc, Chars, FX, qrcode, S: () => S, session: () => session, host, refresh, closeRoom, elapsed: () => (performance.now() - got) / 1000, resetSig: () => { sig = ''; }, get app() { return app; } });
+Auction.init({ music: () => music(), rpc, toast, esc, Chars, FX, qrcode, S: () => S, session: () => session, host, refresh, closeRoom, elapsed: () => (performance.now() - got) / 1000, resetSig: () => { sig = ''; }, get app() { return app; } });
 Rhythm.init({ rpc, toast, esc, Chars, app, qrcode, sb, C, S: () => S, session: () => session, host, refresh, bind, closeRoom, Next, Ceremony });
 
 /* ---------- 시작 ---------- */
