@@ -29,15 +29,43 @@ button{cursor:pointer}
 .btn.line{background:none;color:var(--gold)}
 .btn:disabled{opacity:.6;cursor:wait}
 .err{color:#ffd0c2;font-weight:500;margin-top:12px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* 제목 아래 금빛 장식선 */
+h2::after{content:"";display:block;width:180px;height:18px;margin:12px 0 18px;background:linear-gradient(90deg,#f7b04a,#f7b04a00) 26px 50%/154px 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath fill='%23f7b04a' d='M9 0c.8 5.600 2.700 8.200 9 9-6.300.8-8.200 3.400-9 9-.8-5.600-2.700-8.200-9-9 6.300-.8 8.200-3.400 9-9z'/%3E%3C/svg%3E") 0 50%/18px no-repeat}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;transition:opacity .9s}
+/* 스크롤 등장: 스크립트가 .fx를 붙였을 때만 숨긴다 */
+.fx .rv{opacity:0;transform:translateY(22px)}
+.fx .rv.in-v{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.fx h2.rv::after{clip-path:inset(0 100% 0 0)}.fx h2.in-v::after{clip-path:inset(0);transition:clip-path 1.300s .35s ease-out}
+.btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn:hover{box-shadow:0 6px 26px #f7b04a4d;transform:translateY(-2px)}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
 <main id="home">
 <style>
 .hero{background:#23443d}
 .hero img{display:block;width:100%;height:auto}
-.info{padding:10px 20px 44px;max-width:560px;margin:auto}
+.art{position:relative;margin:0;overflow:hidden}
+.fx .art img{animation:rise 2.200s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:scale(1.050);filter:brightness(1.500)}}
+.shine{position:absolute;left:0;right:0;bottom:0;height:16.270%;-webkit-mask:url(title-mask.png) 0 0/100% 100%;mask:url(title-mask.png) 0 0/100% 100%;overflow:hidden}
+.shine::before{content:"";position:absolute;inset:0 auto 0 0;width:34%;background:linear-gradient(100deg,#fff0,#fffbe6 50%,#fff0);transform:translateX(-120%)}
+.fx .shine::before{animation:sweep 6.500s 1.800s ease-in-out infinite}
+@keyframes sweep{45%,100%{transform:translateX(320%)}}
+.tw{position:absolute;width:var(--s);aspect-ratio:1;margin:calc(var(--s)/-2);background:radial-gradient(#fff,#ffe6a8 18%,#ffcf6a55 36%,#ffcf6a00 62%);clip-path:polygon(50% 0,54% 46%,100% 50%,54% 54%,50% 100%,46% 54%,0 50%,46% 46%);opacity:0}
+.glow{position:absolute;width:15%;aspect-ratio:1;margin:-7.500%;border-radius:50%;background:radial-gradient(#ffc65a73,#ffc65a00 68%);opacity:0;mix-blend-mode:screen}
+.fx .tw{animation:tw var(--t) var(--d) ease-in-out infinite}.fx .glow{animation:glow 4.600s var(--d) ease-in-out infinite}
+@keyframes tw{0%,60%,100%{opacity:0;transform:scale(.3) rotate(0)}30%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes glow{50%{opacity:1}}
+.lights{display:block;width:100%;height:54px;background:#23443d;position:relative;z-index:1}
+.lights .w{fill:none;stroke:#0d2420;stroke-width:2}
+.lights .h{opacity:.35}.lights .b{opacity:.75}
+.fx .lights .h,.fx .lights .b{animation:bulb 3.600s var(--d) ease-in-out infinite}
+@keyframes bulb{50%{opacity:1}}
+.info{padding:10px 20px 24px;max-width:560px;margin:auto}
 .when{font-size:clamp(22px,7vw,29px);line-height:1.25;font-weight:700;color:var(--mint)}
 .info dl{margin:16px 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
 .info dt{color:var(--soft)}.info dd{margin:0;font-weight:500}
@@ -47,13 +75,14 @@ button{cursor:pointer}
 .hero img{-webkit-mask:linear-gradient(90deg,#000 93%,#0000);mask:linear-gradient(90deg,#000 93%,#0000)}.info{margin:0;padding:20px 32px}.when{font-size:38px}}
 </style>
 <header class="hero">
-<h1 style="margin:0"><img src="hero.jpg" width="1050" height="965" alt="Winter Concert"></h1>
+<h1 class="art" id="art"><img src="hero.jpg" width="1050" height="965" alt="Winter Concert"><span class="shine" aria-hidden="true"></span></h1>
 <div class="info">
 <p class="when">2026년 12월 30일 수요일<br>오후 5시</p>
 <dl><dt>장소</dt><dd>강화문예회관 대강당</dd><dt>출연</dt><dd>강화중학교 · 강화여자중학교 연합 오케스트라 단원</dd><dt>주최 · 주관</dt><dd>강화중학교, 강화여자중학교</dd><dt>후원</dt><dd>강화군청, 인천광역시강화교육지원청</dd></dl>
 <div class="go"><a class="btn" href="#survey">설문 참여하기</a><a class="btn line" href="https://map.naver.com/p/search/%EA%B0%95%ED%99%94%EB%AC%B8%EC%98%88%ED%9A%8C%EA%B4%80" target="_blank" rel="noopener">오시는 길</a></div>
 </div>
 </header>
+<svg class="lights" id="lights" aria-hidden="true"></svg>
 <style>
 nav{position:sticky;top:0;z-index:5;background:#17302b;border-block:1px solid var(--line)}
 nav div{max-width:760px;margin:auto;display:flex;justify-content:space-around}
@@ -66,6 +95,8 @@ nav a.on{color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
 .signs li{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:0 14px;padding:14px 0;border-top:1px solid var(--line)}
 .signs svg{width:76px;height:60px;color:var(--mint)}
 .signs b{display:block;font-size:18px;color:var(--mint)}
+@keyframes float{50%{transform:translateY(-6px) rotate(-3deg)}}
+.fx .signs svg{animation:float 5s ease-in-out infinite}.fx .signs li:nth-child(2) svg{animation-delay:-1.700s}.fx .signs li:nth-child(3) svg{animation-delay:-3.300s}
 @media(min-width:760px){.about .in{max-width:900px}.signs{grid-template-columns:repeat(3,1fr)}.signs li{display:block}.signs svg{margin-bottom:8px}}
 </style>
 <nav aria-label="페이지 안 이동"><div><a href="#about">소개</a><a href="#program">프로그램</a><a href="#guide">관람 안내</a><a href="#survey">설문</a><a href="#results">결과</a></div></nav>
@@ -81,13 +112,15 @@ nav a.on{color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
 
 <style>
 .prog{background:linear-gradient(#6c2a2d,#482426)}
+.prog{padding:20px 10px}
+.prog .in{border:1px solid #f7b04a99;outline:1px solid #f7b04a40;outline-offset:-7px;padding:44px 22px}
 .prog h2{color:#fbd9c4}
 .prog ol{list-style:none;margin:20px 0 0;padding:0}
 .prog li{padding:13px 0;border-top:1px solid #ffffff30}
 .prog b{display:block;font:600 19px/1.45 var(--serif)}
 .prog span{color:#f3d3c8;font-size:15px}
 .prog p{margin-top:5px}
-@media(min-width:760px){.prog .in{max-width:900px}.prog ol{columns:2;column-gap:48px}.prog li{break-inside:avoid}}
+@media(min-width:760px){.prog{padding:44px 20px}.prog .in{max-width:960px;padding:56px 48px}.prog ol{columns:2;column-gap:48px}.prog li{break-inside:avoid}}
 </style>
 <section class="prog" id="program"><div class="in"><h2>프로그램과 곡 소개</h2><ol id="plist"></ol></div></section>
 
@@ -114,7 +147,8 @@ legend small,.lab small{font-weight:400;font-size:14px;color:var(--soft);margin-
 .opts label{position:relative}
 .opts input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .opts span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 16px;border:1.5px solid #ffffff80;border-radius:8px;background:#0000002e}
-.opts input:checked+span{background:var(--gold);border-color:var(--gold);color:#231a0c;font-weight:700}
+.opts span{transition:background .2s,border-color .2s,transform .2s}
+.opts input:checked+span{transform:scale(1.030);box-shadow:0 0 18px #f7b04a59;background:var(--gold);border-color:var(--gold);color:#231a0c;font-weight:700}
 .opts input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
 .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .five span{padding:6px 2px}
@@ -154,6 +188,7 @@ h3{font-size:19px;margin:0 0 12px}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-bottom:11px}
 .bar i{grid-column:1/-1;height:10px;border-radius:5px;background:#00000052;overflow:hidden}
 .bar i u{display:block;height:100%;border-radius:5px;background:var(--mint)}
+.grow .bar u{animation:grow 1.200s cubic-bezier(.2,.7,.2,1) both}@keyframes grow{from{width:0}}
 .bar.hi u{background:var(--gold)}.bar.hi{font-weight:700}
 .msgs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 @media(min-width:800px){.msgs{grid-template-columns:1fr 1fr}}
@@ -164,7 +199,7 @@ h3{font-size:19px;margin:0 0 12px}
 <form class="pw" id="pwf"><p>오픈 비밀번호를 입력하면 결과가 열립니다.</p><label for="pw">오픈 비밀번호</label><input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" id="pwb">결과 열기</button><p class="err" id="perr" role="alert"></p></form>
 <div id="out" hidden></div>
 </div></section>
-<footer style="background:#322c2c"><div class="in" style="padding-block:32px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between"><p><b>강화중 · 강화여중 연합오케스트라</b><br>주최 · 주관 강화중학교, 강화여자중학교<br>후원 강화군청, 인천광역시강화교육지원청</p><a class="btn line" href="#top">맨 위로</a></div></footer>
+<footer style="background:#322c2c"><div class="in" style="padding-block:32px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between"><p><b>강화중 · 강화여중 연합오케스트라</b><br>주최 · 주관 강화중학교, 강화여자중학교<br>후원 강화군청, 인천광역시강화교육지원청</p><span style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn line" id="fxb" type="button">애니메이션 끄기</button><a class="btn line" href="#top">맨 위로</a></span></div></footer>
 </main>
 
 <script>
@@ -200,6 +235,49 @@ const LV=['매우 불만족','불만족','보통','만족','매우 만족'];
 const IT={song:'선곡과 구성',play:'연주',flow:'진행과 안내',seat:'좌석과 관람 환경'};
 $('plist').innerHTML=P.map((p,i)=>`<li><b>${p[0]}</b><span>${p[1]}</span><p>${D[i]}</p></li>`).join('');
 
+/* ===== 연말 애니메이션 ===== */
+const root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)');
+let fxOn=!calm.matches;try{const v=localStorage.getItem('wc-fx');if(v)fxOn=v==='1'}catch(e){}
+$('art').insertAdjacentHTML('beforeend',
+ [[59.8,13,11,5,.4],[40,37.5,10,6,2],[59.8,73.800,11,5.500,3.200],[62.400,39.400,9,6.500,1.200],[37.300,72.200,9,7,4],[50.800,10,7,6,2.800],[88.500,16,7,7.500,1.700],[8.100,59.300,7,7,3.600]].map(([x,y,s,t,d])=>`<i class="tw" aria-hidden="true" style="left:${x}%;top:${y}%;--s:${s}%;--t:${t}s;--d:${d}s"></i>`).join('')+
+ [[56,28,0],[34.900,62,1.500],[69.700,70.700,3]].map(([x,y,d])=>`<i class="glow" aria-hidden="true" style="left:${x}%;top:${y}%;--d:${d}s"></i>`).join(''));
+/* 전구 줄 */
+const lights=()=>{const w=$('lights').clientWidth,n=Math.max(2,Math.round(w/190)),sw=w/n,C=['#ffd27a','#ff8d6b','#fff0cf','#a9e6bf'];let p='M0 6',b='',k=0;
+  for(let i=0;i<n;i++){p+=` Q${(i+.5)*sw} 44 ${(i+1)*sw} 6`;
+    for(const t of [.14,.32,.5,.68,.86]){const x=(i+t)*sw,y=6+76*t*(1-t),c=C[k%4],d=`--d:${-(k*.7)%3.6}s`;k++;
+      b+=`<circle class="h" cx="${x}" cy="${y+11}" r="13" fill="url(#g${C.indexOf(c)})" style="${d}"/><path d="M${x} ${y}v5" stroke="#0d2420" stroke-width="4"/><ellipse class="b" cx="${x}" cy="${y+11}" rx="4" ry="6" fill="${c}" style="${d}"/>`}}
+  $('lights').innerHTML=`<defs>${C.map((c,i)=>`<radialGradient id="g${i}"><stop stop-color="${c}" stop-opacity=".75"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs><path class="w" d="${p}"/>${b}`};
+let lw=0;const lro=new ResizeObserver(()=>{const w=$('lights').clientWidth;if(w&&w!==lw){lw=w;lights()}});lro.observe($('lights'));
+
+/* 눈과 금가루 */
+const cv=$('sky'),cx=cv.getContext('2d');let W=0,H=0,flakes=[],sparks=[],raf=0,last=0,sy=scrollY,vis=1;
+const dot=(r,a,b)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,a);g.addColorStop(r,b);g.addColorStop(1,b.slice(0,7)+'00');x.fillStyle=g;x.fillRect(0,0,64,64);return c};
+const SNOW=dot(.35,'#ffffffff','#ffffffb0'),SOFT=dot(.5,'#ffffff80','#ffffff38'),GOLD=dot(.22,'#fffbe8ff','#ffcf6acc');
+const mk=()=>{const z=Math.random();return{x:Math.random()*W,y:Math.random()*H,z,r:z>.93?7+Math.random()*6:1.2+z*2.6,v:14+z*34,p:Math.random()*6.3,g:Math.random()<.24}};
+const size=()=>{const d=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;if(w===W&&Math.abs(h-H)<130)return;W=w;H=h;cv.width=W*d;cv.height=H*d;cv.style.height=H+'px';cx.setTransform(d,0,0,d,0,0);flakes=Array.from({length:Math.min(110,Math.round(W*H/7500))},mk)};
+const frame=t=>{raf=0;const dt=Math.min(.05,(t-last)/1000||0);last=t;const ds=scrollY-sy;sy=scrollY;cx.clearRect(0,0,W,H);
+  if(vis)for(const f of flakes){f.p+=dt;f.y+=f.v*dt-ds*(.05+f.z*.16);f.x+=Math.sin(f.p*.8)*9*dt+5*dt;
+    if(f.y>H+14){f.y=-14;f.x=Math.random()*W}else if(f.y<-14)f.y=H+14;if(f.x>W+14)f.x=-14;
+    const g=f.g&&f.r<5,s=f.r*(g?2.6:2);cx.globalAlpha=g?.25+.7*Math.pow(.5+.5*Math.sin(f.p*2.3),2):.45+f.z*.4;cx.drawImage(g?GOLD:f.r>5?SOFT:SNOW,f.x-s/2,f.y-s/2,s,s)}
+  sparks=sparks.filter(k=>(k.l-=dt)>0);
+  for(const k of sparks){k.vy+=150*dt;k.vx*=.985;k.x+=k.vx*dt;k.y+=k.vy*dt;cx.globalAlpha=Math.min(1,k.l)*(.55+.45*Math.sin(k.l*14+k.p));cx.drawImage(k.w?SNOW:GOLD,k.x-k.r,k.y-k.r,k.r*2,k.r*2)}
+  cx.globalAlpha=1;run()};
+const run=()=>{if(!raf&&fxOn&&!document.hidden&&(vis||sparks.length||cv.style.opacity!=='0'))raf=requestAnimationFrame(frame)};
+/* 설문을 고르는 동안에는 눈을 걷는다 */
+const mood=()=>{const m=innerHeight*.5,at=i=>{const b=$(i).getBoundingClientRect();return b.top<m&&b.bottom>m};
+  const o=sparks.length?1:at('survey')?0:scrollY<innerHeight*.6?1:.55;vis=o?1:0;cv.style.opacity=o;run()};
+const burst=()=>{if(!fxOn)return;for(const [x,a] of [[0,-1.05],[W,-2.09]])for(let i=0;i<70;i++){const q=a+(Math.random()-.5)*.8,v=260+Math.random()*460;sparks.push({x,y:H*.8,vx:Math.cos(q)*v,vy:Math.sin(q)*v,r:2+Math.random()*5,l:1.4+Math.random()*1.8,p:Math.random()*6,w:Math.random()<.25})}
+  mood();setTimeout(()=>{sparks=[];mood()},3400)};
+/* 스크롤 등장 */
+const rv=[...document.querySelectorAll('h2,.about p,.signs li,.prog li,.gd dl div,.info>*')];
+rv.forEach(e=>{e.classList.add('rv');const k=e.matches('li,.gd div,.info>*')?[...e.parentNode.children].indexOf(e)%3:0;e.style.setProperty('--d',k*.12+(e.closest('.info')?.7:0)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-v');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+rv.forEach(e=>io.observe(e));
+const setFx=()=>{root.classList.toggle('fx',fxOn);root.classList.toggle('still',!fxOn);$('fxb').textContent=fxOn?'애니메이션 끄기':'애니메이션 켜기';if(!fxOn){cancelAnimationFrame(raf);raf=0;sparks=[];cx.clearRect(0,0,W,H)}else mood()};
+$('fxb').addEventListener('click',()=>{fxOn=!fxOn;try{localStorage.setItem('wc-fx',fxOn?'1':'0')}catch(e){}setFx()});
+size();setFx();addEventListener('resize',size);addEventListener('scroll',mood,{passive:true});
+document.addEventListener('visibilitychange',()=>{last=performance.now();run()});
+
 const opt=(n,v,h,t='radio',a='')=>`<label><input type="${t}" name="${n}" value="${v}"${a}><span>${h}</span></label>`;
 const from=(o,n)=>`<div class="opts">${Object.entries(o).map(([k,v])=>opt(n,k,v)).join('')}</div>`;
 $('qs').innerHTML=
@@ -229,7 +307,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();
   b.best=best().map(x=>+x.value);b.msg=$('msg').value;
   $('send').disabled=true;$('send').textContent='제출하는 중';$('ferr').textContent='';
   try{const r=await rpc('wc_submit',{p_device:dev,p:b});
-    if(r.ok||r.err==='dup'){finish(r.ok?'제출되었습니다. 소중한 의견 고맙습니다.':'이미 참여하셨습니다. 소중한 의견 고맙습니다.');$('survey').scrollIntoView()}
+    if(r.ok||r.err==='dup'){if(r.ok)burst();finish(r.ok?'제출되었습니다. 소중한 의견 고맙습니다.':'이미 참여하셨습니다. 소중한 의견 고맙습니다.');$('survey').scrollIntoView()}
     else $('ferr').textContent=r.err==='busy'?'지금 참여자가 많습니다. 1분 뒤 다시 눌러 주세요.':'제출하지 못했습니다. 답을 확인하고 다시 눌러 주세요.';
   }catch(x){$('ferr').textContent='인터넷 연결이 불안정합니다. 고른 답은 그대로 있으니 다시 눌러 주세요.'}
   $('send').disabled=false;$('send').textContent='설문 제출하기'});
@@ -248,7 +326,7 @@ const draw=d=>{const n=+d.n,pc=v=>`${v}명 · ${Math.round(v/n*100)}%`,pick=o=>k
 <section><h3>참여하신 분</h3>${bars(Object.entries(WHO).map(([k,v])=>[v,W(k)]),n,pc)}</section></div></div>
 <section style="border-top:1px solid var(--line);padding-top:20px"><h3>단원들에게 한마디</h3>${d.msgs.length?`<ul class="msgs">${d.msgs.map(m=>`<li><small>${WHO[m.w]||''}</small>${esc(m.t)}</li>`).join('')}</ul>`:'<p>아직 남겨진 글이 없습니다.</p>'}</section>
 <p class="note">20초마다 새 응답을 불러옵니다.</p>`};
-const load=async()=>{const r=await rpc('wc_results',{p_pw:pw});if(r.ok){draw(r);$('pwf').hidden=true;$('out').hidden=false}return r};
+const load=async()=>{const r=await rpc('wc_results',{p_pw:pw});if(r.ok){const first=$('out').hidden;$('out').classList.toggle('grow',first&&fxOn);draw(r);$('pwf').hidden=true;$('out').hidden=false}return r};
 $('pwf').addEventListener('submit',async e=>{e.preventDefault();pw=$('pw').value.trim();if(!pw){$('perr').textContent='비밀번호를 입력해 주세요.';return}
   $('pwb').disabled=true;$('perr').textContent='';
   try{const r=await load();if(r.ok)$('pw').value='';else{pw='';$('perr').textContent=r.err==='wait'?'여러 번 틀려 잠시 막혔습니다. 10분 뒤 다시 시도해 주세요.':'비밀번호가 맞지 않습니다.'}}
