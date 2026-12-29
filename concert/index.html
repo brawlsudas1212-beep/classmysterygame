@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Winter Concert 만족도 조사</title>
-<meta name="description" content="강화중 · 강화여중 연합오케스트라 Winter Concert. 프로그램을 보고 관람 소감을 남겨 주세요.">
+<title>Winter Concert | 강화중 · 강화여중 연합오케스트라</title>
+<meta name="description" content="강화중 · 강화여중 연합오케스트라 Winter Concert. 공연 소개, 프로그램, 관람 안내, 만족도 설문과 결과를 한 페이지에서 볼 수 있습니다.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#165447">
-<meta property="og:title" content="Winter Concert 만족도 조사">
+<meta property="og:title" content="Winter Concert 공연 안내">
 <meta property="og:description" content="강화중 · 강화여중 연합오케스트라 | 2026.12.30. 수 오후 5시 | 강화문예회관 대강당">
 <meta property="og:image" content="https://brawlsudas1212-beep.github.io/classmysterygame/concert/hero.jpg">
 <link rel="icon" href="data:,">
@@ -16,7 +16,7 @@
 <style>
 :root{color-scheme:dark;--ink:#f4f1e6;--soft:#cfdfd3;--gold:#f7b04a;--mint:#d6eddd;--line:#ffffff3d;--serif:'Noto Serif KR',serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:52px}
 body{margin:0;background:#23443d;color:var(--ink);font:16px/1.6 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 h2{font:600 30px/1.3 var(--serif);margin:0 0 8px;color:var(--gold)}
@@ -51,10 +51,33 @@ button{cursor:pointer}
 <div class="info">
 <p class="when">2026년 12월 30일 수요일<br>오후 5시</p>
 <dl><dt>장소</dt><dd>강화문예회관 대강당</dd><dt>출연</dt><dd>강화중학교 · 강화여자중학교 연합 오케스트라 단원</dd><dt>주최 · 주관</dt><dd>강화중학교, 강화여자중학교</dd><dt>후원</dt><dd>강화군청, 인천광역시강화교육지원청</dd></dl>
-<div class="go"><a class="btn" href="#survey">설문 참여하기</a><a class="btn line" href="#program">프로그램 보기</a></div>
-<small>좌석이 부족하여 초대권을 가지고 계신 분들만 입장할 수 있습니다. 초대권은 강화중 · 강화여중 오케스트라 단원들에게 문의해 주세요.</small>
+<div class="go"><a class="btn" href="#survey">설문 참여하기</a><a class="btn line" href="https://map.naver.com/p/search/%EA%B0%95%ED%99%94%EB%AC%B8%EC%98%88%ED%9A%8C%EA%B4%80" target="_blank" rel="noopener">오시는 길</a></div>
 </div>
 </header>
+<style>
+nav{position:sticky;top:0;z-index:5;background:#17302b;border-block:1px solid var(--line)}
+nav div{max-width:760px;margin:auto;display:flex;justify-content:space-around}
+nav a{color:var(--ink);text-decoration:none;padding:12px 6px;font-weight:500;font-size:15px;white-space:nowrap}
+nav a.on{color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
+.about{background:linear-gradient(#23443d,#263e38)}
+.about .lead{font:600 22px/1.6 var(--serif);margin:14px 0 18px}
+.about p+p{margin-top:12px}
+.signs{display:grid;gap:4px 28px;margin:30px 0 0;padding:0;list-style:none}
+.signs li{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:0 14px;padding:14px 0;border-top:1px solid var(--line)}
+.signs svg{width:76px;height:60px;color:var(--mint)}
+.signs b{display:block;font-size:18px;color:var(--mint)}
+@media(min-width:760px){.about .in{max-width:900px}.signs{grid-template-columns:repeat(3,1fr)}.signs li{display:block}.signs svg{margin-bottom:8px}}
+</style>
+<nav aria-label="페이지 안 이동"><div><a href="#about">소개</a><a href="#program">프로그램</a><a href="#guide">관람 안내</a><a href="#survey">설문</a><a href="#results">결과</a></div></nav>
+<section class="about" id="about"><div class="in"><h2>공연 소개</h2>
+<p class="lead">한 해의 마지막 언덕길까지 힘차게 달려왔습니다.</p>
+<p>강화중학교와 강화여자중학교 학생들이 연합 오케스트라로 모여 한 해를 마무리하는 겨울 음악회를 엽니다. 관악, 목관, 현악, 첼로 중주와 피아노, 트롬본 독주까지 단원들이 저마다의 소리로 무대를 채우고, 마지막에는 오케스트라와 합창이 함께합니다.</p>
+<p>영화와 뮤지컬 음악, 탱고, 래그타임, 애니메이션 주제가까지 누구나 편하게 즐길 수 있는 열두 무대를 준비했습니다. 오늘 저녁, 악보 속 세 가지 기호처럼 즐겨 주세요.</p>
+<ul class="signs">
+<li><svg viewBox="0 0 76 60" fill="currentColor" aria-hidden="true"><circle cx="28" cy="17" r="8"/><path d="M22 21c12 7 20 3 27-11h4L38 54h-5l11-31c-7 6-16 6-22-2z"/></svg><div><b>한 박자 쉬어 가세요</b>쉼표처럼, 바빴던 한 해를 잠시 내려놓는 시간</div></li>
+<li><svg viewBox="0 0 76 60" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-width="3.5" d="M31 9v45M45 6v45"/><path stroke-width="8" d="M21 26l34-7M21 42l34-7"/></svg><div><b>텐션을 올려 가세요</b>올림표처럼, 신나는 곡에서는 한 음 더 높게</div></li>
+<li><svg viewBox="0 0 76 60" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="40" rx="7" ry="5"/><ellipse cx="36" cy="34" rx="7" ry="5"/><ellipse cx="60" cy="26" rx="7" ry="5"/><path fill="none" stroke="currentColor" stroke-width="2.5" d="M18 40V14M42 34V8M66 26V2M12 50q30 12 50-14"/></svg><div><b>희망을 이어 가세요</b>이음줄처럼, 오늘의 음악을 새해까지</div></li>
+</ul></div></section>
 
 <style>
 .prog{background:linear-gradient(#6c2a2d,#482426)}
@@ -63,9 +86,23 @@ button{cursor:pointer}
 .prog li{padding:13px 0;border-top:1px solid #ffffff30}
 .prog b{display:block;font:600 19px/1.45 var(--serif)}
 .prog span{color:#f3d3c8;font-size:15px}
-@media(min-width:700px){.prog ol{columns:2;column-gap:44px}.prog li{break-inside:avoid}}
+.prog p{margin-top:5px}
+@media(min-width:760px){.prog .in{max-width:900px}.prog ol{columns:2;column-gap:48px}.prog li{break-inside:avoid}}
 </style>
-<section class="prog" id="program"><div class="in"><h2>프로그램</h2><ol id="plist"></ol></div></section>
+<section class="prog" id="program"><div class="in"><h2>프로그램과 곡 소개</h2><ol id="plist"></ol></div></section>
+
+<style>
+.gd{background:linear-gradient(#2b3a35,#23443d)}
+.gd dl{margin:18px 0 0}.gd dl div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.gd dt{font-weight:700;color:var(--gold)}.gd dd{margin:0}
+</style>
+<section class="gd" id="guide"><div class="in"><h2>관람 안내</h2><dl>
+<div><dt>입장</dt><dd>좌석이 부족하여 초대권을 가지고 계신 분들만 입장할 수 있습니다.</dd></div>
+<div><dt>초대권</dt><dd>필요하신 분은 강화중 · 강화여중 오케스트라 단원들에게 문의해 주세요.</dd></div>
+<div><dt>휴대전화</dt><dd>연주 중에는 무음으로 바꾸고 화면 밝기를 낮춰 주세요.</dd></div>
+<div><dt>박수</dt><dd>한 곡이 완전히 끝난 뒤 큰 박수로 단원들을 응원해 주세요.</dd></div>
+<div><dt>설문</dt><dd>공연이 끝나면 이 페이지에서 바로 참여할 수 있습니다.</dd></div>
+</dl></div></section>
 
 <style>
 .sv{background:linear-gradient(#23443d,#1b3a34)}
@@ -105,14 +142,8 @@ textarea{min-height:120px;resize:vertical;display:block}
 <p class="note">이름과 연락처는 받지 않습니다. 중복 참여를 막기 위해 이 기기에 만든 임의 번호만 암호화해 저장합니다.</p></div>
 </form>
 </div></section>
-<footer style="background:#322c2c"><div class="in" style="padding-block:32px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between"><p>강화중 · 강화여중 연합오케스트라</p><a class="btn line" href="#results">설문 결과 보기</a></div></footer>
-</main>
-
-<main id="res" hidden>
 <style>
-#res{min-height:100vh;background:linear-gradient(#165447,#23443d 700px)}
-#res .in{max-width:1080px;padding-top:28px}
-.back{color:var(--mint);display:inline-flex;align-items:center;min-height:44px}
+.res{background:linear-gradient(#165447,#23443d)}
 .pw{max-width:400px;padding:30px 0}.pw label{display:block;margin:14px 0 8px;font-weight:500}.pw .btn{width:100%;margin-top:12px}
 .top{display:flex;flex-wrap:wrap;gap:6px 48px;margin:14px 0 10px}
 .top p{font-size:16px;color:var(--soft)}.top b{font-size:64px;line-height:1.1;color:var(--gold);margin-right:6px;font-weight:700}
@@ -129,12 +160,11 @@ h3{font-size:19px;margin:0 0 12px}
 .msgs li{background:#00000038;border-radius:8px;padding:14px 16px;white-space:pre-wrap}
 .msgs small{display:block;color:var(--gold);font-size:14px}
 </style>
-<div class="in">
-<a class="back" href="#top">← 공연 안내로</a>
-<h2>설문 결과</h2>
+<section class="res" id="results"><div class="in"><h2>설문 결과</h2>
 <form class="pw" id="pwf"><p>오픈 비밀번호를 입력하면 결과가 열립니다.</p><label for="pw">오픈 비밀번호</label><input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" id="pwb">결과 열기</button><p class="err" id="perr" role="alert"></p></form>
 <div id="out" hidden></div>
-</div>
+</div></section>
+<footer style="background:#322c2c"><div class="in" style="padding-block:32px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between"><p><b>강화중 · 강화여중 연합오케스트라</b><br>주최 · 주관 강화중학교, 강화여자중학교<br>후원 강화군청, 인천광역시강화교육지원청</p><a class="btn line" href="#top">맨 위로</a></div></footer>
 </main>
 
 <script>
@@ -149,12 +179,26 @@ const rpc=async(f,b)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),
 const P=[['나하나 꽃피어','강화연합오케스트라'],['피아노 독주','강화중 양동규'],['질풍가도 O.S.T','강중 · 강여중 목관중주'],['The Entertainer','강중 · 강여중 현악기 전체'],
 ['뮤지컬 ‘시카고’ 중 We Both Reached for the Gun','강중 · 강여중 관악중주'],['캐리비언의 해적 OST','강중 · 강여중 관악중주'],['Last Carnival','피아노 3중주'],['Moon River','강중 · 강여중 첼로 중주'],
 ['STJEPAN SULEK의 Trombone Sonata Vox Gabrieli','트롬본 독주 - 전윤서'],['Astor Piazzolla의 Libertango','피아노 듀오 - 강화여중 박윤아 · 우도희'],['Why We Sing','강화연합오케스트라 + 합창'],['오페라의 유령','강화연합오케스트라 + 합창']];
+const D=[
+"조동화 시인의 시에 곡을 붙인 노래입니다. 나 하나의 작은 변화가 온 풀밭을 꽃밭으로 바꾼다는 마음을 담아 음악회의 문을 엽니다.",
+"피아노 한 대가 무대를 온전히 채우는 시간입니다. 연주자의 호흡과 손끝에 귀를 기울여 보세요.",
+"애니메이션 ‘쾌걸 근육맨 2세’의 국내판 오프닝곡입니다. 응원가로도 사랑받는 힘찬 멜로디를 목관의 음색으로 들려드립니다.",
+"스콧 조플린이 1902년에 발표한 래그타임의 대표곡입니다. 영화 ‘스팅’에 쓰이며 다시 널리 알려졌습니다. 통통 튀는 리듬을 현악기로 만나 보세요.",
+"변호사 빌리 플린이 기자회견장에서 록시를 인형처럼 조종하는 장면의 노래입니다. 점점 빨라지는 익살스러운 흐름이 매력입니다.",
+"2003년에 시작한 해적 영화 시리즈의 음악입니다. 거친 바다를 가르는 듯한 박진감을 관악기의 울림으로 전합니다.",
+"어쿠스틱 카페의 2003년 앨범에 실린 대표곡입니다. 축제가 끝나 가는 듯한 아쉬움과 애틋한 선율이 오래 남습니다.",
+"헨리 맨시니가 영화 ‘티파니에서 아침을’을 위해 쓴 노래입니다. 오드리 헵번이 창가에서 부르던 선율을 첼로의 따뜻한 소리로 듣습니다.",
+"크로아티아 작곡가 스테판 슐레크가 1973년에 쓴 트롬본 소나타입니다. 제목은 ‘가브리엘의 목소리’라는 뜻으로, 트롬본의 깊은 노래를 들을 수 있습니다.",
+"자유를 뜻하는 ‘리베르타드’와 ‘탱고’를 합친 제목입니다. 피아졸라의 강렬한 리듬을 두 연주자의 호흡으로 만납니다.",
+"우리는 왜 노래할까요? 함께 부르는 노래가 주는 기쁨과 위로를 오케스트라와 합창으로 전합니다.",
+"앤드루 로이드 웨버의 뮤지컬로, 1986년 런던에서 초연했습니다. 웅장한 선율을 오케스트라와 합창이 함께 들려드리며 음악회를 마무리합니다."
+];
 const SHORT=P.map(p=>p[0]);SHORT[4]='시카고 - We Both Reached for the Gun';SHORT[8]='Vox Gabrieli (트롬본 독주)';SHORT[9]='Libertango';
 const WHO={student:'학생',family:'학부모 · 가족',staff:'교직원',local:'지역 주민',etc:'기타'};
 const AGAIN={yes:'꼭 오고 싶어요',maybe:'시간이 되면 올게요',no:'잘 모르겠어요'};
 const LV=['매우 불만족','불만족','보통','만족','매우 만족'];
 const IT={song:'선곡과 구성',play:'연주',flow:'진행과 안내',seat:'좌석과 관람 환경'};
-$('plist').innerHTML=P.map(p=>`<li><b>${p[0]}</b><span>${p[1]}</span></li>`).join('');
+$('plist').innerHTML=P.map((p,i)=>`<li><b>${p[0]}</b><span>${p[1]}</span><p>${D[i]}</p></li>`).join('');
 
 const opt=(n,v,h,t='radio',a='')=>`<label><input type="${t}" name="${n}" value="${v}"${a}><span>${h}</span></label>`;
 const from=(o,n)=>`<div class="opts">${Object.entries(o).map(([k,v])=>opt(n,k,v)).join('')}</div>`;
@@ -191,7 +235,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();
   $('send').disabled=false;$('send').textContent='설문 제출하기'});
 
 /* 결과 */
-let pw='',timer=0;
+let pw='';
 const bars=(rows,max,f)=>{const hi=Math.max(...rows.map(r=>r[1]));return rows.map(([l,v])=>`<div class="bar${v&&v===hi?' hi':''}"><span>${l}</span><span>${f(v)}</span><i><u style="width:${max?v/max*100:0}%"></u></i></div>`).join('')};
 const draw=d=>{const n=+d.n,pc=v=>`${v}명 · ${Math.round(v/n*100)}%`,pick=o=>k=>+(o[k]||0);
   if(!n){$('out').innerHTML='<p style="padding:24px 0;font-size:18px">아직 제출된 설문이 없습니다. 첫 응답이 들어오면 여기에 표시됩니다.</p>';return}
@@ -210,10 +254,14 @@ $('pwf').addEventListener('submit',async e=>{e.preventDefault();pw=$('pw').value
   try{const r=await load();if(r.ok)$('pw').value='';else{pw='';$('perr').textContent=r.err==='wait'?'여러 번 틀려 잠시 막혔습니다. 10분 뒤 다시 시도해 주세요.':'비밀번호가 맞지 않습니다.'}}
   catch(x){pw='';$('perr').textContent='결과를 불러오지 못했습니다. 다시 눌러 주세요.'}
   $('pwb').disabled=false});
-const route=()=>{const r=location.hash==='#results';$('home').hidden=r;$('res').hidden=!r;clearInterval(timer);
-  if(r){scrollTo(0,0);if(pw)load().catch(()=>{});timer=setInterval(()=>{if(pw&&!document.hidden)load().catch(()=>{})},20000)}
-  else{const t=location.hash.length>1&&$(location.hash.slice(1));t?t.scrollIntoView():scrollTo(0,0)}};
-addEventListener('hashchange',route);route();
+setInterval(()=>{if(pw&&!document.hidden)load().catch(()=>{})},20000);
+/* 지금 보는 구역을 메뉴에 표시 */
+const links=[...document.querySelectorAll('nav a')],secs=links.map(l=>$(l.hash.slice(1)));
+const mark=()=>{let k=-1;secs.forEach((x,i)=>{if(x.getBoundingClientRect().top<innerHeight*.35)k=i});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=secs.length-1;
+  links.forEach((l,i)=>{l.classList.toggle('on',i===k);i===k?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')})};
+addEventListener('scroll',mark,{passive:true});mark();
+if(location.hash.length>1)$(location.hash.slice(1))?.scrollIntoView();
 }
 </script>
 </body>
