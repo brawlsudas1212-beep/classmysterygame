@@ -1515,6 +1515,41 @@ body.watchopen{overflow:hidden}
 .reclive .liverow div{flex:1;min-width:150px}.reclive small{display:block;color:#d5f5e2}
 .reclive button{width:auto;min-height:0;margin:0;padding:6px 12px;font-size:.85rem}
 @media (max-width: 560px) { .recrow button { padding: 8px 10px; font-size: .86rem; min-height: 0; } }
+/* ✨ 3D 화면 효과 (body.ui3d 일 때만) */
+:where(body.ui3d) button{box-shadow:inset 0 1px 0 #ffffff45,inset 0 -3px 0 #00000045,0 5px 0 #100b30,0 11px 18px #0007}
+:where(body.ui3d) button.sub{box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -3px 0 #0006,0 5px 0 #07081a,0 10px 16px #0006}
+body.ui3d button:where(:not(.gcard):not(.cfgsw)):not(:disabled):active{transform:translateY(4px);box-shadow:inset 0 2px 6px #0007,0 1px 0 #07081a}
+:where(body.ui3d) .card:where(:not(.role)){border-top-color:#ffffff40;border-bottom:4px solid #d4af3766}
+:where(body.ui3d) .chip{box-shadow:inset 0 1px 0 #ffffff2b,0 3px 0 #0008}
+body.ui3d h1{text-shadow:0 1px 0 color-mix(in srgb,var(--a) 62%,#000),0 2px 0 color-mix(in srgb,var(--a) 48%,#000),0 3px 0 color-mix(in srgb,var(--a) 34%,#000),0 4px 0 #1a1204,0 10px 18px #000c,0 0 18px color-mix(in srgb,var(--a) 40%,transparent)}
+body.ui3d .board.lobby .code,body.ui3d .qrov .code{text-shadow:0 1px 0 #cfc8f0,0 2px 0 #a89ede,0 3px 0 #8275c8,0 4px 0 #5f52b0,0 5px 0 #43379a,0 6px 0 #2d237c,0 14px 22px #000d,0 0 26px var(--a)}
+body.ui3d .gsel .gcards:not(.cf) button.gcard:hover{transform:perspective(900px) translateY(-6px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) scale(1.02)}
+/* 게임 고르기 회전 진열대 */
+.cfbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+body.ui3d .cfbar button{width:auto;min-height:0;margin:0;padding:8px 13px;font-size:.88rem;border-radius:999px}
+body.ui3d .cfbar .cfchip.sel{background:linear-gradient(180deg,#ffe27a,#d89b12);color:#3a2600;border-color:#fff3b0}
+.gsel.cfon{max-width:1280px;gap:12px;padding-bottom:16px}
+.gsel.cfon .ghead p{display:none}
+.gsel.cfon button.gcard.grand{margin:0;padding-top:8px;padding-bottom:8px}
+.gsel .gcards.cf{display:block;position:relative;height:clamp(370px,calc(100vh - 330px),520px);perspective:1500px;overflow:hidden;touch-action:pan-y;user-select:none}
+.gsel .gcards.cf button.gcard{position:absolute;left:50%;top:10px;bottom:16px;width:min(340px,70vw);height:auto;margin:0;display:flex;flex-direction:column;align-items:stretch;
+ transform:translateX(-50%) translateX(calc(var(--d,0)*80%)) translateZ(calc(var(--ad,0)*-240px)) rotateY(calc(var(--d,0)*-26deg)) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));
+ transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,filter .3s,box-shadow .3s;filter:brightness(.55)}
+.gsel .gcards.cf button.gcard.mid{filter:none;box-shadow:0 0 0 3px #ffd23f,0 6px 0 3px #6b4d06,0 22px 44px #000e}
+.gsel .gcards.cf button.gcard.far{opacity:0;pointer-events:none}
+.gsel .gcards.cf button.gcard:not(.mid) .gplay{visibility:hidden}
+.gsel .gcards.cf button.gcard .gart{flex:1 1 0;width:auto;height:auto;min-height:0;aspect-ratio:auto}
+.gsel .gcards.cf button.gcard .gbody{flex:none}
+.gsel .gcards.cf button.gcard .gplay{flex:none;min-width:0;margin:0 14px 14px}
+.gsel .gcards.cf .g3d img{position:absolute;inset:4% 0;height:92%}
+/* 폰 전광판 보기: 카드 뒤집듯 열리고 닫힘 */
+body.ui3d #watchov{animation:w3in .42s cubic-bezier(.2,.8,.2,1) both}
+body.ui3d #watchov.out{animation:w3out .24s ease-in both;pointer-events:none}
+@keyframes w3in{from{transform:perspective(1100px) rotateY(-88deg) scale(.86);opacity:.3}to{transform:perspective(1100px) rotateY(0) scale(1);opacity:1}}
+@keyframes w3out{to{transform:perspective(1100px) rotateY(88deg) scale(.86);opacity:0}}
+@media (prefers-reduced-motion:reduce){.gsel .gcards.cf button.gcard{transition:none}body.ui3d #watchov,body.ui3d #watchov.out{animation:none}}
+body.ui3d .cerhd h1,body.ui3d #guide h1{text-shadow:none}
+.gsel.cfon>[data-a=out]{align-self:center;width:auto;min-height:38px;margin:0;padding:6px 22px;font-size:.88rem}
 </style>
 </head>
 <body>
@@ -4511,7 +4546,7 @@ const Opts = (() => {
 const KEY = 'cm_set';
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const old = read('cm_vol');   // 예전 3단계 음악 버튼 값 이어받기
-const v = Object.assign({ narr: true, three: true, mvol: old === 2 || read('cm_mute') ? 0 : old === 1 ? 50 : 100 }, read(KEY) || {});
+const v = Object.assign({ narr: true, three: true, ui3d: true, cf: true, cfi: 0, mvol: old === 2 || read('cm_mute') ? 0 : old === 1 ? 50 : 100 }, read(KEY) || {});
 return { get: k => v[k], set(k, x) { v[k] = x; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} } };
 })();
 
@@ -4558,6 +4593,7 @@ function open(ctx) {
     <section><div class="cfgrow"><h3>🎙 해설 목소리</h3>${sw('narr', Opts.get('narr'))}</div><small>마피아 · 폭탄 돌리기 · 눈치게임 · 퀴즈 릴레이 진행 해설 + 룰 설명 음성</small>
       <div class="cfgrow"><select id="cfgVoice">${voiceOptions()}</select><button class="sub" data-c="test">🔈 소리 시험</button></div></section>
     <section><div class="cfgrow"><h3>🧊 3D 모드</h3>${sw('three', Opts.get('three'))}</div><small>경마·로켓 발사를 3D로 보여줘요. 화면이 버벅이면 끄세요(2D로 나와요).${gl ? '' : ' ⚠ 이 컴퓨터는 3D를 지원하지 않아 2D로 나와요.'}</small></section>
+    <section><div class="cfgrow"><h3>✨ 3D 화면 효과</h3>${sw('ui3d', Opts.get('ui3d'))}</div><small>게임 고르기 회전 진열대, 입체 버튼·카드예요. 끄면 예전 모양으로 돌아가요.</small></section>
     <section><div class="cfgrow"><h3>📼 게임 기록</h3><button class="sub" data-c="rec">기록 조회</button></div><small>지난 게임의 채팅·아이템·문제·답 기록을 보고 파일로 저장해요. 비밀번호가 필요해요.</small></section>
     <section><h3>📡 서버 상태</h3><dl>
       <dt>서버</dt><dd id="cfgNet">확인 중…</dd><dt>응답 속도</dt><dd id="cfgMs">–</dd><dt>평균</dt><dd id="cfgAvg">–</dd>
@@ -4566,7 +4602,7 @@ function open(ctx) {
   el.onclick = e => {
     if (e.target === el || e.target.closest('[data-c=x]')) return close();
     const s = e.target.closest('[data-sw]');
-    if (s) { const k = s.dataset.sw, on = !Opts.get(k); Opts.set(k, on); s.outerHTML = sw(k, on); if (k === 'narr' && !on) Narr.stop(); if (k === 'three' && on) Reveal.preload(); return; }
+    if (s) { const k = s.dataset.sw, on = !Opts.get(k); Opts.set(k, on); s.outerHTML = sw(k, on); if (k === 'narr' && !on) Narr.stop(); if (k === 'three' && on) Reveal.preload(); if (k === 'ui3d') UI3D.apply(); return; }
     if (e.target.closest('[data-c=test]')) { X.unlock?.(); Narr.test(); }
     if (e.target.closest('[data-c=rec]')) { close(); Rec.open(); }
   };
@@ -9042,6 +9078,92 @@ return { init, board, player, effects, stop, SONGS, beatAt, timeAt, firstBeat, p
 })();
 if (typeof ART3D !== 'undefined') ART3D.rhythm = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160"><defs><radialGradient id="g" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#ff8fd0"/><stop offset="1" stop-color="#5b2a9d"/></radialGradient></defs><rect width="200" height="160" rx="18" fill="url(#g)"/><g stroke="#2a1050" stroke-width="5" stroke-linejoin="round"><path d="M78 112V44l64-14v66" fill="none" stroke="#fff" stroke-width="11"/><ellipse cx="62" cy="114" rx="20" ry="15" fill="#ffe14d"/><ellipse cx="126" cy="98" rx="20" ry="15" fill="#4fe3c1"/></g><g fill="#fff"><circle cx="36" cy="38" r="5"/><circle cx="170" cy="56" r="7"/><circle cx="160" cy="130" r="4"/><circle cx="30" cy="92" r="3"/></g></svg>');
 </script>
+<script>/* ✨ 3D 화면 효과: 게임 고르기 회전 진열대 · 카드 기울임. CSS 변환만 써서 가볍고, ⚙ 설정에서 끌 수 있음 */
+const UI3D = (() => {
+'use strict';
+let box = null, bar = null, cards = [], i = 0, sx = null, swiped = false, wheelAt = 0, raf = 0;
+const on = () => !!Opts.get('ui3d');
+const spin = () => on() && !!Opts.get('cf');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const flat = c => { c.style.removeProperty('--tx'); c.style.removeProperty('--ty'); };
+function place() {
+  const n = cards.length;
+  cards.forEach((c, k) => {
+    let d = ((k - i) % n + n) % n; if (d > n / 2) d -= n;
+    // 끝에서 끝으로 넘어가는 카드는 화면을 가로지르지 않고 바로 자리를 옮김
+    const jump = c._d != null && Math.abs(d - c._d) > n / 2;
+    if (jump) { c.style.transition = 'opacity .3s'; setTimeout(() => { c.style.transition = ''; }, 60); }
+    c._d = d;
+    c.style.setProperty('--d', d); c.style.setProperty('--ad', Math.abs(d)); c.style.zIndex = String(10 - Math.abs(d));
+    c.classList.toggle('mid', d === 0); c.classList.toggle('far', Math.abs(d) > 2); c.tabIndex = d === 0 ? 0 : -1;
+  });
+  bar?.querySelectorAll('[data-go]').forEach(b => b.classList.toggle('sel', +b.dataset.go === i));
+}
+function go(k) {
+  if (!cards.length) return;
+  i = (k + cards.length) % cards.length; Opts.set('cfi', i); cards.forEach(flat); place();
+}
+function layout() {
+  if (!box?.isConnected) return;
+  const s = spin();
+  box.classList.toggle('cf', s); box.closest('.gsel').classList.toggle('cfon', s);
+  bar.hidden = !on();
+  bar.innerHTML = s
+    ? `<button type="button" class="sub" data-step="-1" aria-label="이전 게임">◀</button>${cards.map((c, k) => `<button type="button" class="sub cfchip" data-go="${k}">${esc(c.querySelector('.gname')?.textContent)}</button>`).join('')}<button type="button" class="sub" data-step="1" aria-label="다음 게임">▶</button><button type="button" class="sub cfview" data-view="grid">▦ 한눈에 보기</button>`
+    : '<button type="button" class="sub cfview" data-view="spin">🎡 3D로 넘겨보기</button>';
+  if (s) { cards.forEach(c => { c._d = null; }); place(); }
+  else cards.forEach(c => { flat(c); c.classList.remove('mid', 'far'); c.style.zIndex = ''; c.tabIndex = 0; });
+}
+/* 게임 고르기 화면이 그려질 때마다 호출 */
+function menu(root) {
+  box = root.querySelector('.gsel .gcards'); if (!box) return;
+  cards = [...box.querySelectorAll('.gcard')];
+  i = Math.min(cards.length - 1, Math.max(0, +Opts.get('cfi') || 0));
+  bar = document.createElement('div'); bar.className = 'cfbar'; box.after(bar);
+  bar.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.step) go(i + +b.dataset.step);
+    else if (b.dataset.go) go(+b.dataset.go);
+    else if (b.dataset.view) { Opts.set('cf', b.dataset.view === 'spin'); layout(); }
+  };
+  // 옆에 있는 카드를 누르면 가운데로, 가운데 카드를 누르면 시작
+  box.addEventListener('click', e => {
+    const c = e.target.closest('.gcard'); if (!c || !spin()) return;
+    const k = cards.indexOf(c);
+    if (swiped || k !== i) { e.preventDefault(); e.stopPropagation(); if (!swiped) go(k); swiped = false; }
+  }, true);
+  box.addEventListener('pointerdown', e => { sx = e.clientX; swiped = false; });
+  box.addEventListener('pointerup', e => { if (sx != null && spin() && Math.abs(e.clientX - sx) > 40) { swiped = true; go(i + (e.clientX < sx ? 1 : -1)); } sx = null; });
+  box.addEventListener('wheel', e => {
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (!spin() || Math.abs(d) < 8) return;
+    e.preventDefault();
+    if (Date.now() - wheelAt > 280) { wheelAt = Date.now(); go(i + Math.sign(d)); }
+  }, { passive: false });
+  layout();
+}
+function apply() { document.body.classList.toggle('ui3d', on()); layout(); }
+// 키보드·리모컨: ← → 로 고르고 Enter 로 시작
+document.addEventListener('keydown', e => {
+  if (!box?.isConnected || !spin() || document.querySelector('#cfg,#recov,.qrov') || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'PageUp' || e.key === 'PageDown') { e.preventDefault(); go(i + (e.key === 'ArrowLeft' || e.key === 'PageUp' ? -1 : 1)); cards[i].focus({ preventScroll: true }); }
+  else if (e.key === 'Enter' && document.activeElement === document.body) { e.preventDefault(); cards[i].click(); }
+});
+// 마우스를 따라 카드가 살짝 기울어짐
+document.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch' || raf || !on()) return;
+  const c = e.target.closest?.('.gcard:not(.grand)'); if (!c || (spin() && !c.classList.contains('mid'))) return;
+  const x = e.clientX, y = e.clientY;
+  raf = requestAnimationFrame(() => {
+    raf = 0; const r = c.getBoundingClientRect();
+    c.style.setProperty('--tx', `${((.5 - (y - r.top) / r.height) * 10).toFixed(1)}deg`); c.style.setProperty('--ty', `${(((x - r.left) / r.width - .5) * 12).toFixed(1)}deg`);
+  });
+}, { passive: true });
+document.addEventListener('pointerout', e => { const c = e.target.closest?.('.gcard'); if (c && !c.contains(e.relatedTarget)) flat(c); });
+document.body.classList.toggle('ui3d', on());
+return { menu, apply };
+})();
+</script>
 <script>/* 📺 폰에서 전광판 보기: 같은 페이지를 '보기 전용'(?watch=1)으로 띄워 화면에 맞게 줄여 보여 줌 */
 const Watch = (() => {
 'use strict';
@@ -9055,12 +9177,13 @@ function fit() {
   el.classList.toggle('rot', rot);
   f.style.transform = `translate(-50%,-50%) rotate(${rot ? 90 : 0}deg) scale(${s})`;
 }
-function close() {
+function close(now) {
   if (!el) return;
-  el.remove(); el = null; window.CM_WATCH = null; removeEventListener('resize', fit); document.body.classList.remove('watchopen');
+  const old = el; el = null; window.CM_WATCH = null; removeEventListener('resize', fit); document.body.classList.remove('watchopen');
+  if (now !== true && document.body.classList.contains('ui3d')) { old.classList.add('out'); setTimeout(() => old.remove(), 240); } else old.remove();   // 뒤집히며 닫힘
 }
 function open(code, token) {
-  close(); turn = null; window.CM_WATCH = { code, token };
+  close(true); turn = null; window.CM_WATCH = { code, token };
   el = document.createElement('div'); el.id = 'watchov';
   el.innerHTML = '<div class="whd"><b>📺 전광판</b><button type="button" data-w="turn">↻ 돌리기</button><button type="button" data-w="x">✖ 닫기</button></div><p class="wnote" hidden>🔔 내 화면이 바뀌었어요. 닫고 확인하세요!</p><div class="wstage"><iframe title="전광판 화면" tabindex="-1" scrolling="no"></iframe></div>';
   document.body.appendChild(el); document.body.classList.add('watchopen');
@@ -9946,6 +10069,7 @@ function hostSetup(step){
     rhythm: b => mk(b, 'rhythm'),
     auction: b => mk(b, 'auction')
   });
+  UI3D.menu(app);
 }
 function openBoard(code){
   session = {type:'host', token:session.token, code}; store.set('cm_host', {token:session.token, code});
