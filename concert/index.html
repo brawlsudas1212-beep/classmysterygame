@@ -115,6 +115,10 @@ nav a.on{color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
 .prog{padding:20px 10px}
 .prog .in{border:1px solid #f7b04a99;outline:1px solid #f7b04a40;outline-offset:-7px;padding:44px 22px}
 .prog h2{color:#fbd9c4}
+#extra>div{margin-top:26px;padding:24px 20px;border:1px solid var(--gold);border-radius:8px;background:radial-gradient(#f7b04a40,#f7b04a14);text-align:center}
+#extra b{font-size:26px;color:var(--gold);margin:2px 0 6px}
+.fx #extra>div{animation:reveal 1.400s cubic-bezier(.2,.7,.2,1) both}
+@keyframes reveal{from{opacity:0;transform:scale(.92);box-shadow:0 0 90px #f7b04a}to{box-shadow:0 0 0 #f7b04a00}}
 .prog ol{list-style:none;margin:20px 0 0;padding:0}
 .prog li{padding:13px 0;border-top:1px solid #ffffff30}
 .prog b{display:block;font:600 19px/1.45 var(--serif)}
@@ -122,7 +126,7 @@ nav a.on{color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
 .prog p{margin-top:5px}
 @media(min-width:760px){.prog{padding:44px 20px}.prog .in{max-width:960px;padding:56px 48px}.prog ol{columns:2;column-gap:48px}.prog li{break-inside:avoid}}
 </style>
-<section class="prog" id="program"><div class="in"><h2>프로그램과 곡 소개</h2><ol id="plist"></ol></div></section>
+<section class="prog" id="program"><div class="in"><h2>프로그램과 곡 소개</h2><ol id="plist"></ol><div id="extra" aria-live="polite"></div></div></section>
 
 <style>
 .gd{background:linear-gradient(#2b3a35,#23443d)}
@@ -171,7 +175,10 @@ textarea{min-height:120px;resize:vertical;display:block}
 <div id="qs"></div>
 <fieldset><label class="lab" for="msg">단원들에게 한마디<small>선택</small></label>
 <textarea id="msg" maxlength="300" placeholder="응원이나 바라는 점을 적어 주세요"></textarea>
-<p class="note"><span id="cnt">0</span>/300 · 적으신 글은 결과 화면에 이름 없이 표시됩니다.</p></fieldset>
+<p class="note"><span id="cnt">0</span>/300</p></fieldset>
+<fieldset><label class="lab" for="op">자유 의견<small>선택</small></label>
+<textarea id="op" maxlength="500" placeholder="공연에서 좋았던 점, 아쉬웠던 점, 다음에 듣고 싶은 곡 등 무엇이든 적어 주세요"></textarea>
+<p class="note"><span id="ocnt">0</span>/500 · 적으신 글은 결과 화면에 이름 없이 표시됩니다.</p></fieldset>
 <div class="send"><button class="btn" id="send">설문 제출하기</button><p class="err" id="ferr" role="alert"></p>
 <p class="note">이름과 연락처는 받지 않습니다. 중복 참여를 막기 위해 이 기기에 만든 임의 번호만 암호화해 저장합니다.</p></div>
 </form>
@@ -296,15 +303,25 @@ ls(dev);document.cookie=`${K}=${dev}; max-age=31536000; path=/classmysterygame/c
 const finish=t=>{$('form').hidden=true;$('done').hidden=false;$('doneText').textContent=t};
 rpc('wc_done',{p_device:dev}).then(d=>{if(d===true&&!$('form').hidden)finish('이미 참여하셨습니다. 소중한 의견 고맙습니다.')}).catch(()=>{});
 
+/* 서버가 시간에 맞춰 내려주는 추가 안내 */
+let xt=0;
+const extra=async()=>{if(SHORT.length>12||document.hidden)return;
+  try{const x=await rpc('wc_extra',{});if(!x||!x.t||SHORT.length>12)return;
+    SHORT.push(esc(x.t));clearInterval(xt);
+    $('extra').innerHTML=`<div><span>${esc(x.l)}</span><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div>`;
+    $('qs').querySelector('[name=best]').closest('.opts').insertAdjacentHTML('beforeend',opt('best',13,esc(x.t),'checkbox'));
+    if(pw)load().catch(()=>{})}catch(e){}};
+xt=setInterval(extra,60000);document.addEventListener('visibilitychange',extra);
+
 const form=$('form'),val=n=>form.querySelector(`[name=${n}]:checked`)?.value,best=()=>[...form.querySelectorAll('[name=best]:checked')];
 form.addEventListener('change',e=>{$('ferr').textContent='';
   if(e.target.name==='best'){const over=best().length>3;if(over)e.target.checked=false;$('bnote').textContent=over?'3개까지 고를 수 있습니다. 다른 곡을 먼저 해제해 주세요.':''}});
-$('msg').addEventListener('input',e=>$('cnt').textContent=e.target.value.length);
+for(const [i,c] of [['msg','cnt'],['op','ocnt']])$(i).addEventListener('input',e=>$(c).textContent=e.target.value.length);
 form.addEventListener('submit',async e=>{e.preventDefault();
   const b={};
   for(const [k,l] of [['who','어떤 자격으로 오셨는지'],['overall','전반적인 만족도'],...Object.entries(IT),['again','다음 공연 참석 여부']]){
     b[k]=val(k);if(!b[k]){$('ferr').textContent=`‘${l}’ 항목을 골라 주세요.`;const q=$('q-'+k);q.scrollIntoView({block:'center'});q.querySelector('input').focus({preventScroll:true});return}}
-  b.best=best().map(x=>+x.value);b.msg=$('msg').value;
+  b.best=best().map(x=>+x.value);b.msg=$('msg').value;b.op=$('op').value;
   $('send').disabled=true;$('send').textContent='제출하는 중';$('ferr').textContent='';
   try{const r=await rpc('wc_submit',{p_device:dev,p:b});
     if(r.ok||r.err==='dup'){if(r.ok)burst();finish(r.ok?'제출되었습니다. 소중한 의견 고맙습니다.':'이미 참여하셨습니다. 소중한 의견 고맙습니다.');$('survey').scrollIntoView()}
@@ -315,6 +332,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();
 /* 결과 */
 let pw='';
 const bars=(rows,max,f)=>{const hi=Math.max(...rows.map(r=>r[1]));return rows.map(([l,v])=>`<div class="bar${v&&v===hi?' hi':''}"><span>${l}</span><span>${f(v)}</span><i><u style="width:${max?v/max*100:0}%"></u></i></div>`).join('')};
+const list=(t,m)=>`<section style="border-top:1px solid var(--line);padding:20px 0 26px"><h3>${t}</h3>${m.length?`<ul class="msgs">${m.map(x=>`<li><small>${WHO[x.w]||''}</small>${esc(x.t)}</li>`).join('')}</ul>`:'<p>아직 남겨진 글이 없습니다.</p>'}</section>`;
 const draw=d=>{const n=+d.n,pc=v=>`${v}명 · ${Math.round(v/n*100)}%`,pick=o=>k=>+(o[k]||0);
   if(!n){$('out').innerHTML='<p style="padding:24px 0;font-size:18px">아직 제출된 설문이 없습니다. 첫 응답이 들어오면 여기에 표시됩니다.</p>';return}
   const D=pick(d.dist),W=pick(d.who),A=pick(d.again),B=pick(d.best);
@@ -324,7 +342,7 @@ const draw=d=>{const n=+d.n,pc=v=>`${v}명 · ${Math.round(v/n*100)}%`,pick=o=>k
 <section><h3>기억에 남는 무대</h3>${bars(SHORT.map((s,i)=>[s,B(i+1)]).sort((a,b)=>b[1]-a[1]),n,v=>v+'표')}</section>
 <div><section><h3>다음 공연에도 오시겠어요?</h3>${bars(Object.entries(AGAIN).map(([k,v])=>[v,A(k)]),n,pc)}</section>
 <section><h3>참여하신 분</h3>${bars(Object.entries(WHO).map(([k,v])=>[v,W(k)]),n,pc)}</section></div></div>
-<section style="border-top:1px solid var(--line);padding-top:20px"><h3>단원들에게 한마디</h3>${d.msgs.length?`<ul class="msgs">${d.msgs.map(m=>`<li><small>${WHO[m.w]||''}</small>${esc(m.t)}</li>`).join('')}</ul>`:'<p>아직 남겨진 글이 없습니다.</p>'}</section>
+${list('단원들에게 한마디',d.msgs)}${list('자유 의견',d.ops||[])}
 <p class="note">20초마다 새 응답을 불러옵니다.</p>`};
 const load=async()=>{const r=await rpc('wc_results',{p_pw:pw});if(r.ok){const first=$('out').hidden;$('out').classList.toggle('grow',first&&fxOn);draw(r);$('pwf').hidden=true;$('out').hidden=false}return r};
 $('pwf').addEventListener('submit',async e=>{e.preventDefault();pw=$('pw').value.trim();if(!pw){$('perr').textContent='비밀번호를 입력해 주세요.';return}
@@ -332,6 +350,7 @@ $('pwf').addEventListener('submit',async e=>{e.preventDefault();pw=$('pw').value
   try{const r=await load();if(r.ok)$('pw').value='';else{pw='';$('perr').textContent=r.err==='wait'?'여러 번 틀려 잠시 막혔습니다. 10분 뒤 다시 시도해 주세요.':'비밀번호가 맞지 않습니다.'}}
   catch(x){pw='';$('perr').textContent='결과를 불러오지 못했습니다. 다시 눌러 주세요.'}
   $('pwb').disabled=false});
+extra();
 setInterval(()=>{if(pw&&!document.hidden)load().catch(()=>{})},20000);
 /* 지금 보는 구역을 메뉴에 표시 */
 const links=[...document.querySelectorAll('nav a')],secs=links.map(l=>$(l.hash.slice(1)));
