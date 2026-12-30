@@ -115,9 +115,9 @@ nav a.on{color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
 .prog{padding:20px 10px}
 .prog .in{border:1px solid #f7b04a99;outline:1px solid #f7b04a40;outline-offset:-7px;padding:44px 22px}
 .prog h2{color:#fbd9c4}
-#extra>div{margin-top:26px;padding:24px 20px;border:1px solid var(--gold);border-radius:8px;background:radial-gradient(#f7b04a40,#f7b04a14);text-align:center}
-#extra b{font-size:26px;color:var(--gold);margin:2px 0 6px}
-.fx #extra>div{animation:reveal 1.400s cubic-bezier(.2,.7,.2,1) both}
+.bonus>div{margin-top:26px;padding:24px 20px;border:1px solid var(--gold);border-radius:8px;background:radial-gradient(#f7b04a40,#f7b04a14);text-align:center}
+.prog .bonus b{font-size:26px;color:var(--gold);margin:2px 0 6px}
+.fx .bonus>div{animation:reveal 1.400s cubic-bezier(.2,.7,.2,1) both}
 @keyframes reveal{from{opacity:0;transform:scale(.92);box-shadow:0 0 90px #f7b04a}to{box-shadow:0 0 0 #f7b04a00}}
 .prog ol{list-style:none;margin:20px 0 0;padding:0}
 .prog li{padding:13px 0;border-top:1px solid #ffffff30}
@@ -126,7 +126,7 @@ nav a.on{color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
 .prog p{margin-top:5px}
 @media(min-width:760px){.prog{padding:44px 20px}.prog .in{max-width:960px;padding:56px 48px}.prog ol{columns:2;column-gap:48px}.prog li{break-inside:avoid}}
 </style>
-<section class="prog" id="program"><div class="in"><h2>프로그램과 곡 소개</h2><ol id="plist"></ol><div id="extra" aria-live="polite"></div></div></section>
+<section class="prog" id="program"><div class="in"><h2>프로그램과 곡 소개</h2><div class="bonus" id="xfirst" aria-live="polite"></div><ol id="plist"></ol><div class="bonus" id="xlast" aria-live="polite"></div></div></section>
 
 <style>
 .gd{background:linear-gradient(#2b3a35,#23443d)}
@@ -222,7 +222,7 @@ const P=[['나하나 꽃피어','강화연합오케스트라'],['피아노 독�
 ['뮤지컬 ‘시카고’ 중 We Both Reached for the Gun','강중 · 강여중 관악중주'],['캐리비언의 해적 OST','강중 · 강여중 관악중주'],['Last Carnival','피아노 3중주'],['Moon River','강중 · 강여중 첼로 중주'],
 ['STJEPAN SULEK의 Trombone Sonata Vox Gabrieli','트롬본 독주 - 전윤서'],['Astor Piazzolla의 Libertango','피아노 듀오 - 강화여중 박윤아 · 우도희'],['Why We Sing','강화연합오케스트라 + 합창'],['오페라의 유령','강화연합오케스트라 + 합창']];
 const D=[
-"조동화 시인의 시에 곡을 붙인 노래입니다. 나 하나의 작은 변화가 온 풀밭을 꽃밭으로 바꾼다는 마음을 담아 음악회의 문을 엽니다.",
+"조동화 시인의 시에 곡을 붙인 노래입니다. 나 하나의 작은 변화가 온 풀밭을 꽃밭으로 바꾼다는 따뜻한 마음을 담았습니다.",
 "피아노 한 대가 무대를 온전히 채우는 시간입니다. 연주자의 호흡과 손끝에 귀를 기울여 보세요.",
 "애니메이션 ‘쾌걸 근육맨 2세’의 국내판 오프닝곡입니다. 응원가로도 사랑받는 힘찬 멜로디를 목관의 음색으로 들려드립니다.",
 "스콧 조플린이 1902년에 발표한 래그타임의 대표곡입니다. 영화 ‘스팅’에 쓰이며 다시 널리 알려졌습니다. 통통 튀는 리듬을 현악기로 만나 보세요.",
@@ -233,7 +233,7 @@ const D=[
 "크로아티아 작곡가 스테판 슐레크가 1973년에 쓴 트롬본 소나타입니다. 제목은 ‘가브리엘의 목소리’라는 뜻으로, 트롬본의 깊은 노래를 들을 수 있습니다.",
 "자유를 뜻하는 ‘리베르타드’와 ‘탱고’를 합친 제목입니다. 피아졸라의 강렬한 리듬을 두 연주자의 호흡으로 만납니다.",
 "우리는 왜 노래할까요? 함께 부르는 노래가 주는 기쁨과 위로를 오케스트라와 합창으로 전합니다.",
-"앤드루 로이드 웨버의 뮤지컬로, 1986년 런던에서 초연했습니다. 웅장한 선율을 오케스트라와 합창이 함께 들려드리며 음악회를 마무리합니다."
+"앤드루 로이드 웨버의 뮤지컬로, 1986년 런던에서 초연했습니다. 웅장한 선율을 오케스트라와 합창이 함께 들려드립니다."
 ];
 const SHORT=P.map(p=>p[0]);SHORT[4]='시카고 - We Both Reached for the Gun';SHORT[8]='Vox Gabrieli (트롬본 독주)';SHORT[9]='Libertango';
 const WHO={student:'학생',family:'학부모 · 가족',staff:'교직원',local:'지역 주민',etc:'기타'};
@@ -304,14 +304,15 @@ const finish=t=>{$('form').hidden=true;$('done').hidden=false;$('doneText').text
 rpc('wc_done',{p_device:dev}).then(d=>{if(d===true&&!$('form').hidden)finish('이미 참여하셨습니다. 소중한 의견 고맙습니다.')}).catch(()=>{});
 
 /* 서버가 시간에 맞춰 내려주는 추가 안내 */
-let xt=0;
-const extra=async()=>{if(SHORT.length>12||document.hidden)return;
-  try{const x=await rpc('wc_extra',{});if(!x||!x.t||SHORT.length>12)return;
-    SHORT.push(esc(x.t));clearInterval(xt);
-    $('extra').innerHTML=`<div><span>${esc(x.l)}</span><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div>`;
-    $('qs').querySelector('[name=best]').closest('.opts').insertAdjacentHTML('beforeend',opt('best',13,esc(x.t),'checkbox'));
-    if(pw)load().catch(()=>{})}catch(e){}};
-xt=setInterval(extra,60000);document.addEventListener('visibilitychange',extra);
+const EX=[];
+const extra=async()=>{if(document.hidden)return;
+  try{const xs=await rpc('wc_extras',{});let add=0;
+    for(const x of Array.isArray(xs)?xs:[]){const id=+x.id;if(!id||EX.some(e=>e[1]===id))continue;
+      EX.push([esc(x.t),id]);add=1;const first=x.p==='first';
+      $(first?'xfirst':'xlast').insertAdjacentHTML('beforeend',`<div><span>${esc(x.l)}</span><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div>`);
+      $('qs').querySelector('[name=best]').closest('.opts').insertAdjacentHTML(first?'afterbegin':'beforeend',opt('best',id,esc(x.t),'checkbox'))}
+    if(add&&pw)load().catch(()=>{})}catch(e){}};
+setInterval(extra,60000);document.addEventListener('visibilitychange',extra);
 
 const form=$('form'),val=n=>form.querySelector(`[name=${n}]:checked`)?.value,best=()=>[...form.querySelectorAll('[name=best]:checked')];
 form.addEventListener('change',e=>{$('ferr').textContent='';
@@ -339,7 +340,7 @@ const draw=d=>{const n=+d.n,pc=v=>`${v}명 · ${Math.round(v/n*100)}%`,pick=o=>k
   $('out').innerHTML=`<div class="top"><p><b>${(+d.avg.overall).toFixed(1)}</b>/ 5점 전반 만족도</p><p><b>${n}</b>명 참여</p></div>
 <div class="cols"><section><h3>전반 만족도 분포</h3>${bars([5,4,3,2,1].map(i=>[`${i}점 ${LV[i-1]}`,D(i)]),n,pc)}</section>
 <section><h3>항목별 평균</h3>${bars(Object.entries(IT).map(([k,v])=>[v,+d.avg[k]]),5,v=>v.toFixed(1)+'점')}</section>
-<section><h3>기억에 남는 무대</h3>${bars(SHORT.map((s,i)=>[s,B(i+1)]).sort((a,b)=>b[1]-a[1]),n,v=>v+'표')}</section>
+<section><h3>기억에 남는 무대</h3>${bars(SHORT.map((s,i)=>[s,B(i+1)]).concat(EX.map(([s,i])=>[s,B(i)])).sort((a,b)=>b[1]-a[1]),n,v=>v+'표')}</section>
 <div><section><h3>다음 공연에도 오시겠어요?</h3>${bars(Object.entries(AGAIN).map(([k,v])=>[v,A(k)]),n,pc)}</section>
 <section><h3>참여하신 분</h3>${bars(Object.entries(WHO).map(([k,v])=>[v,W(k)]),n,pc)}</section></div></div>
 ${list('단원들에게 한마디',d.msgs)}${list('자유 의견',d.ops||[])}
