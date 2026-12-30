@@ -204,6 +204,7 @@ h3{font-size:19px;margin:0 0 12px}
 </style>
 <section class="res" id="results"><div class="in"><h2>설문 결과</h2>
 <form class="pw" id="pwf"><p>오픈 비밀번호를 입력하면 결과가 열립니다.</p><label for="pw">오픈 비밀번호</label><input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" id="pwb">결과 열기</button><p class="err" id="perr" role="alert"></p></form>
+<div id="dl" style="margin:16px 0 26px" hidden><button class="btn" id="dlb" type="button">결과 엑셀 파일로 받기</button><p class="note" id="dlm" aria-live="polite">지금 화면의 결과가 저장됩니다. 카카오톡에서 열었다면 Chrome이나 Safari로 열어 받아 주세요.</p></div>
 <div id="out" hidden></div>
 </div></section>
 <footer style="background:#322c2c"><div class="in" style="padding-block:32px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between"><p><b>강화중 · 강화여중 연합오케스트라</b><br>주최 · 주관 강화중학교, 강화여자중학교<br>후원 강화군청, 인천광역시강화교육지원청</p><span style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn line" id="fxb" type="button">애니메이션 끄기</button><a class="btn line" href="#top">맨 위로</a></span></div></footer>
@@ -345,7 +346,32 @@ const draw=d=>{const n=+d.n,pc=v=>`${v}명 · ${Math.round(v/n*100)}%`,pick=o=>k
 <section><h3>참여하신 분</h3>${bars(Object.entries(WHO).map(([k,v])=>[v,W(k)]),n,pc)}</section></div></div>
 ${list('단원들에게 한마디',d.msgs)}${list('자유 의견',d.ops||[])}
 <p class="note">20초마다 새 응답을 불러옵니다.</p>`};
-const load=async()=>{const r=await rpc('wc_results',{p_pw:pw});if(r.ok){const first=$('out').hidden;$('out').classList.toggle('grow',first&&fxOn);draw(r);$('pwf').hidden=true;$('out').hidden=false}return r};
+/* 엑셀 저장: 결과를 연 사람만 라이브러리를 내려받는다 */
+let cur=null,libP=null;
+const lib=()=>libP||(libP=new Promise((ok,no)=>{const e=document.createElement('script');e.src='xlsx.mini.min.js';e.onload=ok;e.onerror=()=>{libP=null;e.remove();no()};document.head.append(e)}));
+const plain=t=>{const e=document.createElement('textarea');e.innerHTML=t;return e.value};
+const save=async()=>{const b=$('dlb');b.disabled=true;
+  try{await lib();const d=cur,n=+d.n,v=(o,k)=>+(o[k]||0),t=new Date(),z=x=>String(x).padStart(2,'0');
+    const day=`${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}`,hm=`${z(t.getHours())}:${z(t.getMinutes())}`;
+    const wb=XLSX.utils.book_new(),add=(name,rows,w,pct=[])=>{const s=XLSX.utils.aoa_to_sheet(rows);s['!cols']=w.map(wch=>({wch}));
+      for(const a of pct)if(s[a])s[a].z='0%';XLSX.utils.book_append_sheet(wb,s,name)};
+    const R=[['Winter Concert 만족도 설문 결과'],['저장 시각',`${day} ${hm}`],['참여 인원',n],['전반 만족도 평균 (5점 만점)',+d.avg.overall]],P2=[];
+    const sec=(h,rows)=>{R.push([],[h,'인원','비율']);for(const [l,c] of rows){R.push([l,c,c/n]);P2.push('C'+R.length)}};
+    sec('전반 만족도',[5,4,3,2,1].map(i=>[`${i}점 ${LV[i-1]}`,v(d.dist,i)]));
+    R.push([],['항목별 만족도','평균 (5점 만점)']);for(const [k,l] of Object.entries(IT))R.push([l,+d.avg[k]]);
+    sec('다음 공연 참석 의향',Object.entries(AGAIN).map(([k,l])=>[l,v(d.again,k)]));
+    sec('참여하신 분',Object.entries(WHO).map(([k,l])=>[l,v(d.who,k)]));
+    add('요약',R,[32,18,10],P2);
+    const S=SHORT.map((s,i)=>[s,v(d.best,i+1)]).concat(EX.map(([s,i])=>[plain(s),v(d.best,i)])).sort((a,b)=>b[1]-a[1]);
+    add('기억에 남는 무대',[['무대','득표'],...S],[44,10]);
+    const T=m=>m.length?m.map(x=>[WHO[x.w]||'',x.t]):[['','아직 남겨진 글이 없습니다.']];
+    add('단원들에게 한마디',[['참여자','내용'],...T(d.msgs)],[14,90]);
+    add('자유 의견',[['참여자','내용'],...T(d.ops||[])],[14,90]);
+    XLSX.writeFile(wb,`윈터콘서트_설문결과_${day}.xlsx`);$('dlm').textContent=`${n}명의 결과를 파일로 저장했습니다. 휴대폰의 다운로드 폴더를 확인해 주세요.`;
+  }catch(e){$('dlm').textContent='파일을 만들지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'}
+  b.disabled=false};
+$('dlb').addEventListener('click',save);
+const load=async()=>{const r=await rpc('wc_results',{p_pw:pw});if(r.ok){const first=$('out').hidden;$('out').classList.toggle('grow',first&&fxOn);draw(r);$('pwf').hidden=true;$('out').hidden=false;cur=r;$('dl').hidden=!+r.n;lib().catch(()=>{})}return r};
 $('pwf').addEventListener('submit',async e=>{e.preventDefault();pw=$('pw').value.trim();if(!pw){$('perr').textContent='비밀번호를 입력해 주세요.';return}
   $('pwb').disabled=true;$('perr').textContent='';
   try{const r=await load();if(r.ok)$('pw').value='';else{pw='';$('perr').textContent=r.err==='wait'?'여러 번 틀려 잠시 막혔습니다. 10분 뒤 다시 시도해 주세요.':'비밀번호가 맞지 않습니다.'}}
