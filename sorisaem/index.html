@@ -59,6 +59,13 @@ h1{font-size:clamp(72px,11vw,148px);line-height:.95}
 #big figure{flex:1;min-height:0;margin:0;display:grid;place-items:center;padding:12px}#big img{max-width:100%;max-height:calc(100dvh - 110px);object-fit:contain}
 </style>
 
+<style>
+body.ed main tx-{outline:2px dashed #e0517a;outline-offset:3px;cursor:pointer;background:#f9a9ba40;border-radius:2px}body.ed{padding-bottom:84px}
+#edb{position:fixed;inset:auto 0 0;z-index:9;background:#f9a9ba;color:#2a0b14;display:flex;justify-content:center;align-items:center;gap:12px;padding:11px 16px;font-weight:600;box-shadow:0 -2px 8px #0004}#edb[hidden]{display:none}#edb button{min-height:44px;padding:0 18px;border:0;border-radius:5px;background:#2a0b14;color:#fff;font-weight:600;flex:none}
+#edt{width:min(520px,calc(100% - 24px));height:fit-content;max-width:none;margin:auto;background:var(--glass);color:var(--ink);border-radius:8px}#edt::backdrop{background:#000a}#edt form{display:grid;gap:10px;padding:18px}#edt label{font:700 25px/1.2 Gaegu,"Noto Sans CJK KR",cursive}#edt textarea{font:inherit;font-size:16px;width:100%;min-height:86px;padding:10px;background:var(--tile);color:var(--ink);border:1.5px solid var(--line);border-radius:5px;resize:vertical}#edt .go{background:var(--wine);color:#fff;border-color:var(--wine)}#edn{font-size:14px;color:var(--soft);min-height:22px}
+</style>
+<div id="edb" hidden><span>바꿀 글자를 누르세요</span><button id="edx" type="button">끝내기</button></div>
+
 <main>
 
 <header class="hero"><div class="glass">
@@ -245,7 +252,7 @@ nav a[aria-current=true]{box-shadow:inset 0 -4px 0 #f9a9ba;font-weight:600}
 <div class="chat"><div class="ch"><b class="hand" style="font-size:24px">실시간 댓글</b><button id="adb" type="button">관리</button></div>
 <ul id="log" aria-live="polite"></ul>
 <form class="adm" id="adm" hidden autocomplete="off"><label>관리 코드<input id="acode" type="password" autocomplete="off"></label><div class="row"><button class="b" id="agot">확인</button></div>
-<div id="apan" hidden style="display:none;gap:8px"><label>공개 시각<input id="awhen" type="datetime-local"></label><div class="row"><button class="b" type="button" id="aset">저장</button><button class="b" type="button" id="aopen">댓글 멈추기</button></div></div></form>
+<div id="apan" hidden style="display:none;gap:8px"><label>공개 시각<input id="awhen" type="datetime-local"></label><div class="row"><button class="b" type="button" id="aset">저장</button><button class="b" type="button" id="aopen">댓글 멈추기</button><button class="b" type="button" id="aed">이름 바꾸기</button></div></div></form>
 <form id="say"><input id="nick" maxlength="10" placeholder="별명" aria-label="별명"><input id="body" maxlength="100" placeholder="댓글 쓰기" aria-label="댓글" autocomplete="off"><button class="b">보내기</button></form>
 <p id="note">별명으로 써 주세요. 전화번호와 링크는 보낼 수 없어요.</p></div></div></div></section>
 <div class="led"><p>타악기, 6학년</p></div>
@@ -268,10 +275,11 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
 .dc{display:flex;justify-content:center;gap:10px;padding:10px 10px 18px}.dc a{display:grid;place-items:center;text-decoration:none}.dc button,.dc a{background:none;border:1.5px solid #fff;color:#fff;border-radius:5px;min-height:44px;padding:0 18px}
 @media(max-width:620px){footer{grid-template-columns:minmax(0,1fr)}footer .ph{height:320px}}
 </style>
-<footer><button class="ph" data-k="door"><img loading="lazy" src="img/door.jpg" alt="복도에서 본 연습실 문"></button><div><h2>타악기 같이 나갑니다</h2><p>칠판 맨 왼쪽, 말풍선 안에 적혀 있던 한마디입니다. 졸업하고도 이 문을 기억할 소리샘 모두에게.</p><p style="font-size:14px">갑룡초등학교 오케스트라 소리샘을 기억하며 만든 개인 기념 페이지입니다. 학교 공식 사이트가 아니에요.</p><a href="#menu">메뉴판으로 돌아가기</a></div></footer>
+<footer><button class="ph" data-k="door"><img loading="lazy" src="img/door.jpg" alt="복도에서 본 연습실 문"></button><div><h2>타악기 같이 나갑니다</h2><p>칠판 맨 왼쪽, 말풍선 안에 적혀 있던 한마디입니다. 졸업하고도 이 문을 기억할 소리샘 모두에게.</p><p style="font-size:14px">갑룡초등학교 오케스트라 소리샘을 기억하며 만든 개인 기념 페이지입니다. 학교 공식 사이트가 아니에요.</p><a href="#menu">메뉴판으로 돌아가기</a><br><a href="#live" id="adf" style="display:inline-block;padding:12px 0;font-size:14px">관리</a></div></footer>
 </main>
 
 <dialog id="sheet" aria-labelledby="sht"><header><b id="sht"></b><button id="shc" type="button">닫기</button></header><div class="rx" id="shx"></div><ul id="shl" aria-live="polite"></ul><form id="shf"><input id="shk" maxlength="10" placeholder="별명" aria-label="별명"><input id="shb" maxlength="100" placeholder="댓글 쓰기" aria-label="댓글" autocomplete="off"><button class="b">보내기</button></form><p id="shn" aria-live="polite"></p></dialog>
+<dialog id="edt"><form><label for="edv">이름 바꾸기</label><textarea id="edv" maxlength="300"></textarea><div class="row"><button class="b go">저장</button><button class="b" type="button" id="edo">처음 이름으로</button><button class="b" type="button" id="edc">취소</button></div><p id="edn" aria-live="polite"></p></form></dialog>
 <dialog id="big" aria-label="게시판 사진"><figure><img alt=""></figure><div class="dc"><a id="bsv" download target="_blank" rel="noopener">저장</a><button id="bcl">닫기</button></div></dialog>
 <dialog id="dlg" aria-label="사진 크게 보기"><div class="reel" id="reel" tabindex="0"></div><div class="rx" id="prx"></div><div class="dc"><button id="prev">이전</button><button id="next">다음</button><a id="sav" download>저장</a><button id="shut">닫기</button></div></dialog>
 
@@ -373,9 +381,10 @@ const NV=[...document.querySelectorAll("nav a")],IN={room:0,menu:1,review:1,autu
 const dl=(src,name)=>{const a=document.createElement("a");a.className="dl";a.href=src;a.download=`소리샘 ${name.replace(/[^가-힣\w ~-]/g,"").trim()}.${src.split(".").pop()}`;a.textContent="내려받기";return a};
 document.querySelectorAll(".vids figure").forEach(f=>{const x=document.createElement("div");x.className="vx";x.append(dl(f.querySelector("video").getAttribute("src"),f.querySelector("b").textContent));f.append(x)});
 document.querySelectorAll(".rec audio").forEach((a,i)=>a.after(dl(a.getAttribute("src"),["11월 13일 녹음","12월 9일 녹음"][i])));
-const kd=()=>{$("kintex").querySelector(".dl")?.remove();const a=dl(`media/kintex${kn+1}.mp3`,`킨텍스 무대 녹음 ${kn+1}`);a.textContent="지금 고른 녹음 내려받기";kp.after(a)};kd();$("kl").addEventListener("click",kd);kp.addEventListener("play",kd);
+const kd=()=>{$("kintex").querySelector(".dl")?.remove();const a=dl(`media/kintex${kn+1}.mp3`,"킨텍스 "+$("kl").children[kn].querySelector("b").textContent);a.textContent="지금 고른 녹음 내려받기";kp.after(a)};kd();$("kl").addEventListener("click",kd);kp.addEventListener("play",kd);
 document.querySelector("#rewind video").after(dl("media/rewind.mp4","Rewind"));
 const ms=[...document.querySelectorAll("video,audio")];ms.forEach(m=>m.onplay=()=>{stop();ms.forEach(x=>x!==m&&x.pause())});
+window.ssPhoto=(k,t)=>{P[k]=t;const f=$("reel").children[K.indexOf(k)];if(f){f.querySelector("figcaption").textContent=t;f.querySelector("img").alt=t}};
 const reel=$("reel"),move=(i,b)=>reel.scrollTo({left:i*reel.clientWidth,behavior:b}),cur=()=>Math.round(reel.scrollLeft/reel.clientWidth),step=n=>move(Math.max(0,Math.min(K.length-1,cur()+n)),"smooth");
 document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{$("dlg").showModal();move(K.indexOf(b.dataset.k),"instant")});
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);const savs=()=>{const k=K[cur()];if(k){$("sav").href=`img/${k}.jpg`;if($("dlg").dataset.k!=k){$("dlg").dataset.k=k;document.dispatchEvent(new CustomEvent("photo",{detail:{k,t:P[k]}}))}$("sav").download=`소리샘 ${P[k].replace(/[^가-힣\w ~-]/g,"")}.jpg`}};reel.addEventListener("scroll",savs,{passive:true});$("dlg").addEventListener("focusin",savs);
@@ -485,7 +494,7 @@ $("mf").onsubmit=async e=>{e.preventDefault();const n=$("mk").value.trim(),t=$("
   const r=await rpc("ss_mem_post",{p_nick:n,p_body:t,p_photos:ids,p_who:who});if(r.err)MN(ERR[r.err]||"올리지 못했어요.");else{$("mb").value="";pk.forEach(f=>URL.revokeObjectURL(f.u));pk=[];thumbs();MN("붙였어요.");await beat()}
  }catch(x){MN("올리지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.")}go.disabled=false};
 
-async function beat(){if(pb){pl=0;return}pb=true;pl=Date.now();try{const d=await rpc("ss_pulse",{p_after:ca,p_hid:ch,p_ver:ver,p_mem:ma,p_who:who});pf=0;if(d.mine)my=new Set(d.mine);let ch2=first;if(d.likes){lk=d.likes;ver=d.ver;ch2=true}
+async function beat(){if(pb){pl=0;return}pb=true;pl=Date.now();try{const d=await rpc("ss_pulse",{p_after:ca,p_hid:ch,p_ver:ver,p_mem:ma,p_who:who});pf=0;if(d.mine)my=new Set(d.mine);let ch2=first;if(d.texts)texts(d.texts);if(d.likes){lk=d.likes;ver=d.ver;ch2=true}
  d.rows.forEach(m=>{const a=cm[m.s]??=[];if(!a.some(x=>x.id==m.id))a.push(m);ca=Math.max(ca,m.id);ch2=true});d.mem.forEach(m=>{card(m);ma=Math.max(ma,m.id);ch2=true});
  d.gone.forEach(drop);d.mgone.forEach(i=>{$("m"+i)?.remove()});if(d.gone.length||d.mgone.length){ch2=true;$("wn").hidden=!!$("wl").querySelector(".card")}ch=Math.max(ch,d.hid);
  if(code)document.querySelectorAll(".card[data-ad]").forEach(c=>{delete c.dataset.ad;c.querySelector(".by").append(rm(c._m.id,true,()=>gone(c._m)))});
@@ -493,6 +502,29 @@ async function beat(){if(pb){pl=0;return}pb=true;pl=Date.now();try{const d=await
 ["pointerdown","scroll","keydown"].forEach(n=>addEventListener(n,()=>{act=Date.now()},{passive:true}));
 setInterval(()=>{if(document.hidden)return;const t=Date.now();if(t-pl>=(pf>1?20000:t-act>180000?12000:2500))beat()},400);
 setInterval(()=>document.querySelectorAll(".card time").forEach(t=>t.textContent=when(t.dataset.at)),60000);
+// 관리: 이름 바꾸기
+const TXT=[],hash=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+{const skip="script,style,form,nav,.rx,.vx,.dl,.tab,.rh>div,#tiles,.slip,.chat,#scr,#after,#bst,#wl,#adf,.link,svg,select,.st,[role=img]",w=document.createTreeWalker(document.querySelector("main"),NodeFilter.SHOW_TEXT),all=[],seen={};
+ while(w.nextNode()){const n=w.currentNode;if(n.nodeValue.trim()&&!n.parentElement.closest(skip))all.push(n)}
+ all.forEach(n=>{const e=document.createElement("tx-"),p=n.parentElement,def=n.nodeValue.trim(),f=p.closest(".pol figure"),v=p.closest(".vids figure"),kb=p.closest("#kl button"),o={e,def};
+  if(f){o.p=f.querySelector(".ph").dataset.k;o.key="p-"+o.p}else if(v&&p.tagName=="B"){o.v=v;o.key="v-"+v.querySelector("video").getAttribute("src").match(/(\w+)\.mp4/)[1]}else if(kb&&p.tagName=="B")o.key="k-"+(+kb.dataset.n+1);
+  else{const b=(p.closest("main>section")?.id||"etc")+"."+hash(def);seen[b]=(seen[b]||0)+1;o.key=b+(seen[b]>1?"-"+seen[b]:"");if(p.tagName=="H2")o.h=p.closest("main>section")?.id}
+  n.replaceWith(e);e.textContent=def;e._o=o;TXT.push(o)})}
+let tx={};
+function texts(d){tx=d;TXT.forEach(o=>{const t=d[o.key]||o.def;if(o.e.textContent===t)return;o.e.textContent=t;
+  if(o.p){ssPhoto(o.p,t);o.e.closest("figure").querySelector("img").alt=t}
+  if(o.v){const b=bars.find(x=>x.spot==o.key),a=o.v.querySelector(".dl");if(b)b.title=t;if(a)a.download="소리샘 "+t.replace(/[^가-힣\w ~-]/g,"").trim()+".mp4"}
+  if(o.h&&TT[o.h]&&o.e.parentNode==$(o.h).querySelector("h2")){const b=bars.find(x=>x.spot==o.h);if(b)b.title=t}});
+ mem.set("ss_text",JSON.stringify(d))}
+try{texts(JSON.parse(mem.get("ss_text")||"{}"))}catch(e){}
+let eo=null;const edit=on=>{document.body.classList.toggle("ed",on);$("edb").hidden=!on};
+$("aed").onclick=()=>{edit(true);note("이름 바꾸기가 켜졌어요. 사이트를 돌아다니며 바꿀 글자를 누르세요.")};$("edx").onclick=()=>edit(false);
+$("adf").onclick=()=>{$("adm").hidden=false};
+document.addEventListener("click",e=>{if(!document.body.classList.contains("ed"))return;const t=e.target.closest("main tx-");if(!t)return;e.preventDefault();e.stopPropagation();eo=t._o;$("edv").value=t.textContent;$("edn").textContent=tx[eo.key]?"처음 이름: "+eo.def:"";$("edo").hidden=!tx[eo.key];$("edt").showModal();$("edv").focus();$("edv").select()},true);
+$("edc").onclick=()=>$("edt").close();
+async function put1(val){$("edn").textContent="저장하는 중";const r=await rpc("ss_admin",{p_code:code,p_do:"text",p_arg:{key:eo.key,val}}).catch(()=>({}));if(!r.ok){$("edn").textContent=r.err=="code"?"관리 코드를 다시 넣어 주세요.":"저장하지 못했어요. 다시 눌러 주세요.";return}const d={...tx};val?d[eo.key]=val:delete d[eo.key];texts(d);$("edt").close();beat()}
+$("edt").querySelector("form").onsubmit=e=>{e.preventDefault();const v=$("edv").value.replace(/\s+/g," ").trim();if(!v){$("edn").textContent="이름을 적어 주세요.";return}put1(v==eo.def?"":v)};$("edo").onclick=()=>put1("");
+
 beat();pull();loop();
 }
 </script></body></html>
