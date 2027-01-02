@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset="utf-8"><title>점검</title><pre id="o">시작</pre><script>
+const AN="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ3c2JhdnBybWl6bnJqZ3Jmd3ZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMTczNzEsImV4cCI6MjExMzg5MzM3MX0.s3WapJ5Hi1JqcI4UHVezKNhIZT2LE2D0--uZ1yZhoa8",U="https://bwsbavprmiznrjgrfwvf.supabase.co/",who="selftest"+Math.random().toString(16).slice(2),log=(...a)=>o.textContent+="\n"+a.map(x=>typeof x=="string"?x:JSON.stringify(x)).join(" ");
+const rpc=async(f,b)=>{const r=await fetch(U+"rest/v1/rpc/"+f,{method:"POST",headers:{apikey:"sb_publishable_aGHcKdnANyCPaRr9tiS8yQ_MEonWv6q","Content-Type":"application/json"},body:JSON.stringify(b)});return r.ok?r.json():{http:r.status,t:await r.text()}};
+(async()=>{const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").fillRect(0,0,64,64);const b=await new Promise(y=>c.toBlob(y,"image/jpeg"));
+const put=n=>fetch(U+"storage/v1/object/ss-mem/"+n,{method:"POST",headers:{apikey:AN,Authorization:"Bearer "+AN,"Content-Type":"image/jpeg"},body:b}).then(r=>r.status);
+const t=await rpc("ss_mem_ticket",{p_who:who,p_n:1});log("표",Object.keys(t));const id=t.ids[0];log("업로드",await put(id+".jpg"),await put(id+"-s.jpg"));log("표 없는 업로드(막혀야 함)",await put("zzz.jpg"));
+const p=await rpc("ss_mem_post",{p_nick:"점검",p_body:"",p_photos:[id],p_who:who});log("글",p);log("공개 사진",(await fetch(U+"storage/v1/object/public/ss-mem/"+id+".jpg")).status);
+log("보임",(await rpc("ss_pulse",{p_who:who})).mem.filter(m=>m.id==p.id));
+log("반응",await rpc("ss_like_set",{p_spot:"m-"+p.id,p_kind:0,p_on:true,p_who:who}),await rpc("ss_like_set",{p_spot:"m-"+p.id,p_kind:0,p_on:false,p_who:who}));
+const s=await rpc("ss_say",{p_nick:"점검",p_body:"확인",p_who:who,p_spot:"m-"+p.id});log("댓글",s,await rpc("ss_undo",{p_id:s.id,p_who:who}));
+log("상영관",await rpc("ss_burst_add",{p_n:[0,0,0,0,0],p_who:who}),(await rpc("ss_feed",{})).burst);
+log("남의 글 지우기(실패해야 함)",await rpc("ss_undo",{p_id:p.id,p_who:who+"x",p_mem:true}));log("내 글 지우기",await rpc("ss_undo",{p_id:p.id,p_who:who,p_mem:true}));
+const d=await fetch(U+"storage/v1/object/ss-mem",{method:"DELETE",headers:{apikey:AN,Authorization:"Bearer "+AN,"Content-Type":"application/json"},body:JSON.stringify({prefixes:[id+".jpg",id+"-s.jpg"]})});log("사진 파일 삭제",d.status,(await d.json()).length);log("끝")})().catch(e=>log("오류",String(e)))</script>
