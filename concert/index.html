@@ -99,7 +99,7 @@ nav a.on{color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
 .fx .signs svg{animation:float 5s ease-in-out infinite}.fx .signs li:nth-child(2) svg{animation-delay:-1.700s}.fx .signs li:nth-child(3) svg{animation-delay:-3.300s}
 @media(min-width:760px){.about .in{max-width:900px}.signs{grid-template-columns:repeat(3,1fr)}.signs li{display:block}.signs svg{margin-bottom:8px}}
 </style>
-<nav aria-label="페이지 안 이동"><div><a href="#about">소개</a><a href="#program">프로그램</a><a href="#guide">관람 안내</a><a href="#survey">설문</a><a href="#results">결과</a></div></nav>
+<nav aria-label="페이지 안 이동"><div><a href="#about">소개</a><a href="#video">영상</a><a href="#program">프로그램</a><a href="#guide">관람 안내</a><a href="#survey">설문</a><a href="#results">결과</a></div></nav>
 <section class="about" id="about"><div class="in"><h2>공연 소개</h2>
 <p class="lead">한 해의 마지막 언덕길까지 힘차게 달려왔습니다.</p>
 <p>강화중학교와 강화여자중학교 학생들이 연합 오케스트라로 모여 한 해를 마무리하는 겨울 음악회를 엽니다. 관악, 목관, 현악, 첼로 중주와 피아노, 트롬본 독주까지 단원들이 저마다의 소리로 무대를 채우고, 마지막에는 오케스트라와 합창이 함께합니다.</p>
@@ -133,9 +133,34 @@ nav a.on{color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
 <div class="row"><figure><img src="conductor.jpg" width="1200" height="1600" loading="lazy" alt="조명 아래 지휘자의 뒷모습과 연주하는 단원들을 담은 흑백 사진"></figure>
 <div class="tkt"><img src="ticket-2026.jpg" width="700" height="1700" loading="lazy" alt="2026년 12월 30일 Winter Concert 초대권"><button class="btn line" id="lastb" type="button" aria-haspopup="dialog">작년 티켓 보기</button></div></div>
 </div></section>
+<style>
+.vid{background:linear-gradient(#15231f,#1d2f2a)}
+.vid .in{max-width:960px}
+#player{position:relative;aspect-ratio:16/9;margin-top:20px;border-radius:8px;overflow:hidden;background:#000;border:1px solid #f7b04a80}
+#player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#player button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none}
+#player img{width:100%;height:100%;object-fit:cover;display:block}
+#player button::after{content:"";position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;border-radius:50%;background:#f7b04a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76'%3E%3Cpath fill='%23231a0c' d='M30 23l25 15-25 15z'/%3E%3C/svg%3E");box-shadow:0 6px 30px #000a;transition:transform .2s}
+#player button:hover::after{transform:scale(1.08)}
+#now{margin:12px 0 20px;font-weight:500}
+#vlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#vlist button{width:100%;display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;text-align:left;padding:8px;border:1px solid var(--line);border-radius:8px;background:#00000038}
+#vlist button[aria-current]{border-color:var(--gold);background:#f7b04a24}
+#vlist img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:5px;display:block}
+#vlist small{display:block;font-size:14px;color:var(--soft)}
+@media(min-width:760px){#vlist{grid-template-columns:1fr 1fr}}
+.vmore{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.see{margin-top:8px;min-height:44px;padding:6px 16px;border:1px solid #fbd9c4;border-radius:8px;background:none;color:#fbd9c4;font-size:15px}
+</style>
+<section class="vid" id="video"><div class="in"><h2>연습과 공연 영상</h2>
+<p>Winter Concert 무대에 오르기까지의 리허설과 여름 캠프, 작년 공연을 영상으로 만나 보세요.</p>
+<div id="player"></div><p id="now" aria-live="polite"></p>
+<ul id="vlist"></ul>
+<div class="vmore"><a class="btn line" href="https://www.youtube.com/playlist?list=PLwsG-5uCa0ZG-uAA4OivOzJWzyiUSefhr" target="_blank" rel="noopener">유튜브에서 전체 영상 보기</a><small class="note" style="margin:0">영상 춤추는고양이 (Dancing Cat)</small></div>
+</div></section>
 <dialog id="last" aria-labelledby="lastt"><h3 id="lastt">작년 Winter Concert 티켓</h3>
 <img src="ticket-2025.jpg" width="700" height="1700" loading="lazy" alt="트리 그림이 있는 2026년 1월 2일 Winter Concert 티켓">
-<p>2026년 1월 2일 금요일 오후 5시<br>강화중학교 어울림관</p><button class="btn" id="lastc" type="button">닫기</button></dialog>
+<p>2026년 1월 2일 금요일 오후 5시<br>강화중학교 어울림관</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button class="btn line" id="lastv" type="button">공연 영상</button><button class="btn" id="lastc" type="button">닫기</button></div></dialog>
 
 <style>
 .prog{background:linear-gradient(#6c2a2d,#482426)}
@@ -268,7 +293,17 @@ const WHO={student:'학생',family:'학부모 · 가족',staff:'교직원',local
 const AGAIN={yes:'꼭 오고 싶어요',maybe:'시간이 되면 올게요',no:'잘 모르겠어요'};
 const LV=['매우 불만족','불만족','보통','만족','매우 만족'];
 const IT={song:'선곡과 구성',play:'연주',flow:'진행과 안내',seat:'좌석과 관람 환경'};
-$('plist').innerHTML=P.map((p,i)=>`<li><b>${p[0]}</b><span>${p[1]}</span><p>${D[i]}</p></li>`).join('');
+/* 영상: 누르기 전에는 유튜브를 불러오지 않는다 */
+const V=[['ICDH3_N65Qo','2026 하계 슈퍼캠프','8:00'],['Wf02Y7RwKzM','‘나 하나 꽃 피어’ 리허설 스케치','4:31'],['HtuTNFr8oG8','‘마이클 잭슨 히트 믹스’ 리허설 스케치','3:11'],['HcCRi9JzJFA','‘오페라의 유령’ 리허설 스케치','2:55'],['tC8UNRqs3sc','작년 Winter Concert (2026년 1월 2일)','13:27'],['LK9WdIN0sjo','2025 여름 슈퍼캠프','7:22']];
+const thumb=(v,q)=>`https://i.ytimg.com/vi/${v}/${q}.jpg`;
+const see=i=>i===undefined?'':`<button class="see" type="button" data-v="${i}">리허설 영상 보기</button>`;
+const cue=(i,go)=>{const [v,t]=V[i];
+  $('player').innerHTML=go?`<iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&rel=0&list=PLwsG-5uCa0ZG-uAA4OivOzJWzyiUSefhr" title="${t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<button type="button" data-v="${i}" aria-label="${t} 재생"><img src="${thumb(v,'hqdefault')}" alt=""></button>`;
+  $('now').textContent=t;[...$('vlist').children].forEach((l,k)=>k===i?l.firstChild.setAttribute('aria-current','true'):l.firstChild.removeAttribute('aria-current'))};
+$('vlist').innerHTML=V.map(([v,t,d],i)=>`<li><button type="button" data-v="${i}"><img src="${thumb(v,'mqdefault')}" alt="" loading="lazy"><span>${t}<small>${d}</small></span></button></li>`).join('');
+cue(0);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;cue(+b.dataset.v,true);if(!b.closest('#player'))$('player').scrollIntoView({block:'center'})});
+$('plist').innerHTML=P.map((p,i)=>`<li><b>${p[0]}</b><span>${p[1]}</span><p>${D[i]}</p>${see({0:1,11:3}[i])}</li>`).join('');
 
 /* ===== 연말 애니메이션 ===== */
 const root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -300,7 +335,7 @@ const frame=t=>{raf=0;const dt=Math.min(.05,(t-last)/1000||0);last=t;const ds=sc
 const run=()=>{if(!raf&&fxOn&&!document.hidden&&(vis||sparks.length||cv.style.opacity!=='0'))raf=requestAnimationFrame(frame)};
 /* 설문을 고르는 동안에는 눈을 걷는다 */
 const mood=()=>{const m=innerHeight*.5,at=i=>{const b=$(i).getBoundingClientRect();return b.top<m&&b.bottom>m};
-  const o=sparks.length?1:at('survey')?0:scrollY<innerHeight*.6?1:.55;vis=o?1:0;cv.style.opacity=o;run()};
+  const o=sparks.length?1:at('survey')||at('video')?0:scrollY<innerHeight*.6?1:.55;vis=o?1:0;cv.style.opacity=o;run()};
 const burst=()=>{if(!fxOn)return;for(const [x,a] of [[0,-1.05],[W,-2.09]])for(let i=0;i<70;i++){const q=a+(Math.random()-.5)*.8,v=260+Math.random()*460;sparks.push({x,y:H*.8,vx:Math.cos(q)*v,vy:Math.sin(q)*v,r:2+Math.random()*5,l:1.4+Math.random()*1.8,p:Math.random()*6,w:Math.random()<.25})}
   mood();setTimeout(()=>{sparks=[];mood()},3400)};
 /* 스크롤 등장 */
@@ -337,7 +372,7 @@ const extra=async()=>{if(document.hidden)return;
   try{const xs=await rpc('wc_extras',{});let add=0;
     for(const x of Array.isArray(xs)?xs:[]){const id=+x.id;if(!id||EX.some(e=>e[1]===id))continue;
       EX.push([esc(x.t),id]);add=1;const first=x.p==='first';
-      $(first?'xfirst':'xlast').insertAdjacentHTML('beforeend',`<div><span>${esc(x.l)}</span><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div>`);
+      $(first?'xfirst':'xlast').insertAdjacentHTML('beforeend',`<div><span>${esc(x.l)}</span><b>${esc(x.t)}</b><p>${esc(x.d)}</p>${see({13:2}[id])}</div>`);
       $('qs').querySelector('[name=best]').closest('.opts').insertAdjacentHTML(first?'afterbegin':'beforeend',opt('best',id,esc(x.t),'checkbox'))}
     if(add&&pw)load().catch(()=>{})}catch(e){}};
 setInterval(extra,60000);document.addEventListener('visibilitychange',extra);
@@ -399,7 +434,7 @@ const save=async()=>{const b=$('dlb');b.disabled=true;
   b.disabled=false};
 $('dlb').addEventListener('click',save);
 /* 작년 티켓 창 */
-const tk=$('last');$('lastb').addEventListener('click',()=>tk.showModal());$('lastc').addEventListener('click',()=>tk.close());
+const tk=$('last');$('lastb').addEventListener('click',()=>tk.showModal());$('lastc').addEventListener('click',()=>tk.close());$('lastv').addEventListener('click',()=>{tk.close();cue(4,true);$('player').scrollIntoView({block:'center'})});
 tk.addEventListener('click',e=>{if(e.target===tk){const b=tk.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)tk.close()}});
 const load=async()=>{const r=await rpc('wc_results',{p_pw:pw});if(r.ok){const first=$('out').hidden;$('out').classList.toggle('grow',first&&fxOn);draw(r);$('pwf').hidden=true;$('out').hidden=false;cur=r;$('dl').hidden=!+r.n;lib().catch(()=>{})}return r};
 $('pwf').addEventListener('submit',async e=>{e.preventDefault();pw=$('pw').value.trim();if(!pw){$('perr').textContent='비밀번호를 입력해 주세요.';return}
