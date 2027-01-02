@@ -116,12 +116,13 @@ h1{font-size:clamp(72px,11vw,148px);line-height:.95}
 <style>
 #stage{padding-top:0}.ban{position:relative}.ban .ph{height:clamp(300px,44vw,560px)}.ban .ph img{object-position:80% 100%}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);margin-top:36px}.two p{margin:10px 0 18px}.two .ph{aspect-ratio:4/3;margin-top:20px}
+.two .reg{background:var(--tile);border:2.5px solid var(--ink);padding:16px 18px 6px}.reg b{display:block;font:700 25px/1.2 Gaegu,"Noto Sans CJK KR",cursive}.reg span{display:block;font-size:15px;color:var(--soft);margin-bottom:10px}
 .day{list-style:none;margin:0;padding:0}.day li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1.5px solid var(--line)}.day b{font:700 21px/1.35 Gaegu,"Noto Sans CJK KR",cursive;color:var(--pinkd)}.day .now{background:var(--wine);color:#fff;margin-inline:-12px;padding-inline:12px}.day .now b{color:#fff}
 .sl{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}.sl li{font:700 23px/1.2 Gaegu,"Noto Sans CJK KR",cursive;border:2px solid var(--ink);border-radius:5px;padding:7px 12px}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="stage"><div class="in"><div class="ban"><button class="ph" data-k="banner"><img loading="lazy" src="img/banner.jpg" alt="파란 하늘 아래 정문에 걸린 제11회 정기연주회 현수막"></button></div>
-<div class="two"><div><h2>12월 27일, 제11회 정기연주회</h2><p>오후 1시부터 2시까지, 새오름관. 정문에는 현수막이 걸렸고, 리뷰로 가득하던 칠판에는 커다란 글씨가 더해졌습니다. “오늘 정기연주회”.</p><button class="ph" data-k="review4"><img loading="lazy" src="img/review4.jpg" alt="오늘 정기연주회라고 적힌 칠판"></button></div>
+<div class="two"><div><h2>12월 27일, 제11회 정기연주회</h2><p>오후 1시부터 2시까지, 새오름관. 정문에는 현수막이 걸렸고, 리뷰로 가득하던 칠판에는 커다란 글씨가 더해졌습니다. “오늘 정기연주회”.</p><div class="reg"><b>그날의 연주</b><span>객석에서 담은 소리, 4분 10초</span><audio controls preload="none" src="media/regular.mp3"></audio><a class="dl" href="media/regular.mp3" download="소리샘 정기연주회 녹음.mp3">내려받기</a></div><button class="ph" data-k="review4"><img loading="lazy" src="img/review4.jpg" alt="오늘 정기연주회라고 적힌 칠판"></button></div>
 <div><h2>12월 13일, 킨텍스</h2><p>칠판에 적혀 있던 그날의 시간표와 연주 순서입니다.</p>
 <ol class="day"><li><b>8:20</b>악기 운반</li><li><b>9:00</b>킨텍스로 이동, 갑룡공원에서 버스 탑승</li><li><b>10:00</b>박람회 관람</li><li><b>11:30</b>대기실에서 점심</li><li><b>12:30</b>리허설</li><li class="now"><b>1:00</b>공연</li><li><b>1:30</b>정리 및 악기 운반</li><li><b>2:00</b>학교로 이동</li></ol>
 <ul class="sl" style="margin-top:20px"><li>위풍당당</li><li>코난</li><li>다뉴브 왈츠</li><li>디즈니</li><li>크리스마스 페스티벌</li></ul></div></div>
@@ -140,17 +141,23 @@ h1{font-size:clamp(72px,11vw,148px);line-height:.95}
 #songs .pg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,4vw,48px);margin-top:48px;align-items:center}.pg .ph{max-height:520px}.pg p{margin:8px 0 14px;color:#f3cfd7}.pg dl{display:grid;grid-template-columns:84px minmax(0,1fr);margin:0}.pg dt,.pg dd{margin:0;padding:12px 0;border-top:1.5px solid #ffffff4d}.pg dt{font:700 24px/1.3 Gaegu,"Noto Sans CJK KR",cursive;color:#f9a9ba}.pg dd{font-size:18px}
 @media(max-width:700px){#songs .pg{grid-template-columns:minmax(0,1fr)}.pg .ph{max-height:360px}}
 .rec{background:var(--tile);border:2.5px solid var(--ink);padding:20px;margin-bottom:18px}.rec p{margin:4px 0 14px;color:var(--soft)}audio{width:100%;display:block}
-.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.vids figure{margin:0}.vids video{display:block;width:100%;aspect-ratio:9/16;background:#000;border-radius:4px;object-fit:contain}.vids figcaption{padding-top:8px;font-size:15px}.vids b{display:block;font:700 23px/1.2 Gaegu,"Noto Sans CJK KR",cursive}
-@media(max-width:760px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.vids.wd{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:34px}.vids.wd video{aspect-ratio:16/9}.vids figure{margin:0}.vids video{display:block;width:100%;aspect-ratio:9/16;background:#000;border-radius:4px;object-fit:contain}.vids figcaption{padding-top:8px;font-size:15px}.vids b{display:block;font:700 23px/1.2 Gaegu,"Noto Sans CJK KR",cursive}
+@media(max-width:760px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.vids.wd{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="film"><div class="in"><h2>소리와 영상</h2><p class="lead">사진에는 담기지 않는 연습실의 소리입니다.</p>
 <div class="rec"><h3>11월 13일의 오케스트라 녹음</h3><p>화면 없이 소리만 남은 6분 34초. 이어폰으로 들어 보세요.</p><audio controls preload="none" src="media/practice.mp3"></audio><h3 style="margin-top:22px">12월 9일에 저장된 소리</h3><p>화면은 까맣고 소리만 있는 2분 21초.</p><audio controls preload="none" src="media/practice2.mp3"></audio></div>
-<div class="vids">
-<figure><video controls playsinline preload="none" poster="img/p_open.jpg" src="media/open.mp4"></video><figcaption><b>연주회 전날 아침</b>12월 26일, 불 켜고 드럼 앞까지</figcaption></figure>
+<h3 style="margin:34px 0 14px;font-size:30px">12월 27일, 정기연주회 날 아침</h3><div class="vids wd">
+<figure><video controls playsinline preload="none" poster="img/p_rehearsal.jpg" src="media/rehearsal.mp4"></video><figcaption><b>새오름관에 모인 소리샘</b>의자가 다 깔리고, 마지막 연습</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="img/p_day1.jpg" src="media/day1.mp4"></video><figcaption><b>악기 가지러 가는 길</b>새오름관에서 음악실까지</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="img/p_day2.jpg" src="media/day2.mp4"></video><figcaption><b>드럼을 들고 다시</b>음악실에서 새오름관까지</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="img/p_mirror.jpg" src="media/mirror.mp4"></video><figcaption><b>거울 앞 3초</b>둥근 창이 있던 방</figcaption></figure>
+</div><h3 style="margin:0 0 14px;font-size:30px">연습실의 짧은 영상</h3><div class="vids">
+<figure><video controls playsinline preload="none" poster="img/p_open.jpg" src="media/open.mp4"></video><figcaption><b>연주회 전날 아침</b>12월 26일, 열쇠 찾으러 가는 길부터</figcaption></figure>
 <figure><video controls playsinline preload="none" poster="img/p_eve.jpg" src="media/eve.mp4"></video><figcaption><b>음악실 한 바퀴</b>크리스마스이브 아침</figcaption></figure>
 <figure><video controls playsinline preload="none" poster="img/p_danube.jpg" src="media/danube.mp4"></video><figcaption><b>빰, 둘, 셋</b>11월 27일 다뉴브 왈츠 연습</figcaption></figure>
 <figure><video controls playsinline preload="none" poster="img/p_meme2.jpg" src="media/meme2.mp4"></video><figcaption><b>어서 타! 악기는 처음이지?</b>대북채 비포어 vs 애프터</figcaption></figure>
 <figure><video controls playsinline preload="none" poster="img/p_sub.jpg" src="media/sub.mp4"></video><figcaption><b>따따따따 따랏딴♪</b>11월 20일 합주, 자막판</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="img/p_sub2.jpg" src="media/sub2.mp4"></video><figcaption><b>그런 느낌으로다가</b>뿌와봐빱빠, 입으로 하는 합주</figcaption></figure>
 <figure><video controls playsinline preload="none" poster="img/p_ice.jpg" src="media/ice.mp4"></video><figcaption><b>아이스크림 모여라</b>11월 13일, 쌍쌍바 건배</figcaption></figure>
 <figure><video controls playsinline preload="none" poster="img/p_meme.jpg" src="media/meme.mp4"></video><figcaption><b>님들 이거 원래 이럼?</b>부서진 드럼스틱 사건</figcaption></figure>
 <figure><video controls playsinline preload="none" poster="img/p_room.jpg" src="media/room.mp4"></video><figcaption><b>흔들흔들 한 바퀴</b>11월 20일, 불 꺼진 연습실</figcaption></figure>
@@ -168,7 +175,7 @@ h1{font-size:clamp(72px,11vw,148px);line-height:.95}
 .gal figcaption{padding:8px 0 10px;font-size:15px}.ph img{transition:transform .3s}.ph:hover img{transform:scale(1.03)}
 @media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .w .ph{height:54vw}}
 </style>
-<section class="band" id="room"><div class="in"><h2>연습실 사진첩</h2><p class="lead">사진을 누르면 크게 볼 수 있어요.</p><div id="gal"></div><h3 style="margin-top:34px;font-size:30px">한꺼번에 내려받기</h3><div class="all"><a href="zip/sorisaem-photos.zip" download="소리샘 사진.zip"><b>사진 전체</b><span>65개, 8MB</span></a><a href="zip/sorisaem-videos.zip" download="소리샘 영상.zip"><b>영상 전체</b><span>15개, 37MB</span></a><a href="zip/sorisaem-audio.zip" download="소리샘 녹음.zip"><b>녹음 전체</b><span>10개, 38MB</span></a></div><p class="hand" style="font-size:clamp(25px,4vw,38px);margin-top:26px">“대북아 빨리 좀 와라.. 왤케 늦니”</p><p style="color:var(--soft)">2024년 5월, 어느 친구의 카카오톡 상태메시지</p></div></section>
+<section class="band" id="room"><div class="in"><h2>연습실 사진첩</h2><p class="lead">사진을 누르면 크게 볼 수 있어요.</p><div id="gal"></div><h3 style="margin-top:34px;font-size:30px">한꺼번에 내려받기</h3><div class="all"><a href="zip/sorisaem-photos.zip" download="소리샘 사진.zip"><b>사진 전체</b><span>65개, 8MB</span></a><a href="zip/sorisaem-videos.zip" download="소리샘 영상.zip"><b>영상 전체</b><span>20개, 65MB</span></a><a href="zip/sorisaem-audio.zip" download="소리샘 녹음.zip"><b>녹음 전체</b><span>11개, 43MB</span></a></div><p class="hand" style="font-size:clamp(25px,4vw,38px);margin-top:26px">“대북아 빨리 좀 와라.. 왤케 늦니”</p><p style="color:var(--soft)">2024년 5월, 어느 친구의 카카오톡 상태메시지</p></div></section>
 
 <style>
 #live{background:var(--wine);color:#fff}#live .lead{color:#f3cfd7}
