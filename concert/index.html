@@ -115,11 +115,11 @@ nav a.on{color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
 .live .in{max-width:960px}
 .live figure{margin:0}
 .live img{display:block;width:100%;height:auto;border-radius:6px}
-.shots{display:grid;gap:12px}
+.live .row{margin-top:14px}
 .tkt{text-align:center;margin-top:34px}
 .tkt img{width:min(250px,70vw);margin:0 auto 18px;border-radius:3px;box-shadow:0 18px 44px #000000a6,0 0 0 1px #ffffff26;transition:transform .5s}
 .fx .tkt img:hover{transform:rotate(-1.5deg) scale(1.02)}
-@media(min-width:760px){.live .row{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:44px;align-items:center}.tkt{margin:0}.tkt img{width:100%}}
+@media(min-width:760px){.live .row{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:44px;align-items:center;margin-top:24px}.tkt{margin:0}.tkt img{width:100%}}
 #last{border:1px solid var(--gold);border-radius:10px;padding:22px 20px 20px;background:#17302b;color:var(--ink);width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto;text-align:center}
 #last::backdrop{background:#050d0bd9}
 #last h3{color:var(--gold);margin:0 0 14px}
@@ -129,10 +129,8 @@ nav a.on{color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
 @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}}
 </style>
 <section class="live" id="live"><div class="in"><h2>공연 현장</h2>
-<div class="row"><div class="shots">
-<figure><img src="stage.jpg" width="960" height="390" loading="lazy" alt="강화문예회관 무대의 Winter Concert 현수막과 푸른 조명, 옆 전광판의 공연 포스터"></figure>
-<figure><img src="light.jpg" width="1200" height="932" loading="lazy" alt="현수막 아래로 쏟아지는 조명과 지휘자의 뒷모습을 담은 흑백 사진"></figure>
-</div>
+<figure><img src="stage-full.jpg" width="960" height="720" loading="lazy" alt="강화문예회관 무대에서 연주하는 강화중 · 강화여중 연합오케스트라와 지휘자, 옆 전광판의 공연 포스터"></figure>
+<div class="row"><figure><img src="conductor.jpg" width="1200" height="1600" loading="lazy" alt="조명 아래 지휘자의 뒷모습과 연주하는 단원들을 담은 흑백 사진"></figure>
 <div class="tkt"><img src="ticket-2026.jpg" width="700" height="1700" loading="lazy" alt="2026년 12월 30일 Winter Concert 초대권"><button class="btn line" id="lastb" type="button" aria-haspopup="dialog">작년 티켓 보기</button></div></div>
 </div></section>
 <dialog id="last" aria-labelledby="lastt"><h3 id="lastt">작년 Winter Concert 티켓</h3>
