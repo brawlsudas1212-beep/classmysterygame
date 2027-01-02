@@ -111,6 +111,35 @@ nav a.on{color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
 </ul></div></section>
 
 <style>
+.live{background:linear-gradient(#263e38,#15231f)}
+.live .in{max-width:960px}
+.live figure{margin:0}
+.live img{display:block;width:100%;height:auto;border-radius:6px}
+.shots{display:grid;gap:12px}
+.tkt{text-align:center;margin-top:34px}
+.tkt img{width:min(250px,70vw);margin:0 auto 18px;border-radius:3px;box-shadow:0 18px 44px #000000a6,0 0 0 1px #ffffff26;transition:transform .5s}
+.fx .tkt img:hover{transform:rotate(-1.5deg) scale(1.02)}
+@media(min-width:760px){.live .row{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:44px;align-items:center}.tkt{margin:0}.tkt img{width:100%}}
+#last{border:1px solid var(--gold);border-radius:10px;padding:22px 20px 20px;background:#17302b;color:var(--ink);width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto;text-align:center}
+#last::backdrop{background:#050d0bd9}
+#last h3{color:var(--gold);margin:0 0 14px}
+#last img{display:block;height:min(56dvh,520px);width:auto;max-width:100%;object-fit:contain;margin:0 auto 14px;border-radius:3px}
+#last p{font-size:15px;margin-bottom:16px}
+.fx #last[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}}
+</style>
+<section class="live" id="live"><div class="in"><h2>공연 현장</h2>
+<div class="row"><div class="shots">
+<figure><img src="stage.jpg" width="960" height="390" loading="lazy" alt="강화문예회관 무대의 Winter Concert 현수막과 푸른 조명, 옆 전광판의 공연 포스터"></figure>
+<figure><img src="light.jpg" width="1200" height="932" loading="lazy" alt="현수막 아래로 쏟아지는 조명과 지휘자의 뒷모습을 담은 흑백 사진"></figure>
+</div>
+<div class="tkt"><img src="ticket-2026.jpg" width="700" height="1700" loading="lazy" alt="2026년 12월 30일 Winter Concert 초대권"><button class="btn line" id="lastb" type="button" aria-haspopup="dialog">작년 티켓 보기</button></div></div>
+</div></section>
+<dialog id="last" aria-labelledby="lastt"><h3 id="lastt">작년 Winter Concert 티켓</h3>
+<img src="ticket-2025.jpg" width="700" height="1700" loading="lazy" alt="트리 그림이 있는 2026년 1월 2일 Winter Concert 티켓">
+<p>2026년 1월 2일 금요일 오후 5시<br>강화중학교 어울림관</p><button class="btn" id="lastc" type="button">닫기</button></dialog>
+
+<style>
 .prog{background:linear-gradient(#6c2a2d,#482426)}
 .prog{padding:20px 10px}
 .prog .in{border:1px solid #f7b04a99;outline:1px solid #f7b04a40;outline-offset:-7px;padding:44px 22px}
@@ -277,7 +306,7 @@ const mood=()=>{const m=innerHeight*.5,at=i=>{const b=$(i).getBoundingClientRect
 const burst=()=>{if(!fxOn)return;for(const [x,a] of [[0,-1.05],[W,-2.09]])for(let i=0;i<70;i++){const q=a+(Math.random()-.5)*.8,v=260+Math.random()*460;sparks.push({x,y:H*.8,vx:Math.cos(q)*v,vy:Math.sin(q)*v,r:2+Math.random()*5,l:1.4+Math.random()*1.8,p:Math.random()*6,w:Math.random()<.25})}
   mood();setTimeout(()=>{sparks=[];mood()},3400)};
 /* 스크롤 등장 */
-const rv=[...document.querySelectorAll('h2,.about p,.signs li,.prog li,.gd dl div,.info>*')];
+const rv=[...document.querySelectorAll('h2,.live figure,.tkt,.about p,.signs li,.prog li,.gd dl div,.info>*')];
 rv.forEach(e=>{e.classList.add('rv');const k=e.matches('li,.gd div,.info>*')?[...e.parentNode.children].indexOf(e)%3:0;e.style.setProperty('--d',k*.12+(e.closest('.info')?.7:0)+'s')});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-v');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
 rv.forEach(e=>io.observe(e));
@@ -371,6 +400,9 @@ const save=async()=>{const b=$('dlb');b.disabled=true;
   }catch(e){$('dlm').textContent='파일을 만들지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'}
   b.disabled=false};
 $('dlb').addEventListener('click',save);
+/* 작년 티켓 창 */
+const tk=$('last');$('lastb').addEventListener('click',()=>tk.showModal());$('lastc').addEventListener('click',()=>tk.close());
+tk.addEventListener('click',e=>{if(e.target===tk){const b=tk.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)tk.close()}});
 const load=async()=>{const r=await rpc('wc_results',{p_pw:pw});if(r.ok){const first=$('out').hidden;$('out').classList.toggle('grow',first&&fxOn);draw(r);$('pwf').hidden=true;$('out').hidden=false;cur=r;$('dl').hidden=!+r.n;lib().catch(()=>{})}return r};
 $('pwf').addEventListener('submit',async e=>{e.preventDefault();pw=$('pw').value.trim();if(!pw){$('perr').textContent='비밀번호를 입력해 주세요.';return}
   $('pwb').disabled=true;$('perr').textContent='';
